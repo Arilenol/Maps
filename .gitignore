@@ -1,0 +1,9 @@
+# IDE : Eclipse
+.classpath
+.project
+.settings
+
+# IDE: Intellij
+.idea/
+*.iml
+/bin/
