@@ -7,3 +7,8 @@
 .idea/
 *.iml
 /bin/
+
+# IDE : NetBeans
+nbproject/private/
+build/
+dist/
