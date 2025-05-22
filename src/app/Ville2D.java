@@ -4,8 +4,8 @@ public class Ville2D {
 		private double x;
 		private double y;
 
-		public Ville2D(Integer name, double x, double y) {
-			this.id = name;
+		public Ville2D(Integer id, double x, double y) {
+			this.id = id;
 			this.x = x;
 			this.y = y;
 		}

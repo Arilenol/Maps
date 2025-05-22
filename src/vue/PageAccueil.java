@@ -20,6 +20,7 @@ import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
@@ -31,6 +32,7 @@ public class PageAccueil extends JFrame {
 	private JLabel start;
 	private JButton nouvFichier;
 	private JButton ouvrir;
+	private JButton recherche;
 	private JMenuBar menu;
 	protected JMenuItem nouv;
 	protected JMenuItem quitter;
@@ -44,6 +46,7 @@ public class PageAccueil extends JFrame {
 		this.setLayout(new BorderLayout());
 
 		this.initComposant();
+		this.initEcouteurs();
 		this.setMinimumSize(new Dimension(700, 550));
 		this.setLocationRelativeTo(null);
 		this.setVisible(true);
@@ -62,19 +65,13 @@ public class PageAccueil extends JFrame {
 		this.quitter = new JMenuItem("Quitter");
 		this.ouvrirMenu = new JMenuItem("Ouvrir Fichier...");
 		this.start = new JLabel("Commencer : ");
+		this.recherche = new JButton("Rechercher mon fichier...");
 
 		// modification des boutons en texte cliquable
-		this.ouvrir.setBorderPainted(false); // Retire les bordures
-		this.ouvrir.setOpaque(false); // Fond transparent
-		this.ouvrir.setBackground(Color.WHITE);
-		this.ouvrir.setForeground(Color.BLUE); // Couleur type lien
-		this.ouvrir.setCursor(new Cursor(Cursor.HAND_CURSOR)); //Curseur en forme de main
-
-		this.nouvFichier.setBorderPainted(false); 
-		this.nouvFichier.setOpaque(false); 
-		this.nouvFichier.setBackground(Color.WHITE);
-		this.nouvFichier.setForeground(Color.BLUE);
-		this.nouvFichier.setCursor(new Cursor(Cursor.HAND_CURSOR)); 
+		this.buttonToClicable(this.ouvrir);
+		this.buttonToClicable(this.nouvFichier);
+		this.buttonToClicable(this.recherche);
+		
 
 		// Position des composants
 		JPanel panneauPrinc = new JPanel();
@@ -104,12 +101,13 @@ public class PageAccueil extends JFrame {
 
 		gc.gridy = 4;
 		gc.insets = new Insets(0, 0, 0, 0);
-		this.nouvFichier.setFont(new Font("SansSerif", Font.BOLD, 14));
 		panneauButton.add(this.nouvFichier, gc);
 
 		gc.gridy = 5;
-		this.ouvrir.setFont(new Font("SansSerif", Font.BOLD, 14));
 		panneauButton.add(this.ouvrir, gc);
+		
+		gc.gridy = 6;
+		panneauButton.add(this.recherche,gc);
 
 		fichier.add(this.nouv);
 		fichier.add(this.ouvrirMenu);
@@ -121,12 +119,17 @@ public class PageAccueil extends JFrame {
 		this.add(panneauPrinc);
 		this.pack();
 
-		// Action des boutons
 
+
+	}
+	
+	public void initEcouteurs() {
+		// Action des boutons
 		this.quitter.addActionListener(e -> this.dispose());
 		this.ouvrirMenu.addActionListener(e -> ouvrirFichierDepuisBouton());
 		this.ouvrir.addActionListener(e -> ouvrirFichierDepuisBouton());
-
+		this.recherche.addActionListener(e -> new Recherche());
+		
 	}
 
 	private void ouvrirFichierDepuisBouton() {
@@ -136,13 +139,30 @@ public class PageAccueil extends JFrame {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-
 		JFileChooser dialogue = new JFileChooser(repertoirecourant);
 		dialogue.setFileFilter(new FileNameExtensionFilter("Fichiers texte", "txt"));
-		dialogue.showOpenDialog(null);
-		this.fichierchoisi = dialogue.getSelectedFile();
-		this.dispose();
-		PageTravail nmf = new PageTravail();
+		int retour = dialogue.showOpenDialog(null);
+
+		if (retour == JFileChooser.APPROVE_OPTION) {
+		    this.fichierchoisi = dialogue.getSelectedFile();
+		    this.dispose();
+		    PageTravail nmf = new PageTravail(this.fichierchoisi);
+		} else {
+		    // Optionnel : afficher un message ou ignorer
+		    JOptionPane.showMessageDialog(this, "Erreur : " + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
+		}
+//		PageTravail nmf = new PageTravail(this.fichierchoisi);
+	}
+	
+	
+	private void buttonToClicable(JButton bouton) {
+		bouton.setFont(new Font("SansSerif", Font.BOLD, 14));
+		bouton.setBorderPainted(false); // Retire les bordures
+		bouton.setOpaque(false); // Fond transparent
+		bouton.setBackground(Color.WHITE);
+		bouton.setForeground(Color.BLUE); // Couleur type lien
+		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR)); //Curseur en forme de main
+		
 	}
 
 }
