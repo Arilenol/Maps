@@ -12,17 +12,23 @@ import app.Algo;
 
 public class main {
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+	public static void main(String[] args) throws Exception {
+		
 		TableauVilles listeville = new TableauVilles();
 
-		listeville.setTableauvilledepFichier("test8");
+		try {
+			listeville.setTableauvilledepFichier(args[0]);
+		} catch (Exception e) {
+			throw e;
+		}
 		
-		PageAccueil mf = new PageAccueil();
+		
+		//Création de la page
+		
 
-//		for (Ville2D ville : listeville.getTableauville()) {
-//			System.out.println(ville.getid());
-//		}
+		for (Ville2D ville : listeville.getTableauville()) {
+			System.out.println(ville);
+		}
 //
 //		for (int i = 0; i < 5; i++) {
 //			for (int j = 0; j < 6; j++) {

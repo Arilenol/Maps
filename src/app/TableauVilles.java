@@ -18,7 +18,7 @@ public class TableauVilles {
 	/**
 	 * Retourne la liste des villes en 2D.
 	 *
-	 * @return Une liste d'objets 
+	 * @return Une liste d'objets
 	 */
 
 	public ArrayList<Ville2D> getTableauville() {
@@ -30,11 +30,28 @@ public class TableauVilles {
 	 * coordonnées que contient le fichier dans une ArrayList
 	 * 
 	 * @param une chaine qui est le nom de votre fichier
+	 * @throws Exception
 	 */
-	public void setTableauvilledepFichier(String fichier) {
+	public void setTableauvilledepFichier(String fichier) throws Exception {
+		boolean trouve = true;
+		String extrait = fichier;
+		int i;
+		for (i = 0; i < fichier.length() - 3 && trouve; i++) {
+			if (fichier.charAt(i) == '.') {
+				extrait = fichier.substring(i, i + 4);
+				if (extrait.equals(".txt")) {
+					trouve = false;
+				}
+
+			}
+		}
+
+		if (trouve == false) {
+			extrait = fichier.substring(0, i - 1);
+		}
 		try {
 			// Chemin vers le fichier dans le dossier src/files
-			Path path = Paths.get("src/files").resolve(fichier + ".txt");
+			Path path = Paths.get("src/files").resolve(extrait + ".txt");
 
 			// Ouvrir le fichier
 			// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
@@ -55,27 +72,8 @@ public class TableauVilles {
 					}
 				}
 			}
-			/**
-			 * FileInputStream file = new FileInputStream(path.toFile()); Scanner scanner =
-			 * new Scanner(file);
-			 * 
-			 * String line = null; // Lire le fichier ligne par ligne while
-			 * (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF"))
-			 * {
-			 * 
-			 * String[] mot = line.split(" "); if (!line.equals("EOF") &&
-			 * line.charAt(0)>='1' && line.charAt(0)<='9') { mot = line.split(" "); if
-			 * (mot.length>=4) { throw new Too_many_fields(); }
-			 * System.out.println(mot.length); Ville2D v1 = new Ville2D(identifier,
-			 * Double.parseDouble(mot[1]), Double.parseDouble(mot[2]));
-			 * this.tableauville.add(v1);
-			 * 
-			 * } }
-			 * 
-			 * scanner.close(); // fermeture du scanner
-			 */
 		} catch (Exception e) {
-			e.printStackTrace();
+			throw e;
 		}
 	}
 

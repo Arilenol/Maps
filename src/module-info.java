@@ -1,4 +1,4 @@
-
-module Test {
-	requires java.desktop;
-}
+//
+//module Test {
+//	requires java.desktop;
+//}
