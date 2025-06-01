@@ -1,6 +1,6 @@
-package lancement;
+package fr.sae;
 
-import vue.PageAccueil;
+import fr.sae.gui.PageAccueil;
 
 public class visuel {
 

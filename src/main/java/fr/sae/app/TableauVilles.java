@@ -1,18 +1,28 @@
-package app;
+package fr.sae.app;
 
-import Error.Too_many_fields;
 import java.io.FileInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class TableauVilles {
 
-	private ArrayList<Ville2D> tableauville;
+	private List<Ville> tableauVilles;
 
 	public TableauVilles() {
-		this.tableauville = new ArrayList<Ville2D>();
+		this.tableauVilles = new ArrayList<>();
+	}
+
+	/**
+	 * Retourne la liste des villes..
+	 *
+	 * @return Une liste d'objets
+	 */
+
+	public List<Ville> getTableauVille() {
+		return tableauVilles;
 	}
 
 	/**
@@ -20,9 +30,36 @@ public class TableauVilles {
 	 *
 	 * @return Une liste d'objets
 	 */
+	public List<Ville2D> getTableauVille2D() {
+		/**
+		 * List<Ville2D> villes2D = new ArrayList<>(); tableauville.forEach(v -> { if (v
+		 * instanceof Ville2D ville2D) { villes2D.add(ville2D); } }); return villes2D;
+		 */
+		return getTableauVille(Ville2D.class);
+	}
 
-	public ArrayList<Ville2D> getTableauville() {
-		return tableauville;
+	/**
+	 * Retourne la liste des villes en 2D.
+	 *
+	 * @return Une liste d'objets
+	 */
+	public List<Ville3D> getTableauVille3D() {
+		return getTableauVille(Ville3D.class);
+	}
+
+	/**
+	 * Retourne la liste des villes en 2D.
+	 *
+	 * @return Une liste d'objets
+	 */
+	private <T> List<T> getTableauVille(Class<T> classType) {
+		List<T> villes = new ArrayList<>();
+		tableauVilles.forEach(v -> {
+			if (classType.isInstance(v)) {
+				villes.add(classType.cast(v));
+			}
+		});
+		return villes;
 	}
 
 	/**
@@ -51,23 +88,35 @@ public class TableauVilles {
 		}
 		try {
 			// Chemin vers le fichier dans le dossier src/files
-			Path path = Paths.get("src/files").resolve(extrait + ".txt");
+			Path path = Paths.get("src/test/ressources").resolve(extrait + ".txt");
 
 			// Ouvrir le fichier
 			// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
 			// quitte le try meme sur exception
 			try (FileInputStream file = new FileInputStream(path.toFile()); Scanner scanner = new Scanner(file)) {
 				String line = null;
+				String type = null;
+				int nbligne = 0;
 				// Lire le fichier ligne par ligne
 				while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
-
+					nbligne++;
 					String[] mot = line.split(" ");
+					if (nbligne == 5) {
+						type = mot[1];
+					}
 					if (mot.length == 3) {
 						Integer identifier = readIdentifier(mot);
 						if (identifier != null) {
-							Ville2D v1 = new Ville2D(identifier, Double.parseDouble(mot[1]),
-									Double.parseDouble(mot[2]));
-							this.tableauville.add(v1);
+							if (type.equals("GEO")) {
+								Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mot[1]),
+										Double.parseDouble(mot[2]));
+								this.tableauVilles.add(v1);
+							} else {
+								Ville2D v1 = new Ville2D(identifier, Double.parseDouble(mot[1]),
+										Double.parseDouble(mot[2]));
+								this.tableauVilles.add(v1);
+							}
+
 						}
 					}
 				}

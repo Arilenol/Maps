@@ -1,23 +1,18 @@
-package vue;
+package fr.sae.gui;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.io.FileNotFoundException;
-
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import lancement.main;
-
+@SuppressWarnings("serial")
 public class Recherche extends JDialog {
 
 	private JButton valider;
@@ -76,16 +71,16 @@ public class Recherche extends JDialog {
 	
 	
 	public void initEcouteurs() {
-		this.valider.addActionListener(e ->{
-			String[] fichier = { this.saisi.getText()};
-			try {
-			    main.main(fichier);
-				this.dispose();
-			} catch (Exception ex) {
-			    JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage() + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
-			}
-	
-		});
+//		this.valider.addActionListener(e ->{
+//			String[] fichier = { this.saisi.getText()};
+//			try {
+//			    main.main(fichier);
+//				this.dispose();
+//			} catch (Exception ex) {
+//			    JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage() + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
+//			}
+//	
+//		});
 	}
 	
 	
