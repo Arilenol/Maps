@@ -68,7 +68,7 @@ public class PageAccueil extends JFrame {
 		this.recherche = new JButton("Rechercher mon fichier...");
 
 		// modification des boutons en texte cliquable
-		this.buttonToClicable(this.ouvrir);
+		this.buttonToClicable(this.getOuvrir());
 		this.buttonToClicable(this.nouvFichier);
 		this.buttonToClicable(this.recherche);
 		
@@ -83,8 +83,8 @@ public class PageAccueil extends JFrame {
 		gc.gridy = 0;
 		gc.gridx = 0;
 		gc.anchor = GridBagConstraints.WEST;
-		this.titre.setFont(new Font("SansSerif", Font.BOLD, 32)); // 24 = taille du texte
-		panneauButton.add(this.titre, gc);
+		this.getTitre().setFont(new Font("SansSerif", Font.BOLD, 32)); // 24 = taille du texte
+		panneauButton.add(this.getTitre(), gc);
 
 		
 		gc.gridy = 1;
@@ -104,7 +104,7 @@ public class PageAccueil extends JFrame {
 		panneauButton.add(this.nouvFichier, gc);
 
 		gc.gridy = 5;
-		panneauButton.add(this.ouvrir, gc);
+		panneauButton.add(this.getOuvrir(), gc);
 		
 		gc.gridy = 6;
 		panneauButton.add(this.recherche,gc);
@@ -127,7 +127,7 @@ public class PageAccueil extends JFrame {
 		// Action des boutons
 		this.quitter.addActionListener(e -> this.dispose());
 		this.ouvrirMenu.addActionListener(e -> ouvrirFichierDepuisBouton());
-		this.ouvrir.addActionListener(e -> ouvrirFichierDepuisBouton());
+		this.getOuvrir().addActionListener(e -> ouvrirFichierDepuisBouton());
 		this.recherche.addActionListener(e -> new Recherche());
 		
 	}
@@ -163,6 +163,22 @@ public class PageAccueil extends JFrame {
 		bouton.setForeground(Color.BLUE); // Couleur type lien
 		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR)); //Curseur en forme de main
 		
+	}
+
+	public JButton getOuvrir() {
+		return ouvrir;
+	}
+
+	public void setOuvrir(JButton ouvrir) {
+		this.ouvrir = ouvrir;
+	}
+
+	public JLabel getTitre() {
+		return titre;
+	}
+
+	public void setTitre(JLabel titre) {
+		this.titre = titre;
 	}
 
 }

@@ -1,69 +1,64 @@
 package fr.sae.gui;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.List;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 
-import javax.swing.JComponent;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.plot.XYPlot;
+import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
+import org.jfree.data.xy.XYSeries;
+import org.jfree.data.xy.XYSeriesCollection;
 
-import fr.sae.app.TableauVilles;
-import fr.sae.app.Ville2D;
+public class PlanEuclidien extends JFrame {
 
-@SuppressWarnings("serial")
-public class PlanEuclidien extends JComponent {
+    public PlanEuclidien() {
+        XYSeries series = new XYSeries("Points reliés");
 
-	private TableauVilles listeville;
+        // Faut ajouter les villes ici (x, y)
+        // test juste avec des series
+        series.add(1, 5);
+        series.add(2, 7);
+        series.add(3, 6);
+        series.add(4, 8);
+        series.add(5, 4);
 
-	public PlanEuclidien(TableauVilles arrayofcity) {
-		this.listeville = arrayofcity;
-		this.setPreferredSize(new Dimension(30,30));
-	}
+        XYSeriesCollection dataset = new XYSeriesCollection();
+        dataset.addSeries(series);
+        JFreeChart chart = ChartFactory.createXYLineChart(
+                "Vos évènements",          // titre
+                "X",                       // label axe X
+                "Y",                       // label axe Y
+                dataset,                   // données
+                PlotOrientation.VERTICAL,  // orientation
+                true,                      // afficher la légende
+                true,                      // tooltips
+                false                      // URLs
+        );
 
-	@Override
-	protected void paintComponent(Graphics g) {
-		super.paintComponent(g); // à ne pas oublier pour effacer le fond
+        XYPlot plot = chart.getXYPlot();
 
-		Graphics2D g2 = (Graphics2D) g;
-		g2.setColor(Color.RED);
-		g2.setStroke(new BasicStroke(2.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        // Permet d'afficher à la fois les points ET les lignes qui les relient
+        XYLineAndShapeRenderer renderer = new XYLineAndShapeRenderer();
+        renderer.setSeriesLinesVisible(0, true);
+        renderer.setSeriesShapesVisible(0, true);
 
-		// Initialisation des min/max
-		List<Ville2D> villes2D = listeville.getTableauVille2D();
-		Ville2D miniX = villes2D.get(0);
-		Ville2D miniY = villes2D.get(0);
-		Ville2D maxX = villes2D.get(0);
-		Ville2D maxY = villes2D.get(0);
+        plot.setRenderer(renderer);
 
-		// Recherche des extrêmes
-		for (Ville2D ville2D : villes2D) {
-			if (ville2D.getX() < miniX.getX())
-				miniX = ville2D;
-			if (ville2D.getX() > maxX.getX())
-				maxX = ville2D;
-			if (ville2D.getY() < miniY.getY())
-				miniY = ville2D;
-			if (ville2D.getY() > maxY.getY())
-				maxY = ville2D;
+        ChartPanel panel = new ChartPanel(chart);
+        setContentPane(panel);
+    }
 
-		}
-		
-//		System.out.println(this.getWidth());
-		double coefX = maxX.getX()/this.getWidth();
-		double coefY = maxY.getY()/this.getHeight();
-		for (Ville2D ville : villes2D) {
-			g2.drawOval((int) (ville.getX()/coefX), (int) (ville.getY()/coefY), 5, 5);
-		}
-
-		// Tracer l'axe X (horizontal)
-		
-
-		g2.drawLine( 0, this.getHeight()-10, (int) (maxX.getX()/coefX), this.getHeight()-10);
-
-		// Tracer l'axe Y (vertical)
-		g2.drawLine(10, 0, 10, (int) (maxY.getY()/coefY));
-	}
-
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            PlanEuclidien example = new PlanEuclidien();
+            example.setSize(800, 400);
+            example.setLocationRelativeTo(null);
+            example.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            example.setVisible(true);
+        });
+    }
 }

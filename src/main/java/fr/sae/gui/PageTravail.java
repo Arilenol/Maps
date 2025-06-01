@@ -47,7 +47,7 @@ public class PageTravail extends JFrame {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		this.graphique = new PlanEuclidien(listeville);
+		//this.graphique = new PlanEuclidien(listeville);
 		this.information = new JLabel("Votre fichier a été ouvert avec succès");
 		this.ok = new JButton("OK");
 		this.ok.addActionListener( e -> this.dispose());
