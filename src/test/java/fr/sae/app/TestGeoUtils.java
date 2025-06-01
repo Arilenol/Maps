@@ -7,7 +7,7 @@ import org.junit.Test;
 public class TestGeoUtils {
 
 	@Test
-	public void testDistanceVilles() {
+	public void testDistanceVilles() throws Exception {
 		TableauVilles listeVilles = new TableauVilles();
 
 		try {
