@@ -1,16 +1,20 @@
-package vue;
+package fr.sae.gui;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.io.File;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 
-import app.TableauVilles;
+import fr.sae.app.TableauVilles;
 
+
+@SuppressWarnings("serial")
 public class PageTravail extends JFrame {
 
 	private JLabel information;
@@ -31,7 +35,7 @@ public class PageTravail extends JFrame {
 		
 		this.initComposant();
 		this.setMinimumSize(new Dimension(700, 550));
-		this.setSize(400, 200);
+//		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setLocationRelativeTo(null);
 		this.setVisible(true);
 	}
@@ -50,11 +54,14 @@ public class PageTravail extends JFrame {
 		this.test = new JLabel(this.fichier.getName());
 		
 
-		
-		this.setLayout(new BorderLayout());
-		this.add(this.graphique, BorderLayout.CENTER);
-		this.add(this.information, BorderLayout.NORTH);
-		this.add(this.ok, BorderLayout.SOUTH);
+		JPanel panneau = new JPanel();
+		panneau.setLayout(new BoxLayout(panneau, BoxLayout.Y_AXIS));
+		panneau.add(this.graphique);
+		panneau.add(information);
+		panneau.add(this.ok);
+
+		this.add(panneau);
+		this.pack();
 		
 	}
 }

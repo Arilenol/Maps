@@ -1,10 +1,10 @@
-package vue;
+package fr.sae.gui;
 
 import java.awt.BorderLayout;
+
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -12,7 +12,6 @@ import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -24,8 +23,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import informationFenetre.Success_File;
 
+@SuppressWarnings("serial")
 public class PageAccueil extends JFrame {
 
 	private JLabel textAccueil;
@@ -49,6 +48,7 @@ public class PageAccueil extends JFrame {
 		this.initEcouteurs();
 		this.setMinimumSize(new Dimension(700, 550));
 		this.setLocationRelativeTo(null);
+		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setVisible(true);
 
 	}

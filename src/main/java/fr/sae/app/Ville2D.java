@@ -1,17 +1,13 @@
-package app;
-public class Ville2D {
+package fr.sae.app;
+public class Ville2D extends AbstractVille {
 		Integer id;
 		private double x;
 		private double y;
 
 		public Ville2D(Integer id, double x, double y) {
-			this.id = id;
+			super(id);
 			this.x = x;
 			this.y = y;
-		}
-
-		public Integer getid() {
-			return id;
 		}
 
 		public void setid(Integer name) {
@@ -36,8 +32,8 @@ public class Ville2D {
 
 		@Override
 		public String toString() {
-			return "Ville = " + id + ", x=" + x + ", y=" + y ;
-		}
+			return super.toString() + " latitude = " + x + ", longitude = " + y;
+		}	
 		
 
 	}
