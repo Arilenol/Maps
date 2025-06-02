@@ -2,18 +2,11 @@ package fr.sae.app.Utils;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
 
 import fr.sae.app.EucUtils;
 import fr.sae.app.Ville2D;
 
 public class AlgoGlouton {
-    private List<Ville2D> listePoints;
-
-    public AlgoGlouton(List<Ville2D> listePoints) {
-        this.listePoints = listePoints;
-
-    }
 
     public static Object[] pluscourtchemin(List<Ville2D> listePointsRecherche) {
         List<Ville2D> ListeLieux = listePointsRecherche;
