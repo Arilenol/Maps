@@ -9,20 +9,16 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.io.File;
-import java.io.IOException;
 
 import javax.swing.JButton;
-import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.filechooser.FileNameExtensionFilter;
 
-import fr.sae.app.TableauVilles;
+import fr.sae.gui.Listeners.PageAccueilListeners;
 
 
 @SuppressWarnings("serial")
@@ -46,20 +42,20 @@ public class PageAccueil extends JFrame {
 		this.setLayout(new BorderLayout());
 
 		this.initComposant();
-		this.initEcouteurs();
+		this.initMenu();
+		new PageAccueilListeners(this);
 		this.setMinimumSize(new Dimension(700, 550));
 		this.setLocationRelativeTo(null);
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setVisible(true);
 
 	}
-
+	
 	public void initComposant() {
 		// Initialisation de tous les composants
 		this.ouvrir = new JButton("Ouvrir...");
 		this.titre = new JLabel("SPS");
 		this.textAccueil = new JLabel("Shortest path search");
-		JMenu fichier = new JMenu("Fichier");
 		this.nouvFichier = new JButton("Nouveau fichier...");
 		this.menu = new JMenuBar();
 		this.nouv = new JMenuItem("Nouv Fichier...");
@@ -69,11 +65,10 @@ public class PageAccueil extends JFrame {
 		this.recherche = new JButton("Rechercher mon fichier...");
 
 		// modification des boutons en texte cliquable
-		this.buttonToClicable(this.getOuvrir());
+		this.buttonToClicable(this.ouvrir);
 		this.buttonToClicable(this.nouvFichier);
 		this.buttonToClicable(this.recherche);
 		
-
 		// Position des composants
 		JPanel panneauPrinc = new JPanel();
 		JPanel panneauButton = new JPanel();
@@ -95,13 +90,13 @@ public class PageAccueil extends JFrame {
 
 		
 		gc.gridy = 2;
-		gc.insets = new Insets(0, 0, 10, 0); // pas de marge supplémentaire ici
+		gc.insets = new Insets(0, 0, 10, 0); 
 		this.start.setFont(new Font("SansSerif", Font.PLAIN, 18)); 
 		panneauButton.add(this.start, gc);
 
 
 		gc.gridy = 4;
-		gc.insets = new Insets(0, 0, 0, 0);
+		gc.insets = new Insets(0, 0, 0, 0);		// pas de marge supplémentaire ici
 		panneauButton.add(this.nouvFichier, gc);
 
 		gc.gridy = 5;
@@ -110,64 +105,22 @@ public class PageAccueil extends JFrame {
 		gc.gridy = 6;
 		panneauButton.add(this.recherche,gc);
 
-		fichier.add(this.nouv);
-		fichier.add(this.ouvrirMenu);
-		fichier.add(this.quitter);
-		this.menu.add(fichier);
+
 		this.setJMenuBar(menu);
 		panneauPrinc.add(panneauButton, BorderLayout.CENTER);
 
 		this.add(panneauPrinc);
 		this.pack();
 
-
-
 	}
 	
-	public void initEcouteurs() {
-		// Action des boutons
-		this.quitter.addActionListener(e -> this.dispose());
-		this.ouvrirMenu.addActionListener(e -> ouvrirFichierDepuisBouton());
-		this.getOuvrir().addActionListener(e -> ouvrirFichierDepuisBouton());
-		this.recherche.addActionListener(e -> new Recherche());
-		
+	private void initMenu() {
+		JMenu fichier = new JMenu("Fichier");
+		fichier.add(this.nouv);
+		fichier.add(this.ouvrirMenu);
+		fichier.add(this.quitter);
+		this.menu.add(fichier);
 	}
-
-	private void ouvrirFichierDepuisBouton() {
-		File repertoirecourant = null;
-		try {
-			repertoirecourant = new File(".").getCanonicalFile();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		JFileChooser dialogue = new JFileChooser(repertoirecourant);
-		dialogue.setFileFilter(new FileNameExtensionFilter("Fichiers texte", "txt"));
-		int retour = dialogue.showOpenDialog(null);
-
-		if (retour == JFileChooser.APPROVE_OPTION) {
-		    this.fichierchoisi = dialogue.getSelectedFile();
-		    this.dispose();
-		    TableauVilles tab = new TableauVilles();
-		    try {
-				tab.setTableauvilledepFichier(this.fichierchoisi.getName());
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		    if (tab.getTypeCoordonnees().equals("GEO")) {
-		    	PageTravail nmf = new PageTravail(tab);
-		    }
-		    else {
-		    	PlanEuclidien nmf = new PlanEuclidien(tab);
-		    }
-		    
-		} else {
-		    // Optionnel : afficher un message ou ignorer
-		    JOptionPane.showMessageDialog(this, "Erreur : " + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
-		}
-//		PageTravail nmf = new PageTravail(this.fichierchoisi);
-	}
-	
 	
 	private void buttonToClicable(JButton bouton) {
 		bouton.setFont(new Font("SansSerif", Font.BOLD, 14));
@@ -178,6 +131,8 @@ public class PageAccueil extends JFrame {
 		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR)); //Curseur en forme de main
 		
 	}
+	
+	//Tous les getters des boutons utiles pour les tests et les Listeners
 
 	public JButton getOuvrir() {
 		return ouvrir;
@@ -194,5 +149,78 @@ public class PageAccueil extends JFrame {
 	public void setTitre(JLabel titre) {
 		this.titre = titre;
 	}
+
+	public JLabel getTextAccueil() {
+		return textAccueil;
+	}
+
+	public JLabel getStart() {
+		return start;
+	}
+
+	public JButton getNouvFichier() {
+		return nouvFichier;
+	}
+
+	public JButton getRecherche() {
+		return recherche;
+	}
+
+	public JMenuBar getMenu() {
+		return menu;
+	}
+
+	public JMenuItem getNouv() {
+		return nouv;
+	}
+
+	public JMenuItem getQuitter() {
+		return quitter;
+	}
+
+	public JMenuItem getOuvrirMenu() {
+		return ouvrirMenu;
+	}
+
+	public File getFichierchoisi() {
+		return fichierchoisi;
+	}
+
+	public void setTextAccueil(JLabel textAccueil) {
+		this.textAccueil = textAccueil;
+	}
+
+	public void setStart(JLabel start) {
+		this.start = start;
+	}
+
+	public void setNouvFichier(JButton nouvFichier) {
+		this.nouvFichier = nouvFichier;
+	}
+
+	public void setRecherche(JButton recherche) {
+		this.recherche = recherche;
+	}
+
+	public void setMenu(JMenuBar menu) {
+		this.menu = menu;
+	}
+
+	public void setNouv(JMenuItem nouv) {
+		this.nouv = nouv;
+	}
+
+	public void setQuitter(JMenuItem quitter) {
+		this.quitter = quitter;
+	}
+
+	public void setOuvrirMenu(JMenuItem ouvrirMenu) {
+		this.ouvrirMenu = ouvrirMenu;
+	}
+
+	public void setFichierchoisi(File fichierchoisi) {
+		this.fichierchoisi = fichierchoisi;
+	}
+		
 
 }
