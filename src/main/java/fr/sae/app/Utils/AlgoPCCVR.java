@@ -1,0 +1,81 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+
+import fr.sae.app.EucUtils;
+import fr.sae.app.Ville2D;
+
+/**
+ *
+ * @author romai
+ */
+public class AlgoPCCVR {
+
+    private List<Ville2D> listePoints;
+
+    public AlgoPCCVR(List<Ville2D> listePoints) {
+        this.listePoints = listePoints;
+
+    }
+
+    public Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
+
+        List<Ville2D> listeLieuxTries = new ArrayList<>();
+        Stack<Ville2D> pileLieuxTries = new Stack<>();
+        Ville2D pointPlusLoin = null;
+        double distanceTotale = 0;
+
+        Object[] temp = new Object[2];
+
+        listeLieuxTries.add(pointDepart);
+        pileLieuxTries.add(pointDepart);
+        listePointsRecherche.remove(pointDepart);
+
+        if (listePointsRecherche.size() % 2 != 0) {
+            pointPlusLoin = EucUtils.pointPlusLoin(pointDepart, listePointsRecherche);
+            listePointsRecherche.remove(pointPlusLoin);
+        }
+
+        int var = listePointsRecherche.size() / 2;
+
+        for (int i = 0; i < var; i++) {
+            temp = EucUtils.pointPlusProche(listeLieuxTries.get(i), listePointsRecherche);
+            listeLieuxTries.add((Ville2D) temp[0]);
+            distanceTotale += (double) temp[1];
+            listePointsRecherche.remove((Ville2D) temp[0]);
+
+            temp = EucUtils.pointPlusProche(pileLieuxTries.peek(), listePointsRecherche);
+            pileLieuxTries.push((Ville2D) temp[0]);
+            distanceTotale += (double) temp[1];
+            listePointsRecherche.remove((Ville2D) temp[0]);
+
+        }
+
+        if (pointPlusLoin != null) {
+            listeLieuxTries.add(pointPlusLoin);
+        }
+
+        while (!pileLieuxTries.isEmpty()) {
+            listeLieuxTries.add(pileLieuxTries.pop());
+        }
+
+        distanceTotale += EucUtils.distance_entre_deux_points(listeLieuxTries.get(listeLieuxTries.size() - 2),
+                pointDepart);
+
+        temp[0] = listeLieuxTries;
+        temp[1] = distanceTotale;
+
+        return temp;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder res = new StringBuilder();
+        for (Ville2D listePoint : listePoints) {
+            res.append(listePoint);
+
+        }
+        return res.toString();
+    }
+
+}
