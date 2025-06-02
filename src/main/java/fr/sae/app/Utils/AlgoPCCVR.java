@@ -1,4 +1,7 @@
+package fr.sae.app.Utils;
+
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Stack;
 
@@ -59,7 +62,7 @@ public class AlgoPCCVR {
             listeLieuxTries.add(pileLieuxTries.pop());
         }
 
-        distanceTotale += EucUtils.distance_entre_deux_points(listeLieuxTries.get(listeLieuxTries.size() - 2),
+        distanceTotale += EucUtils.distanceEntreDeuxPoints(listeLieuxTries.get(listeLieuxTries.size() - 2),
                 pointDepart);
 
         temp[0] = listeLieuxTries;

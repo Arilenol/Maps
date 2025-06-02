@@ -26,7 +26,7 @@ public class TestFenetreAccueil {
 			// Test label titre
 			assertNotNull(fenetre.getTitre());
 			assertEquals("SPS", fenetre.getTitre().getText());
-
+			
 			// Test menu
 			JMenuBar menu = fenetre.getJMenuBar();
 			assertNotNull(menu);

@@ -12,7 +12,7 @@ public class EucUtils {
      * @return La distance entre les deux villes
      */
 
-    public static double distance_entre_deux_points(Ville2D v1, Ville2D v2) {
+    public static double distanceEntreDeuxPoints(Ville2D v1, Ville2D v2) {
         double dx = v1.getX() - v2.getX();
         double dy = v1.getY() - v2.getY();
         return Math.sqrt((dx * dx) + (dy * dy));
@@ -32,10 +32,10 @@ public class EucUtils {
         Object[] tab = new Object[2];
         double distanceMini;
         tab[0] = listePointsRecherche.get(0);
-        tab[1] = EucUtils.distance_entre_deux_points(pointDepart, listePointsRecherche.get(0));
+        tab[1] = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(0));
 
         for (int i = 1; i < listePointsRecherche.size(); i++) {
-            double distance = EucUtils.distance_entre_deux_points(pointDepart, listePointsRecherche.get(i));
+            double distance = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(i));
             if (distance < (double) tab[1]) {
                 tab[0] = listePointsRecherche.get(i);
                 tab[1] = distance;
@@ -58,10 +58,10 @@ public class EucUtils {
     public static Ville2D pointPlusLoin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
         Ville2D pointPlusLoin = listePointsRecherche.get(0);
         double distanceMax;
-        distanceMax = EucUtils.distance_entre_deux_points(pointDepart, listePointsRecherche.get(0));
+        distanceMax = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(0));
 
         for (int i = 1; i < listePointsRecherche.size(); i++) {
-            double distance = EucUtils.distance_entre_deux_points(pointDepart, listePointsRecherche.get(i));
+            double distance = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(i));
             if (distance > distanceMax) {
                 pointPlusLoin = listePointsRecherche.get(i);
                 distanceMax = distance;
