@@ -1,30 +1,35 @@
 package fr.sae.app;
 
-
 public class GeoUtils {
 
-	private static final double EARTH_RADIUS_KM = 6378.0; // Rayon de la Terre
-	
-	
-	private static double convertirVersDegreDecimal(double nombre) {
-	    double valeurAbsolue = Math.abs(nombre);        // Ignore le signe temporairement
-	    int D = (int) valeurAbsolue;                    // Partie entière = degrés
-	    double decimal = valeurAbsolue - D;             // Partie décimale
-	    decimal = Math.round(decimal * 100.0) / 100.0;
-	    
-	    double M = decimal * 100;    					// Minutes
-	    M = Math.round(M * 100.0) / 100.0;
-	    double DD = D + M / 60.0;                       // Recalcul de degrés décimaux
+	// Rayon de la Terre
+	private static final double EARTH_RADIUS_KM = 6378.0;
 
-	    
-	    // Remettre le signe initial
-	    if (nombre < 0) {
-	        DD = -DD;
-	    }
-	    
-	    double R = Math.PI * DD/180; 
-	    
-	    return R;
+	/**
+	 * Convertit une valeur exprimée en degrés et minutes (format décimal, ex.
+	 * 48.30) en radians.
+	 *
+	 * @param degresEtMinutes la valeur en degrés et minutes (ex. 48.30 pour 48°30')
+	 * @return l'angle en radians
+	 */
+	private static double convertirVersDegreDecimal(double nombre) {
+		double valeurAbsolue = Math.abs(nombre); // Ignore le signe temporairement
+		int D = (int) valeurAbsolue; // Partie entière = degrés
+		double decimal = valeurAbsolue - D; // Partie décimale
+		decimal = Math.round(decimal * 100.0) / 100.0;
+
+		double M = decimal * 100; // Minutes
+		M = Math.round(M * 100.0) / 100.0;
+		double DD = D + M / 60.0; // Recalcul de degrés décimaux
+
+		// Remettre le signe initial
+		if (nombre < 0) {
+			DD = -DD;
+		}
+
+		double R = Math.PI * DD / 180;
+
+		return R;
 	}
 
 	/**
@@ -83,7 +88,5 @@ public class GeoUtils {
 //		BigDecimal dd = mValue.divide(SIXTY,MC).add(dValue);
 //		return dd.divide(ONE_HUNDRED_EIGHTY, MC).multiply(PI).doubleValue();
 //	}
-
-	
 
 }
