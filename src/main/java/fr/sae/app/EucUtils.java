@@ -30,7 +30,6 @@ public class EucUtils {
 
     public static Object[] pointPlusProche(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
         Object[] tab = new Object[2];
-        double distanceMini;
         tab[0] = listePointsRecherche.get(0);
         tab[1] = EucUtils.distance_entre_deux_points(pointDepart, listePointsRecherche.get(0));
 
@@ -54,7 +53,7 @@ public class EucUtils {
      * @param listePointsRecherche List<Ville2D> La liste des villes dans laquelle on cherche
      * @return tab[0] ville la plus proche et tab[1] la distance entre le pointDepart et la ville la plus proche
      */
-    
+
     public static Ville2D pointPlusLoin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
         Ville2D pointPlusLoin = listePointsRecherche.get(0);
         double distanceMax;
