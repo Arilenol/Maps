@@ -23,8 +23,7 @@ public class PageTravail extends JFrame {
 	private File fichier;
 	private JComponent graphique;
 	
-	public PageTravail(File fichier) {
-		this.fichier = fichier;
+	public PageTravail(TableauVilles fichier) {
 		this.setTitle("Page de Travail");
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLayout(new BorderLayout());

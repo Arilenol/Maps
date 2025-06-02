@@ -38,7 +38,7 @@ public class GeoUtils {
 	 * @param v2 La deuxième ville (avec latitude et longitude en radians)
 	 * @return La distance entre les deux villes en kilomètres
 	 */
-	public static double convertirVers3D(Ville3D v1, Ville3D v2) {
+	public static int convertirVers3D(Ville3D v1, Ville3D v2) {
 
 		double phiA = convertirVersDegreDecimal(v1.getLongitude());
 		double phiB = convertirVersDegreDecimal(v2.getLongitude());
@@ -48,7 +48,7 @@ public class GeoUtils {
 		double angle = Math
 				.acos(Math.sin(phiA) * Math.sin(phiB) + Math.cos(phiA) * Math.cos(phiB) * Math.cos(lambdaA - lambdaB));
 
-		return EARTH_RADIUS_KM * angle;
+		return (int) (EARTH_RADIUS_KM * angle);
 
 	}
 //	

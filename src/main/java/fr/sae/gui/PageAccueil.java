@@ -1,7 +1,6 @@
 package fr.sae.gui;
 
 import java.awt.BorderLayout;
-
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -22,6 +21,8 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
+
+import fr.sae.app.TableauVilles;
 
 
 @SuppressWarnings("serial")
@@ -146,7 +147,20 @@ public class PageAccueil extends JFrame {
 		if (retour == JFileChooser.APPROVE_OPTION) {
 		    this.fichierchoisi = dialogue.getSelectedFile();
 		    this.dispose();
-		    PageTravail nmf = new PageTravail(this.fichierchoisi);
+		    TableauVilles tab = new TableauVilles();
+		    try {
+				tab.setTableauvilledepFichier(this.fichierchoisi.getName());
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		    if (tab.getTypeCoordonnees().equals("GEO")) {
+		    	PageTravail nmf = new PageTravail(tab);
+		    }
+		    else {
+		    	PlanEuclidien nmf = new PlanEuclidien(tab);
+		    }
+		    
 		} else {
 		    // Optionnel : afficher un message ou ignorer
 		    JOptionPane.showMessageDialog(this, "Erreur : " + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);

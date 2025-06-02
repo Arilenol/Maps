@@ -1,9 +1,6 @@
 package fr.sae.gui;
 
 import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
-import javax.swing.WindowConstants;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -13,18 +10,23 @@ import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 
+import fr.sae.app.TableauVilles;
+
+@SuppressWarnings("serial")
 public class PlanEuclidien extends JFrame {
 
-    public PlanEuclidien() {
-        XYSeries series = new XYSeries("Points reliés");
+    public PlanEuclidien(TableauVilles tabDeVilles) {
+    	setSize(800, 400);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+        XYSeries series = new XYSeries("Villes reliés");
 
         // Faut ajouter les villes ici (x, y)
         // test juste avec des series
-        series.add(1, 5);
-        series.add(2, 7);
-        series.add(3, 6);
-        series.add(4, 8);
-        series.add(5, 4);
+        tabDeVilles.getTableauVille2D().forEach(ville -> {
+        	series.add(ville.getX(),ville.getY());
+        });
 
         XYSeriesCollection dataset = new XYSeriesCollection();
         dataset.addSeries(series);
@@ -52,13 +54,4 @@ public class PlanEuclidien extends JFrame {
         setContentPane(panel);
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            PlanEuclidien example = new PlanEuclidien();
-            example.setSize(800, 400);
-            example.setLocationRelativeTo(null);
-            example.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            example.setVisible(true);
-        });
-    }
 }

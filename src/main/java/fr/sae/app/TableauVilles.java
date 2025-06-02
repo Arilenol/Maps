@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class TableauVilles {
 
 	private List<Ville> tableauVilles;
+	private String typeCoordonnees;
 
 	public TableauVilles() {
 		this.tableauVilles = new ArrayList<>();
@@ -48,7 +49,7 @@ public class TableauVilles {
 	}
 
 	/**
-	 * Retourne la liste des villes en 2D.
+	 * 
 	 *
 	 * @return Une liste d'objets
 	 */
@@ -95,19 +96,18 @@ public class TableauVilles {
 			// quitte le try meme sur exception
 			try (FileInputStream file = new FileInputStream(path.toFile()); Scanner scanner = new Scanner(file)) {
 				String line = null;
-				String type = null;
 				int nbligne = 0;
 				// Lire le fichier ligne par ligne
 				while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
 					nbligne++;
 					String[] mot = line.split(" ");
 					if (nbligne == 5) {
-						type = mot[1];
+						this.typeCoordonnees = mot[1];
 					}
 					if (mot.length == 3) {
 						Integer identifier = readIdentifier(mot);
 						if (identifier != null) {
-							if (type.equals("GEO")) {
+							if (this.typeCoordonnees.equals("GEO")) {
 								Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mot[1]),
 										Double.parseDouble(mot[2]));
 								this.tableauVilles.add(v1);
@@ -143,6 +143,10 @@ public class TableauVilles {
 			value = null;
 		}
 		return value;
+	}
+
+	public String getTypeCoordonnees() {
+		return typeCoordonnees;
 	}
 
 }
