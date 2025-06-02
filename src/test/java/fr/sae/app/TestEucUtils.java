@@ -13,9 +13,9 @@ public class TestEucUtils {
 	@Test
 	public void testDistanceEntreDeuxPoints() {
 
-		// Test 2 villes
 		Ville2D v1 = new Ville2D(1, 3, 4);
 		Ville2D v2 = new Ville2D(2, 7, 1);
+		//Test la distance entre les Villes2D v1 et v2
 		assertEquals(5, EucUtils.distanceEntreDeuxPoints(v1, v2), 0);
 
 		v1 = new Ville2D(1, 0, 0);
