@@ -1,11 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
+
+import fr.sae.app.EucUtils;
+import fr.sae.app.Ville2D;
 
 /**
  *
@@ -13,56 +10,20 @@ import java.util.Stack;
  */
 public class AlgoPCCVR {
 
-    private ArrayList<Lieux> listePoints;
+    private List<Ville2D> listePoints;
 
-    public AlgoPCCVR(ArrayList<Lieux> listePoints) {
+    public AlgoPCCVR(List<Ville2D> listePoints) {
         this.listePoints = listePoints;
 
     }
 
-    public Object[] pointPlusProche(Lieux pointDepart, ArrayList<Lieux> listePointsRecherche) {
-        Object[] tab = new Object[2];
-        double distanceMini;
-        tab[0] = listePointsRecherche.get(0);
-        tab[1] = pointDepart.distance_entre_deux_points(listePointsRecherche.get(0));
+    public Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
 
-        for (int i = 1; i < listePointsRecherche.size(); i++) {
-            double distance = pointDepart.distance_entre_deux_points(listePointsRecherche.get(i));
-            if (distance < (double) tab[1]) {
-                tab[0] = listePointsRecherche.get(i);
-                tab[1] = distance;
-            }
-
-        }
-        return tab;
-
-    }
-
-    public Lieux pointPlusLoin(Lieux pointDepart, ArrayList<Lieux> listePointsRecherche) {
-        Lieux pointPlusLoin = listePointsRecherche.get(0);
-        double distanceMax;
-        distanceMax = pointDepart.distance_entre_deux_points(listePointsRecherche.get(0));
-
-        for (int i = 1; i < listePointsRecherche.size(); i++) {
-            double distance = pointDepart.distance_entre_deux_points(listePointsRecherche.get(i));
-            if (distance > distanceMax) {
-                pointPlusLoin = listePointsRecherche.get(i);
-                distanceMax = distance;
-            }
-
-        }
-        return pointPlusLoin;
-
-    }
-
-    public Object[] fonction_plus_court_chemin(Lieux pointDepart, ArrayList<Lieux> listePointsRecherche) {
-
-        ArrayList<Lieux> listeLieuxTries = new ArrayList<>();
-        Stack<Lieux> pileLieuxTries = new Stack<>();
-        Lieux pointPlusLoin = null;
+        List<Ville2D> listeLieuxTries = new List<>();
+        Stack<Ville2D> pileLieuxTries = new Stack<>();
+        Ville2D pointPlusLoin = null;
         double distanceTotale = 0;
 
-        
         Object[] temp = new Object[2];
 
         listeLieuxTries.add(pointDepart);
@@ -70,22 +31,22 @@ public class AlgoPCCVR {
         listePointsRecherche.remove(pointDepart);
 
         if (listePointsRecherche.size() % 2 != 0) {
-            pointPlusLoin = this.pointPlusLoin(pointDepart, listePointsRecherche);
+            pointPlusLoin = EucUtils.pointPlusLoin(pointDepart, listePointsRecherche);
             listePointsRecherche.remove(pointPlusLoin);
         }
-        
+
         int var = listePointsRecherche.size() / 2;
 
         for (int i = 0; i < var; i++) {
-            temp = this.pointPlusProche(listeLieuxTries.get(i), listePointsRecherche);
-            listeLieuxTries.add((Lieux) temp[0]);
+            temp = EucUtils.pointPlusProche(listeLieuxTries.get(i), listePointsRecherche);
+            listeLieuxTries.add((Ville2D) temp[0]);
             distanceTotale += (double) temp[1];
-            listePointsRecherche.remove((Lieux) temp[0]);
+            listePointsRecherche.remove((Ville2D) temp[0]);
 
-            temp = this.pointPlusProche(pileLieuxTries.peek(), listePointsRecherche);
-            pileLieuxTries.push((Lieux) temp[0]);
+            temp = EucUtils.pointPlusProche(pileLieuxTries.peek(), listePointsRecherche);
+            pileLieuxTries.push((Ville2D) temp[0]);
             distanceTotale += (double) temp[1];
-            listePointsRecherche.remove((Lieux) temp[0]);
+            listePointsRecherche.remove((Ville2D) temp[0]);
 
         }
 
@@ -97,7 +58,8 @@ public class AlgoPCCVR {
             listeLieuxTries.add(pileLieuxTries.pop());
         }
 
-        distanceTotale += listeLieuxTries.get(listeLieuxTries.size() - 2).distance_entre_deux_points(pointDepart);
+        distanceTotale += EucUtils.distance_entre_deux_points(listeLieuxTries.get(listeLieuxTries.size() - 2),
+                pointDepart);
 
         temp[0] = listeLieuxTries;
         temp[1] = distanceTotale;
@@ -108,7 +70,7 @@ public class AlgoPCCVR {
     @Override
     public String toString() {
         StringBuilder res = new StringBuilder();
-        for (Lieux listePoint : listePoints) {
+        for (Ville2D listePoint : listePoints) {
             res.append(listePoint);
 
         }

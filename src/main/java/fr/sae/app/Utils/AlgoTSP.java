@@ -1,5 +1,10 @@
-    
-    public class AlgoTSP{
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import fr.sae.app.EucUtils;
+import fr.sae.app.Ville2D;
+
+public class AlgoTSP{
     
     private static int N;
     private static double[][] distances;
@@ -26,7 +31,7 @@
         return dp[mask][pos] = ans;
     }
 
-    private static void calculerDistances(ArrayList<Lieux> lieux) {
+    private static void calculerDistances(ArrayList<Ville2D> lieux) {
         N = lieux.size();
         distances = new double[N][N];
         dp = new double[1 << N][N];
@@ -37,7 +42,7 @@
 
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
-                distances[i][j] = lieux.get(i).distance_entre_deux_points(lieux.get(j));
+                distances[i][j] = EucUtils.distance_entre_deux_points(lieux.get(i),lieux.get(j));
             }
         }
     }
