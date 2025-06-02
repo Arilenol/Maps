@@ -8,7 +8,7 @@ import fr.sae.app.Ville2D;
 
 public class AlgoGlouton {
 
-    public static Object[] pluscourtchemin(List<Ville2D> listePointsRecherche) {
+    public static Object[] FctAlgoGlouton(List<Ville2D> listePointsRecherche) {
         List<Ville2D> ListeLieux = listePointsRecherche;
         List<Ville2D> listeLieuxTriesTemp = new ArrayList<>();
         double distanceTotale = 0;
