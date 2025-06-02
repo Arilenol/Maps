@@ -1,3 +1,4 @@
+package fr.sae.app.Utils;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -42,7 +43,7 @@ public class AlgoTSP{
 
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
-                distances[i][j] = EucUtils.distance_entre_deux_points(lieux.get(i),lieux.get(j));
+                distances[i][j] = EucUtils.distanceEntreDeuxPoints(lieux.get(i),lieux.get(j));
             }
         }
     }
