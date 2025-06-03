@@ -7,7 +7,7 @@ import org.junit.Test;
 public class TestGeoUtils {
 
 	@Test
-	public void testDistanceVilles() throws Exception {
+	public void testDistanceVilles() {
 		TableauVilles listeVilles = new TableauVilles();
 
 		try {
@@ -24,7 +24,7 @@ public class TestGeoUtils {
 		//Test des distances entre les Villes3D n°3 et n°4
 		assertEquals(540,GeoUtils.convertirVers3D(listeVilles.getTableauVille3D().get(2),
 				listeVilles.getTableauVille3D().get(3)),0);
-
+		
 	}
 
 }

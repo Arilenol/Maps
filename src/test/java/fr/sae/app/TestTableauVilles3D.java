@@ -10,7 +10,7 @@ import org.junit.Test;
 public class TestTableauVilles3D {
 	
 	@Test
-	public void testImportation() throws Exception {
+	public void testImportation() {
 		
 		TableauVilles listeVilles = new TableauVilles();
 
