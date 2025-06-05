@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.gui.carte.Carte;
 
 @SuppressWarnings("serial")
 public class Recherche extends JDialog {
@@ -71,7 +72,7 @@ public class Recherche extends JDialog {
 						JOptionPane.ERROR_MESSAGE);
 			}
 			if (tab.getTypeCoordonnees().equals("GEO")) {
-				PageTravail nmf = new PageTravail(tab);
+				Carte nmf = new Carte(tab);
 			} else {
 				PlanEuclidien nmf = new PlanEuclidien(tab);
 			}
