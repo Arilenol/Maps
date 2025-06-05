@@ -57,10 +57,6 @@ public class PageAccueil extends JFrame {
 		this.titre = new JLabel("SPS");
 		this.textAccueil = new JLabel("Shortest path search");
 		this.nouvFichier = new JButton("Nouveau fichier...");
-		this.menu = new JMenuBar();
-		this.nouv = new JMenuItem("Nouv Fichier...");
-		this.quitter = new JMenuItem("Quitter");
-		this.ouvrirMenu = new JMenuItem("Ouvrir Fichier...");
 		this.start = new JLabel("Commencer : ");
 		this.recherche = new JButton("Rechercher mon fichier...");
 
@@ -116,6 +112,10 @@ public class PageAccueil extends JFrame {
 	
 	private void initMenu() {
 		JMenu fichier = new JMenu("Fichier");
+		this.menu = new JMenuBar();
+		this.nouv = new JMenuItem("Nouv Fichier...");
+		this.quitter = new JMenuItem("Quitter");
+		this.ouvrirMenu = new JMenuItem("Ouvrir Fichier...");
 		fichier.add(this.nouv);
 		fichier.add(this.ouvrirMenu);
 		fichier.add(this.quitter);
