@@ -11,9 +11,9 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageAccueil;
-import fr.sae.gui.PageTravail;
 import fr.sae.gui.PlanEuclidien;
 import fr.sae.gui.Recherche;
+import fr.sae.gui.carte.Carte;
 
 public class PageAccueilListeners implements ActionListener {
 
@@ -63,7 +63,7 @@ public class PageAccueilListeners implements ActionListener {
 				e.printStackTrace();
 			}
 			if (tab.getTypeCoordonnees().equals("GEO")) {
-				PageTravail nmf = new PageTravail(tab);
+				Carte nmf = new Carte(tab);
 			} else {
 				PlanEuclidien nmf = new PlanEuclidien(tab);
 			}
