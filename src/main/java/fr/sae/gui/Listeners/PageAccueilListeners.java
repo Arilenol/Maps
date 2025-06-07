@@ -2,6 +2,8 @@ package fr.sae.gui.Listeners;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.IOException;
 
@@ -17,15 +19,16 @@ import fr.sae.gui.carte.Carte;
 
 public class PageAccueilListeners implements ActionListener {
 
-	private PageAccueil page;
+	private final PageAccueil page;
 
 	public PageAccueilListeners(PageAccueil maFenetre) {
 		this.page = maFenetre;
 
-		this.page.getQuitter().addActionListener(this);
-		this.page.getOuvrirMenu().addActionListener(this);
-		this.page.getOuvrir().addActionListener(this);
-		this.page.getRecherche().addActionListener(this);
+		page.getQuitter().addActionListener(this);
+		page.getOuvrirMenu().addActionListener(this);
+		page.getOuvrir().addActionListener(this);
+		page.getRecherche().addActionListener(this);
+		initEcouteursList();
 	}
 
 	@Override
@@ -41,38 +44,82 @@ public class PageAccueilListeners implements ActionListener {
 		}
 	}
 
-	private void ouvrirFichierDepuisBouton() {
-		File repertoirecourant = null;
-		try {
-			repertoirecourant = new File(".").getCanonicalFile();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		JFileChooser dialogue = new JFileChooser(repertoirecourant);
-		dialogue.setFileFilter(new FileNameExtensionFilter("Fichiers texte", "txt"));
-		int retour = dialogue.showOpenDialog(null);
+	private void initEcouteursList() {
+		page.getRecentFiles().addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (e.getClickCount() != 2)
+					return;
 
-		if (retour == JFileChooser.APPROVE_OPTION) {
-			this.page.setFichierchoisi(dialogue.getSelectedFile());
-			this.page.dispose();
-			TableauVilles tab = new TableauVilles();
-			try {
-				tab.setTableauvilledepFichier(this.page.getFichierchoisi().getName());
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			if (tab.getTypeCoordonnees().equals("GEO")) {
-				Carte nmf = new Carte(tab);
-			} else {
-				PlanEuclidien nmf = new PlanEuclidien(tab);
-			}
+				String nomFichier = page.getRecentFiles().getSelectedValue();
+				if (nomFichier == null)
+					return;
 
-		} else {
-			// Optionnel : afficher un message ou ignorer
-			JOptionPane.showMessageDialog(page, "Erreur : " + "\nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
-		}
-//		PageTravail nmf = new PageTravail(this.fichierchoisi);
+				TableauVilles tab = new TableauVilles();
+				try {
+					tab.setTableauvilledepFichier(nomFichier);
+				} catch (Exception ex) {
+					ex.printStackTrace();
+					return;
+				}
+
+				if ("GEO".equals(tab.getTypeCoordonnees())) {
+					new Carte(tab);
+				} else {
+					new PlanEuclidien(tab);
+				}
+
+				File fichierTrouve = null;
+				for (File file : page.getFiles().getFichiers()) {
+					if (file.getName().endsWith(nomFichier)) {
+						fichierTrouve = file;
+					}
+				}
+
+				page.setFichierchoisi(fichierTrouve);
+				page.getFiles().ajouterFichier(fichierTrouve);
+				page.getFiles().sauvegarderDansFichier();
+			}
+		});
 	}
 
+	private void ouvrirFichierDepuisBouton() {
+		File repertoireCourant;
+		try {
+			repertoireCourant = new File(".").getCanonicalFile();
+		} catch (IOException e) {
+			e.printStackTrace();
+			return;
+		}
+
+		JFileChooser chooser = new JFileChooser(repertoireCourant);
+		chooser.setFileFilter(new FileNameExtensionFilter("Fichiers texte", "txt"));
+		int retour = chooser.showOpenDialog(null);
+
+		if (retour == JFileChooser.APPROVE_OPTION) {
+			File fichierChoisi = chooser.getSelectedFile();
+			page.setFichierchoisi(fichierChoisi);
+			page.dispose();
+
+			TableauVilles tab = new TableauVilles();
+			try {
+				tab.setTableauvilledepFichier(fichierChoisi.getName());
+			} catch (Exception e) {
+				e.printStackTrace();
+				return;
+			}
+
+			if ("GEO".equals(tab.getTypeCoordonnees())) {
+				new Carte(tab);
+			} else {
+				new PlanEuclidien(tab);
+			}
+
+			page.getFiles().ajouterFichier(fichierChoisi);
+			page.getFiles().sauvegarderDansFichier();
+
+		} else {
+			JOptionPane.showMessageDialog(page, "Erreur : \nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
+		}
+	}
 }

@@ -29,8 +29,7 @@ import fr.sae.app.TableauVilles;
 public class Carte extends JFrame {
 
 	private final JXMapViewer v;
-	@SuppressWarnings("rawtypes")
-	private final JComboBox typecarte;
+	private final JComboBox<String> typecarte;
 	private final TableauVilles listeVilles;
 	private final JButton cmdClear, cmdAdd;
 	private final Set<MyWayPoint> waypoints = new HashSet<>();
@@ -51,10 +50,7 @@ public class Carte extends JFrame {
 	
 	
 	private boolean testFile() {
-		if (listeVilles.getTableauVille().size() == 0) {
-			return false;
-		}
-		return true;
+		return listeVilles.getTableauVille().isEmpty();
 	}
 
 	// === Initialisation carte ===
@@ -77,16 +73,17 @@ public class Carte extends JFrame {
 
 	// === Action changement type de carte ===
 	private void comboMapTypeActionPerformed(ActionEvent e) {
-		TileFactoryInfo info;
-		switch (typecarte.getSelectedIndex()) {
-		case 0 -> info = new OSMTileFactoryInfo();
-		case 1 -> info = new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.MAP);
-		case 2 -> info = new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.HYBRID);
-		default -> info = new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.SATELLITE);
-		}
-
-		DefaultTileFactory tileFactory = new DefaultTileFactory(info);
+		DefaultTileFactory tileFactory = new DefaultTileFactory(newTileFactoryInfo());
 		v.setTileFactory(tileFactory);
+	}
+	
+	private TileFactoryInfo newTileFactoryInfo() {
+		return switch (typecarte.getSelectedIndex()) {
+		case 0 -> new OSMTileFactoryInfo();
+		case 1 -> new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.MAP);
+		case 2 -> new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.HYBRID);
+		default -> new VirtualEarthTileFactoryInfo(VirtualEarthTileFactoryInfo.SATELLITE);
+		};
 	}
 
 	// === Initialisation des waypoints ===
@@ -116,7 +113,6 @@ public class Carte extends JFrame {
 
 		// Afficher liste villes
 		listeVilles.getTableauVille3D().forEach(ville -> {
-			System.out.println(ville);
 			waypoints.add(new MyWayPoint(ville.getId().toString(),
 					new GeoPosition(ville.getLongitude(), ville.getLatitude())));
 		});
