@@ -79,7 +79,7 @@ public class AlgoRandomCircuit {
     private void calculerDistanceTotale() {
         distanceTotale = 0.0;
 
-        if (ordreVisite.size() <= 1) {
+        if (ordreVisite.isEmpty()) {
             return;
         }
 
@@ -106,11 +106,9 @@ public class AlgoRandomCircuit {
      * @throws IllegalArgumentException si les types de villes sont incompatibles
      */
     private double calculerDistance(Ville ville1, Ville ville2) {
-        if (ville1 instanceof Ville2D && ville2 instanceof Ville2D) {
-            return EucUtils.distance_entre_deux_points((Ville2D) ville1, (Ville2D) ville2);
-        } else if (ville1 instanceof Ville3D && ville2 instanceof Ville3D) {
-            Ville3D v1 = (Ville3D) ville1;
-            Ville3D v2 = (Ville3D) ville2;
+        if (ville1 instanceof Ville2D v1 && ville2 instanceof Ville2D v2) {
+            return EucUtils.distance_entre_deux_points(v1, v2);
+        } else if (ville1 instanceof Ville3D v1 && ville2 instanceof Ville3D v2) {
             double dx = v1.getLatitude() - v2.getLatitude();
             double dy = v1.getLongitude() - v2.getLongitude();
             return Math.sqrt(dx * dx + dy * dy);
