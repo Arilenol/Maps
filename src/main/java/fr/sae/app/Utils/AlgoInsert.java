@@ -2,13 +2,26 @@ package fr.sae.app;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Algorithme d'insertion pour résoudre le problème du voyageur de commerce (TSP).
+ * <p>
+ * Cette classe construit un circuit qui passe par toutes les villes une seule fois
+ * et revient au point de départ, en essayant de minimiser la distance totale parcourue.
+ * L'algorithme fonctionne en insérant les villes une par une à la position optimale.
+ */
 public class AlgoInsert {
+
     private List<Integer> ordre;
     private double distanceTotale;
     private List<? extends Ville> villes;
     private int meilleurDepart;
     private double[][] matriceDistances;
 
+    /**
+     * Crée un algorithme d'insertion et calcule le circuit.
+     * 
+     * @param tableauVilles Tableau contenant les villes à visiter
+     */
     public AlgoInsert(TableauVilles tableauVilles) {
         this.villes = tableauVilles.getTableauVille();
 
@@ -22,6 +35,9 @@ public class AlgoInsert {
         genererMeilleurCircuit();
     }
 
+    /**
+     * Calcule les distances entre toutes les paires de villes et les stocke dans une matrice.
+     */
     private void precalculerMatriceDistances() {
         int nbVilles = villes.size();
         matriceDistances = new double[nbVilles][nbVilles];
@@ -48,6 +64,11 @@ public class AlgoInsert {
         }
     }
 
+    /**
+     * Cherche le meilleur circuit en testant différents points de départ.
+     * Pour les grands ensembles de villes, seul un sous-ensemble des points de départ est testé. 
+     * Le sous-ensemble permet d'améliorer les performances du calcul.
+     */
     public void genererMeilleurCircuit() {
         double meilleurDistance = Double.MAX_VALUE;
         List<Integer> meilleurOrdre = null;
@@ -70,6 +91,16 @@ public class AlgoInsert {
         this.distanceTotale = meilleurDistance;
     }
 
+    /**
+     * Génère un circuit avec  l'algorithme d'insertion.
+     
+     * L'algorithme commence par le point de départ, ajoute le point le plus proche,
+     * puis insère les autres villes une par une à la position optimale.
+     *
+     * @param indexDepart Indice de la ville de départ
+     * @param ordreResultat Liste qui sera remplie avec l'ordre des villes dans le circuit
+     * @return Distance totale du circuit
+     */
     private double genererCircuitParInsertion(int indexDepart, List<Integer> ordreResultat) {
         ordreResultat.clear();
         ordreResultat.add(indexDepart);
@@ -95,11 +126,24 @@ public class AlgoInsert {
         return calculerDistanceTotale(ordreResultat);
     }
 
+    /**
+     * Trie une liste d'indices de villes par ordre croissant de leur ID.
+     * 
+     * @param indices Liste d'indices
+     */
     private void trierParIdCroissant(List<Integer> indices) {
         indices.sort((index1, index2) -> 
             Integer.compare(villes.get(index1).getId(), villes.get(index2).getId()));
     }
 
+    /**
+     * Trouve la ville la plus proche d'une ville donnée parmi celles qui ne sont pas
+     * encore dans le circuit.
+     * 
+     * @param indexVille Indice de la ville de référence
+     * @param circuit Circuit en cours de génération (liste des indices des villes déjà ajoutées)
+     * @return Indice de la ville la plus proche, ou -1 si toutes les villes sont déjà ajoutées
+     */
     private int trouverVilleLaPlusProche(int indexVille, List<Integer> circuit) {
         int indexPlusProche = -1;
         double distanceMin = Double.MAX_VALUE;
@@ -118,6 +162,14 @@ public class AlgoInsert {
         return indexPlusProche;
     }
 
+    /**
+     * Insère une ville dans le circuit qui minimise le coût d'insertion.
+     * Pour chaque arête du circuit, on calcule le coût d'insertion, qui est la différence entre
+     * la nouvelle distanceet l'ancienne distance.
+     * 
+     * @param indexVille Indice de la ville à insérer
+     * @param circuit Circuit en cours de construction (sera modifié)
+     */
     private void insererVilleOptimale(int indexVille, List<Integer> circuit) {
         int meilleurePosition = 0;
         double meilleurCout = Double.MAX_VALUE;
@@ -140,6 +192,12 @@ public class AlgoInsert {
         circuit.add(meilleurePosition, indexVille);
     }
 
+    /**
+     * Calcule la distance totale d'un circuit.
+     * 
+     * @param circuit Liste des indices des villes dans l'ordre du circuit
+     * @return Distance totale du circuit
+     */
     private double calculerDistanceTotale(List<Integer> circuit) {
         double distance = 0.0;
 
@@ -156,6 +214,11 @@ public class AlgoInsert {
         return distance;
     }
 
+    /**
+     * Obtient la liste des villes dans l'ordre du circuit trouvé.
+     * 
+     * @return Liste des villes dans l'ordre du circuit, ou liste vide si aucun circuit n'a été trouvé
+     */
     public List<Ville> getCircuit() {
         if (ordre == null || ordre.isEmpty()) {
             return new ArrayList<>();
@@ -169,6 +232,11 @@ public class AlgoInsert {
         return circuit;
     }
 
+    /**
+     * Obtient la distance totale du circuit trouvé.
+     * 
+     * @return Distance totale du circuit
+     */
     public double getDistanceTotale() {
         return distanceTotale;
     }
