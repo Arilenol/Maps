@@ -6,8 +6,8 @@ public class Ville3D extends AbstractVille {
 	
 	public Ville3D(Integer id, double latitude, double longitude) {
 		super(id);
-		this.longitude = latitude;
-		this.latitude= longitude;
+		this.longitude = longitude;
+		this.latitude= latitude;
 	}
 	
 	public double getLatitude() {
