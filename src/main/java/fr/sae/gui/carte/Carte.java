@@ -26,7 +26,7 @@ import org.jxmapviewer.viewer.WaypointPainter;
 import fr.sae.app.TableauVilles;
 
 @SuppressWarnings("serial")
-public class Carte extends JFrame {
+public class Carte extends JPanel {
 
 	private final JXMapViewer v;
 	private final JComboBox<String> typecarte;
@@ -150,9 +150,7 @@ public class Carte extends JFrame {
 		// Ajout au JFrame
 		this.setLayout(new BorderLayout());
 		this.add(panneauPrincipal, BorderLayout.CENTER);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setSize(800, 600);
-		this.setLocationRelativeTo(null);
 		this.setVisible(true);
 	}
 }

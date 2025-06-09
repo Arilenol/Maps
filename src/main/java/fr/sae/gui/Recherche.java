@@ -12,9 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import fr.sae.app.TableauVilles;
-import fr.sae.gui.carte.Carte;
 
 @SuppressWarnings("serial")
 public class Recherche extends JDialog {
@@ -65,18 +63,13 @@ public class Recherche extends JDialog {
 			String fichier = this.saisi.getText();
 			TableauVilles tab = new TableauVilles();
 			try {
-				tab.setTableauvilledepFichier(fichier);
+				tab.setTableauVillesDepFichier(fichier);
 				this.dispose();
 			} catch (Exception ex) {
 				JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage() + "\nRéessayer", "Erreur",
 						JOptionPane.ERROR_MESSAGE);
 			}
-			if (tab.getTypeCoordonnees().equals("GEO")) {
-				Carte nmf = new Carte(tab);
-			} else {
-				PlanEuclidien nmf = new PlanEuclidien(tab);
-			}
-
+			new PageTravail(tab);
 
 		});
 

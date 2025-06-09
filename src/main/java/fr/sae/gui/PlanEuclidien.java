@@ -1,6 +1,7 @@
 package fr.sae.gui;
 
-import javax.swing.JFrame;
+import javax.swing.JPanel;
+
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -13,12 +14,10 @@ import org.jfree.data.xy.XYSeriesCollection;
 import fr.sae.app.TableauVilles;
 
 @SuppressWarnings("serial")
-public class PlanEuclidien extends JFrame {
+public class PlanEuclidien extends JPanel {
 
     public PlanEuclidien(TableauVilles tabDeVilles) {
     	setSize(800, 400);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
         XYSeries series = new XYSeries("Villes reliés");
 
@@ -51,7 +50,7 @@ public class PlanEuclidien extends JFrame {
         plot.setRenderer(renderer);
 
         ChartPanel panel = new ChartPanel(chart);
-        setContentPane(panel);
+        this.add(panel);
     }
 
 }
