@@ -1,6 +1,13 @@
-package fr.sae.app;
+package fr.sae.app.utils;
 import java.util.ArrayList;
 import java.util.List;
+
+import fr.sae.app.EucUtils;
+import fr.sae.app.GeoUtils;
+import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville;
+import fr.sae.app.Ville2D;
+import fr.sae.app.Ville3D;
 
 /**
  * Algorithme d'insertion pour résoudre le problème du voyageur de commerce (TSP).

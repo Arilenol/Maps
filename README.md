@@ -1,5 +1,18 @@
-# SAE205–GPI
+# SAE205–Lumières
 
+Téléchargement des JAR pour le build : 
+
+JXMapViewer2 version 2.8
+https://mvnrepository.com/artifact/org.jxmapviewer/jxmapviewer2/2.8
+
+JFreeChart version 1.5.6
+https://mvnrepository.com/artifact/org.jfree/jfreechart/1.5.6
+
+JCommon pour JFreeChart version 1.0.24
+https://mvnrepository.com/artifact/org.jfree/jcommon/1.0.24
+
+Commons-logging version 1.3.5
+https://mvnrepository.com/artifact/commons-logging/commons-logging/1.3.5
 
 
 ## Getting started
