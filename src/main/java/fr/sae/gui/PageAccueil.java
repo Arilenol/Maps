@@ -100,7 +100,7 @@ public class PageAccueil extends JFrame {
 		JPanel panneauButton = new JPanel(new GridBagLayout());
 		GridBagConstraints gc = new GridBagConstraints();
 
-		// ajout des boutons et labels (comme avant)
+		// ajout des boutons et labels
 		gc.gridy = 0;
 		gc.gridx = 0;
 		gc.weightx = 1.0;
@@ -140,8 +140,7 @@ public class PageAccueil extends JFrame {
 
 		scrollPane.setBorder(BorderFactory.createEmptyBorder());
 
-		// Retirer bordure interne de la JList (optionnel, souvent pas nécessaire mais
-		// plus propre)
+		// Retirer bordure interne de la JList
 		this.recentFiles.setBorder(BorderFactory.createEmptyBorder());
 
 		// Appliquer ton boutonToClicable sur les éléments de la liste via renderer

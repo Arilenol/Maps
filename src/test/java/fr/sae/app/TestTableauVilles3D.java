@@ -15,7 +15,7 @@ public class TestTableauVilles3D {
 		TableauVilles listeVilles = new TableauVilles();
 
 		try {
-			listeVilles.setTableauvilledepFichier("test8");
+			listeVilles.setTableauVillesDepFichier("test8");
 		} catch (Exception e) {
 			fail("Unexpected exeption while reading test8 file");
 		}

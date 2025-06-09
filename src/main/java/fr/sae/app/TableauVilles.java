@@ -1,5 +1,6 @@
 package fr.sae.app;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -70,7 +71,7 @@ public class TableauVilles {
 	 * @param une chaine qui est le nom de votre fichier
 	 * @throws Exception
 	 */
-	public void setTableauvilledepFichier(String fichier) throws Exception {
+	public void setTableauVillesDepFichier(String fichier) throws Exception {
 		boolean trouve = true;
 		String extrait = fichier;
 		int i;
@@ -80,21 +81,24 @@ public class TableauVilles {
 				if (extrait.equals(".txt")) {
 					trouve = false;
 				}
-
 			}
 		}
 
 		if (trouve == false) {
 			extrait = fichier.substring(0, i - 1);
 		}
+		// Chemin vers le fichier dans le dossier src/files
+		Path path = Paths.get("src/test/ressources").resolve(extrait + ".txt");
+		setTableauVillesDepFichier(path.toFile());
+	}
+
+	public void setTableauVillesDepFichier(File file) throws Exception {
 		try {
-			// Chemin vers le fichier dans le dossier src/files
-			Path path = Paths.get("src/test/ressources").resolve(extrait + ".txt");
 
 			// Ouvrir le fichier
 			// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
 			// quitte le try meme sur exception
-			try (FileInputStream file = new FileInputStream(path.toFile()); Scanner scanner = new Scanner(file)) {
+			try (FileInputStream fis = new FileInputStream(file); Scanner scanner = new Scanner(fis)) {
 				String line = null;
 				int nbligne = 0;
 				// Lire le fichier ligne par ligne
@@ -116,7 +120,6 @@ public class TableauVilles {
 										Double.parseDouble(mot[2]));
 								this.tableauVilles.add(v1);
 							}
-
 						}
 					}
 				}
@@ -149,4 +152,7 @@ public class TableauVilles {
 		return typeCoordonnees;
 	}
 
+	public void setTypeCoordonnees(String typeCoordonnees) {
+		this.typeCoordonnees = typeCoordonnees;
+	}
 }

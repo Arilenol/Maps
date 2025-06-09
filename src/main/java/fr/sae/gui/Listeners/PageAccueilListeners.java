@@ -13,9 +13,9 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageAccueil;
-import fr.sae.gui.PlanEuclidien;
+import fr.sae.gui.PageTravail;
 import fr.sae.gui.Recherche;
-import fr.sae.gui.carte.Carte;
+import fr.sae.gui.dialogs.ChoixFichier;
 
 public class PageAccueilListeners implements ActionListener {
 
@@ -25,6 +25,8 @@ public class PageAccueilListeners implements ActionListener {
 		this.page = maFenetre;
 
 		page.getQuitter().addActionListener(this);
+		page.getNouv().addActionListener(this);
+		page.getNouvFichier().addActionListener(this);
 		page.getOuvrirMenu().addActionListener(this);
 		page.getOuvrir().addActionListener(this);
 		page.getRecherche().addActionListener(this);
@@ -41,6 +43,22 @@ public class PageAccueilListeners implements ActionListener {
 			ouvrirFichierDepuisBouton();
 		} else if (source == page.getRecherche()) {
 			new Recherche();
+		} else if (source == page.getNouv() || (source == page.getNouvFichier())) {
+			ChoixFichier mf = new ChoixFichier(page);
+			mf.setVisible(true);
+			
+			TableauVilles tab = new TableauVilles();
+			if (mf.getChoixEuc().isSelected()) {
+				tab.setTypeCoordonnees("EUC");
+				new PageTravail(tab);
+			} else if (mf.getChoixGeo().isSelected()) {
+				tab.setTypeCoordonnees("GEO");
+				new PageTravail(tab);
+			}
+			else {
+				JOptionPane.showMessageDialog(page, "Aucun choix effectué", "Erreur", JOptionPane.ERROR_MESSAGE);
+			}
+			
 		}
 	}
 
@@ -57,16 +75,10 @@ public class PageAccueilListeners implements ActionListener {
 
 				TableauVilles tab = new TableauVilles();
 				try {
-					tab.setTableauvilledepFichier(nomFichier);
+					tab.setTableauVillesDepFichier(nomFichier);
 				} catch (Exception ex) {
 					ex.printStackTrace();
 					return;
-				}
-
-				if ("GEO".equals(tab.getTypeCoordonnees())) {
-					new Carte(tab);
-				} else {
-					new PlanEuclidien(tab);
 				}
 
 				File fichierTrouve = null;
@@ -79,6 +91,7 @@ public class PageAccueilListeners implements ActionListener {
 				page.setFichierchoisi(fichierTrouve);
 				page.getFiles().ajouterFichier(fichierTrouve);
 				page.getFiles().sauvegarderDansFichier();
+				new PageTravail(tab);
 			}
 		});
 	}
@@ -103,20 +116,14 @@ public class PageAccueilListeners implements ActionListener {
 
 			TableauVilles tab = new TableauVilles();
 			try {
-				tab.setTableauvilledepFichier(fichierChoisi.getName());
+				tab.setTableauVillesDepFichier(fichierChoisi);
 			} catch (Exception e) {
 				e.printStackTrace();
 				return;
 			}
-
-			if ("GEO".equals(tab.getTypeCoordonnees())) {
-				new Carte(tab);
-			} else {
-				new PlanEuclidien(tab);
-			}
-
 			page.getFiles().ajouterFichier(fichierChoisi);
 			page.getFiles().sauvegarderDansFichier();
+			new PageTravail(tab);
 
 		} else {
 			JOptionPane.showMessageDialog(page, "Erreur : \nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
