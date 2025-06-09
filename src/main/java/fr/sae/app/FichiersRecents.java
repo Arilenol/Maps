@@ -18,6 +18,10 @@ public class FichiersRecents {
 			fichiers.remove(fichiers.size() - 1); // max 4 fichiers
 		}
 	}
+	
+	public File getFichierSauvegarde() {
+		return fichierSauvegarde;
+	}
 
 	// Renvoie une copie de la liste actuelle
 	public List<File> getFichiers() {

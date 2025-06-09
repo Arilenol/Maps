@@ -12,7 +12,7 @@ public class TestTableauVilles2D {
 		TableauVilles listeVilles = new TableauVilles();
 
 		try {
-			listeVilles.setTableauvilledepFichier("test1");
+			listeVilles.setTableauVillesDepFichier("test1");
 		} catch (Exception e) {
 			fail("Unexpected exeption while reading test8 file");
 		}
