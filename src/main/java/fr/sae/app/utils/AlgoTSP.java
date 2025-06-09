@@ -1,4 +1,4 @@
-package fr.sae.app.Utils;
+package fr.sae.app.utils;
 import java.util.ArrayList;
 import java.util.Arrays;
 

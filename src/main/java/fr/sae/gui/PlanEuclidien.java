@@ -45,7 +45,7 @@ public class PlanEuclidien extends JPanel {
         // Permet d'afficher à la fois les points ET les lignes qui les relient
         XYLineAndShapeRenderer renderer = new XYLineAndShapeRenderer();
         renderer.setSeriesLinesVisible(0, true);
-        renderer.setSeriesShapesVisible(0, true);
+        renderer.setSeriesShapesVisible(0, true);	
 
         plot.setRenderer(renderer);
 

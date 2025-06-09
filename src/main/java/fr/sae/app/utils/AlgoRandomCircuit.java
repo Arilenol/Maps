@@ -1,8 +1,14 @@
-package fr.sae.app;
+package fr.sae.app.utils;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import fr.sae.app.EucUtils;
+import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville;
+import fr.sae.app.Ville2D;
+import fr.sae.app.Ville3D;
 
 
 public class AlgoRandomCircuit {

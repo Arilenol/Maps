@@ -1,10 +1,10 @@
-package test.java.fr.sae.app.utils;
+package fr.sae.app.utils;
 
 import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
-import fr.sae.app.AlgoRandomCircuit;
+import fr.sae.app.utils.AlgoRandomCircuit;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;

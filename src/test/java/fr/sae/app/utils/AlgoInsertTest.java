@@ -1,19 +1,22 @@
-package test.java.fr.sae.app.utils;
+package fr.sae.app.utils;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import org.junit.Before;
 import org.junit.Test;
 
-import fr.sae.app.AlgoInsert;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import fr.sae.app.utils.AlgoInsert;
 
 public class AlgoInsertTest {
 

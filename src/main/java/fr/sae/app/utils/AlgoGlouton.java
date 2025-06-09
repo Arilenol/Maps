@@ -1,4 +1,4 @@
-package fr.sae.app.Utils;
+package fr.sae.app.utils;
 
 public class AlgoGlouton {
 
