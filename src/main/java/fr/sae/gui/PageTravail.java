@@ -60,8 +60,8 @@ public class PageTravail extends JFrame {
 		// Split vertical : Carte en haut, résultats en bas
 		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, resultatsPanel);
 
-		// 30% pour la carte
-		splitVertical.setResizeWeight(0.3);
+		// 60% pour la carte
+		splitVertical.setResizeWeight(0.6);
 
 		JSplitPane splitPartieGauche = new JSplitPane(JSplitPane.VERTICAL_SPLIT, fichiersPanel, villesPanel);
 		splitPartieGauche.setResizeWeight(0.4);
@@ -70,7 +70,7 @@ public class PageTravail extends JFrame {
 		JSplitPane splitHorizontal = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitPartieGauche, splitVertical);
 
 		// 20% pour les fichiers et villes sélectionnées
-		splitHorizontal.setResizeWeight(0.2);
+		splitHorizontal.setResizeWeight(0.3);
 
 		getContentPane().add(splitHorizontal, BorderLayout.CENTER);
 
