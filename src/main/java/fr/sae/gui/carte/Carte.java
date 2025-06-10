@@ -114,7 +114,7 @@ public class Carte extends JPanel {
 		// Afficher liste villes
 		listeVilles.getTableauVille3D().forEach(ville -> {
 			waypoints.add(new MyWayPoint(ville.getId().toString(),
-					new GeoPosition(ville.getLongitude(), ville.getLatitude())));
+					new GeoPosition(ville.getLatitude(), ville.getLongitude())));
 		});
 		initWayPoint();
 
