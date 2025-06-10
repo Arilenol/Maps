@@ -1,7 +1,6 @@
 package fr.sae;
 
 import javax.swing.SwingUtilities;
-
 import fr.sae.gui.PageAccueil;
 
 public class visuel {
@@ -16,7 +15,7 @@ public class visuel {
 //		TableauVilles listeVilles = new TableauVilles();
 //
 //		try {
-//			listeVilles.setTableauvilledepFichier("test8");
+//			listeVilles.setTableauVillesDepFichier("test8");
 //		} catch (Exception e) {
 //			e.printStackTrace();
 //		}

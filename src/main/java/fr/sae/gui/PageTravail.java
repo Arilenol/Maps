@@ -2,7 +2,6 @@ package fr.sae.gui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -41,7 +40,7 @@ public class PageTravail extends JFrame {
 		JPanel fichiersPanel = new JPanel(new BorderLayout());
 		fichiersPanel.add(new JLabel("Fichiers"), BorderLayout.NORTH);
 		fichiersPanel.add(new JList<>(new String[] { "fichier1.txt", "itineraire.txt" }), BorderLayout.CENTER);
-		
+
 		JPanel villesPanel = new JPanel(new BorderLayout());
 		villesPanel.add(new JLabel("Ville(s) sélectionnée(s) : "), BorderLayout.NORTH);
 		villesPanel.add(new JList<>(new String[] { "Lyon", "Madrid" }), BorderLayout.CENTER);
@@ -61,10 +60,9 @@ public class PageTravail extends JFrame {
 		// Split vertical : Carte en haut, résultats en bas
 		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, resultatsPanel);
 
-		// 70% pour la carte
-		splitVertical.setResizeWeight(0.6);
-		
-		
+		// 30% pour la carte
+		splitVertical.setResizeWeight(0.3);
+
 		JSplitPane splitPartieGauche = new JSplitPane(JSplitPane.VERTICAL_SPLIT, fichiersPanel, villesPanel);
 		splitPartieGauche.setResizeWeight(0.4);
 
@@ -72,7 +70,7 @@ public class PageTravail extends JFrame {
 		JSplitPane splitHorizontal = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitPartieGauche, splitVertical);
 
 		// 20% pour les fichiers et villes sélectionnées
-		splitHorizontal.setResizeWeight(0.3);
+		splitHorizontal.setResizeWeight(0.2);
 
 		getContentPane().add(splitHorizontal, BorderLayout.CENTER);
 
@@ -86,7 +84,7 @@ public class PageTravail extends JFrame {
 		// Création de la barre de menu
 		this.menu = new JMenuBar();
 
-		// Création des items de menu 
+		// Création des items de menu
 
 		// Fichier
 		this.nouv = new JMenuItem("Nouveau Fichier...");
@@ -98,27 +96,27 @@ public class PageTravail extends JFrame {
 		// Aide
 		this.documentation = new JMenuItem("Documentation");
 
-		// Construction du menu "Fichier" 
-		fichier.add(this.nouv); 
+		// Construction du menu "Fichier"
+		fichier.add(this.nouv);
 		fichier.addSeparator();
 
-		fichier.add(this.ouvrirMenu); 
+		fichier.add(this.ouvrirMenu);
 		fichier.add(this.enregistrer);
 		fichier.addSeparator();
 
-		fichier.add(this.imprimer); 
+		fichier.add(this.imprimer);
 		fichier.addSeparator();
 
-		fichier.add(this.quitter); 
+		fichier.add(this.quitter);
 
-		// Construction du menu "Aide" 
-		aide.add(this.documentation); 
+		// Construction du menu "Aide"
+		aide.add(this.documentation);
 
-		// Ajout des menus à la barre de menu 
+		// Ajout des menus à la barre de menu
 		this.menu.add(fichier);
 		this.menu.add(aide);
 
-		// Intégration de la barre dans la fenêtre 
+		// Intégration de la barre dans la fenêtre
 		this.setJMenuBar(menu);
 	}
 
@@ -170,6 +168,4 @@ public class PageTravail extends JFrame {
 		this.documentation = documentation;
 	}
 
-	
-	
 }
