@@ -1,4 +1,4 @@
-package fr.sae.app.Utils;
+package fr.sae.app.utils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
@@ -10,11 +10,11 @@ import fr.sae.app.Ville2D;
  *
  * @author romai
  */
-public class AlgoPCCVR {
+public class AlgoPCCVRVersEuc {
 
     private List<Ville2D> listePoints;
 
-    public AlgoPCCVR(List<Ville2D> listePoints) {
+    public AlgoPCCVRVersEuc(List<Ville2D> listePoints) {
         this.listePoints = listePoints;
 
     }

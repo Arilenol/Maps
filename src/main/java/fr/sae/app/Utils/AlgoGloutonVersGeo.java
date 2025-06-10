@@ -1,41 +1,42 @@
-package fr.sae.app.Utils;
+package fr.sae.app.utils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import fr.sae.app.EucUtils;
-import fr.sae.app.Ville2D;
+import fr.sae.app.GeoUtils;
+import fr.sae.app.Ville3D;
 
-public class AlgoGlouton {
+public class AlgoGloutonVersGeo {
 
     /**
      * Renvoie un tableau contenant la liste des villes triées selon un algorithme
      * glouton
      * 
      * @author Romain DC
-     * @param listePointsRecherche List<Ville2D> La liste des points dans un plan
-     *                             euclidien
+     * @param listePointsRecherche List<Ville3D> La liste des points avec des
+     *                             coordonnées géographiques
+     * 
      * @return tab Object[] contient le chemin à l'indice 0 et sa distance à
      *         l'indice 1
      */
-    public static Object[] FctAlgoGlouton(List<Ville2D> listePointsRecherche) {
+    public static Object[] FctAlgoGlouton(List<Ville3D> listePointsRecherche) {
         Object[] tab = new Object[2]; // [chemin, distanceMin]
         tab[1] = Double.MAX_VALUE;
 
         for (int i = 0; i < listePointsRecherche.size(); i++) {
-            List<Ville2D> ListeLieux = new ArrayList<>(listePointsRecherche); // copie
-            List<Ville2D> cheminTemp = new ArrayList<>();
+            List<Ville3D> ListeLieux = new ArrayList<>(listePointsRecherche); // copie
+            List<Ville3D> cheminTemp = new ArrayList<>();
             double distanceTotale = 0;
 
-            Ville2D pointDepart = ListeLieux.get(i);
+            Ville3D pointDepart = ListeLieux.get(i);
             ListeLieux.remove(i);
             cheminTemp.add(pointDepart);
 
-            Ville2D current = pointDepart;
+            Ville3D current = pointDepart;
 
             while (!ListeLieux.isEmpty()) {
-                Object[] res = EucUtils.pointPlusProche(current, ListeLieux);
-                Ville2D prochain = (Ville2D) res[0];
+                Object[] res = GeoUtils.pointPlusProche(current, ListeLieux);
+                Ville3D prochain = (Ville3D) res[0];
                 double dist = (double) res[1];
 
                 cheminTemp.add(prochain);
@@ -45,7 +46,7 @@ public class AlgoGlouton {
             }
 
             // Retour au point de départ
-            distanceTotale += EucUtils.distance_entre_deux_points(current, pointDepart);
+            distanceTotale += GeoUtils.convertirVers3D(current, pointDepart);
             cheminTemp.add(pointDepart);
 
             if ((double) tab[1] > distanceTotale) {

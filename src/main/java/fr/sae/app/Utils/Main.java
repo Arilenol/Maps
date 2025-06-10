@@ -1,4 +1,4 @@
-package fr.sae.app.Utils;
+package fr.sae.app.utils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +6,6 @@ import fr.sae.app.Ville2D;
 
 public class Main {
     public static void main(String[] args) {
-        // Initialisation des points du trapèze
         List<Ville2D> lieux = new ArrayList<>();
         lieux.add(new Ville2D(0, -6.7844, -6.0739));
         lieux.add(new Ville2D(1, -5.8699, 7.5147));
@@ -311,10 +310,10 @@ public class Main {
 
         List<Ville2D> copiePoints = new ArrayList<>(lieux);
         // Appel de l'algorithme glouton
-        Object[] resultat = AlgoGlouton.FctAlgoGlouton(lieux);
-        Object[] resultat2 = AlgoPCCVR.fonction_plus_court_chemin_point_depart(copiePoints.get(0),
+        Object[] resultat = AlgoGloutonVersEuc.FctAlgoGlouton(lieux);
+        Object[] resultat2 = AlgoPCCVRVersEuc.fonction_plus_court_chemin_point_depart(copiePoints.get(0),
                 new ArrayList<>(copiePoints));
-        Object[] resultat3 = AlgoPCCVR.fonction_plus_court_chemin_glouton(new ArrayList<>(copiePoints));
+        Object[] resultat3 = AlgoPCCVRVersEuc.fonction_plus_court_chemin_glouton(new ArrayList<>(copiePoints));
 
         // Extraction des résultats
         @SuppressWarnings("unchecked")
