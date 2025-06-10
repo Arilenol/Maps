@@ -24,15 +24,22 @@ import fr.sae.app.TableauVilles;
 @SuppressWarnings("serial")
 public class PlanEuclidien extends JPanel {
 
+	private TableauVilles tab;
 	private XYSeries series;
-	
-    public PlanEuclidien(TableauVilles tabDeVilles) {
-        setVisible(true);
+
+	public PlanEuclidien(TableauVilles tabDeVilles) {
+		this.tab = tabDeVilles;
+		setVisible(true);
+
+		this.initComposants();
+	}
+
+	private void initComposants() {
         this.series = new XYSeries("Villes reliés");
 
         // Faut ajouter les villes ici (x, y)
         // test juste avec des series
-        tabDeVilles.getTableauVille2D().forEach(ville -> {
+        tab.getTableauVille2D().forEach(ville -> {
         	series.add(ville.getX(),ville.getY());
         });
 
@@ -85,11 +92,7 @@ public class PlanEuclidien extends JPanel {
                 // Rien ici
             }
         });
-
         this.add(panel);
-    }
+	}
     
-    
-    
-
 }
