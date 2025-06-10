@@ -30,7 +30,6 @@ public class EucUtils {
 
     public static Object[] pointPlusProche(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
         Object[] tab = new Object[2];
-        double distanceMini;
         tab[0] = listePointsRecherche.get(0);
         tab[1] = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(0));
 
