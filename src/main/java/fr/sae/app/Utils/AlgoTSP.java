@@ -1,6 +1,6 @@
 package fr.sae.app.Utils;
-import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import fr.sae.app.EucUtils;
 import fr.sae.app.Ville2D;
@@ -12,7 +12,7 @@ public class AlgoTSP{
     private static double[][] dp;
     // Méthode TSP avec masquage binaire (programmation dynamique)
 
-    private static double tsp(int mask, int pos) {
+    public static double tsp(int mask, int pos) {
         if (mask == (1 << N) - 1) {
             return distances[pos][0];
         }
@@ -32,7 +32,7 @@ public class AlgoTSP{
         return dp[mask][pos] = ans;
     }
 
-    private static void calculerDistances(ArrayList<Ville2D> lieux) {
+    public static void calculerDistances(List<Ville2D> lieux) {
         N = lieux.size();
         distances = new double[N][N];
         dp = new double[1 << N][N];

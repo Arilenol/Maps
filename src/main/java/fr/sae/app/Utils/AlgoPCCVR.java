@@ -19,7 +19,7 @@ public class AlgoPCCVR {
 
     }
 
-    public Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
+    public static Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
 
         List<Ville2D> listeLieuxTries = new ArrayList<>();
         Stack<Ville2D> pileLieuxTries = new Stack<>();
