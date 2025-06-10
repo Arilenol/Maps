@@ -34,9 +34,9 @@ public class CoordoneesAleatoires {
      */
     public static Ville3D CoordoneesAleatoires3D(TableauVilles tab) {
         int rangeLtt = (4580 - 4569) + 1;
-        int rangeLong = (480 - 479) + 1;
-        double randomx = (double) ((rangeLtt * Math.random()+4569))/100;
-        double randomy = (double) ((rangeLong * Math.random()+479))/100;
+        int rangeLong = (490 - 479) + 1;
+        double randomx = (double) ((rangeLong *  Math.random()+4569))/100;
+        double randomy = (double) ((rangeLtt *  Math.random()+479))/100;
         Ville3D nouv = new Ville3D(tab.getTableauVille3D().size(),randomx,randomy);
         return nouv;
 
