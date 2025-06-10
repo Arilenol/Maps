@@ -8,38 +8,44 @@ import fr.sae.app.Ville2D;
 
 public class AlgoGlouton {
 
-    public static Object[] FctAlgoGlouton(List<Ville2D> listePointsRecherche) {
-        List<Ville2D> ListeLieux = listePointsRecherche;
-        List<Ville2D> listeLieuxTriesTemp = new ArrayList<>();
+public static Object[] FctAlgoGlouton(List<Ville2D> listePointsRecherche) {
+    Object[] tab = new Object[2]; // [chemin, distanceMin]
+    tab[1] = Double.MAX_VALUE;
+
+    for (int i = 0; i < listePointsRecherche.size(); i++) {
+        List<Ville2D> ListeLieux = new ArrayList<>(listePointsRecherche); // copie
+        List<Ville2D> cheminTemp = new ArrayList<>();
         double distanceTotale = 0;
-        Object[] tab = new Object[2];
-        
-        for (int i = 0; i < ListeLieux.size(); i++) {
-            listeLieuxTriesTemp = new ArrayList<>();
-            ListeLieux = listePointsRecherche;
-            Ville2D pointDepart = ListeLieux.get(i);
-            ListeLieux.remove(i);
-            listeLieuxTriesTemp.add(pointDepart);
-            for (int j = 0; j < ListeLieux.size(); i++) {
-                listeLieuxTriesTemp.add((Ville2D) EucUtils.pointPlusProche(listeLieuxTriesTemp.get(j), ListeLieux)[0]);
-                distanceTotale += (double) EucUtils.pointPlusProche(listeLieuxTriesTemp.get(j), ListeLieux)[1];
-                ListeLieux.remove(listeLieuxTriesTemp.get(j));
-            }
-            listeLieuxTriesTemp.add(pointDepart);
-            distanceTotale+=EucUtils.distance_entre_deux_points(listeLieuxTriesTemp.getLast(), listeLieuxTriesTemp.get(listeLieuxTriesTemp.size()-2));
-            if (tab[0] == null) {
-                tab[0] = listeLieuxTriesTemp;
-                tab[1] = distanceTotale;
-            } else {
-                if (distanceTotale < (double) tab[1]) {
-                    tab[0] = listeLieuxTriesTemp;
-                    tab[1] = distanceTotale;
-                }
-            }
+
+        Ville2D pointDepart = ListeLieux.get(i);
+        ListeLieux.remove(i);
+        cheminTemp.add(pointDepart);
+
+        Ville2D current = pointDepart;
+
+        while (!ListeLieux.isEmpty()) {
+            Object[] res = EucUtils.pointPlusProche(current, ListeLieux);
+            Ville2D prochain = (Ville2D) res[0];
+            double dist = (double) res[1];
+
+            cheminTemp.add(prochain);
+            distanceTotale += dist;
+            ListeLieux.remove(prochain);
+            current = prochain;
         }
 
-        return tab;
+        // Retour au point de départ
+        distanceTotale += EucUtils.distance_entre_deux_points(current, pointDepart);
+        cheminTemp.add(pointDepart);
 
+        if ((double) tab[1] > distanceTotale) {
+            tab[0] = cheminTemp;
+            tab[1] = distanceTotale;
+        }
     }
+
+    return tab;
+}
+
 
 }

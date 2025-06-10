@@ -17,7 +17,8 @@ public class Main {
         List<Ville2D> copiePoints = new ArrayList<>(lieux);
         // Appel de l'algorithme glouton
         Object[] resultat = AlgoGlouton.FctAlgoGlouton(lieux);
-        Object[] resultat2 = AlgoPCCVR.fonction_plus_court_chemin(copiePoints.get(1), lieux);
+        Object[] resultat2 = AlgoPCCVR.fonction_plus_court_chemin(copiePoints.get(1), new ArrayList<>(copiePoints));
+
 
         // Extraction des résultats
         @SuppressWarnings("unchecked")
@@ -30,8 +31,6 @@ public class Main {
             System.out.println(v);
         }
         System.out.println("Distance totale : " + distance);
-
-
 
         // Extraction des résultats
         @SuppressWarnings("unchecked")
