@@ -19,7 +19,7 @@ public class AlgoPCCVR {
 
     }
 
-    public static Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
+    public static Object[] fonction_plus_court_chemin_point_depart(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
 
         List<Ville2D> listeLieuxTries = new ArrayList<>();
         Stack<Ville2D> pileLieuxTries = new Stack<>();
@@ -68,6 +68,25 @@ public class AlgoPCCVR {
 
         return temp;
     }
+
+public static Object[] fonction_plus_court_chemin_glouton(List<Ville2D> listePointsRecherche) {
+    Object[] parcours_mini = new Object[2];
+    parcours_mini[0] = null;
+    parcours_mini[1] = Double.MAX_VALUE;
+
+    for (int i = 0; i < listePointsRecherche.size(); i++) {
+        Ville2D pointDepart = listePointsRecherche.get(i);
+        List<Ville2D> copieListe = new ArrayList<>(listePointsRecherche); // pour éviter les effets de bord
+        Object[] temp = fonction_plus_court_chemin_point_depart(pointDepart, copieListe);
+
+        if ((double) temp[1] < (double) parcours_mini[1]) {
+            parcours_mini = temp;
+        }
+    }
+
+    return parcours_mini;
+}
+
 
     @Override
     public String toString() {
