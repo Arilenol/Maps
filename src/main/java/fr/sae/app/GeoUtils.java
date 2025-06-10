@@ -1,5 +1,7 @@
 package fr.sae.app;
 
+import java.util.List;
+
 public class GeoUtils {
 
 	// Rayon de la Terre
@@ -51,42 +53,109 @@ public class GeoUtils {
 		double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
 
 		double angle = Math
-				.acos(Math.sin(lambdaA) * Math.sin(lambdaB) + Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
+				.acos(Math.sin(lambdaA) * Math.sin(lambdaB)
+						+ Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
 
 		return (int) (EARTH_RADIUS_KM * angle);
 
 	}
-//	
-//	public static double convertirVers3DBis(Ville3D v1, Ville3D v2) {
-//
-//		double phiA = convertirVersDegreDecimal(v1.getLongitude());
-//		double phiB = convertirVersDegreDecimal(v2.getLongitude());
-//		double lambdaA = convertirVersDegreDecimal(v1.getLatitude());
-//		double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
-//
-//		
-//		BigDecimal sinPhiAxSinPhiB = BigDecimal.valueOf(Math.sin(phiA)).multiply(BigDecimal.valueOf(Math.sin(phiB)));
-//		BigDecimal cosPhiAxCosPhiB = BigDecimal.valueOf(Math.cos(phiA)).multiply(BigDecimal.valueOf(Math.cos(phiB)));
-//		BigDecimal lambdaALambdaB = BigDecimal.valueOf(lambdaA).subtract(BigDecimal.valueOf(lambdaB), MC);
-//		BigDecimal cosLambdaALambdaB = BigDecimal.valueOf(Math.cos(lambdaALambdaB.doubleValue()));
-//		
-//		double angle = Math.acos(cosPhiAxCosPhiB.multiply(cosLambdaALambdaB, MC).add(sinPhiAxSinPhiB, MC).doubleValue());
-//		
-//		return EARTH_RADIUS_KM * angle;
-//
-//	}
-//
-//	private static final MathContext MC = new MathContext(50, RoundingMode.FLOOR);
-//	private static final BigDecimal ONE_HUNDRED_EIGHTY = BigDecimal.valueOf(180);
-//	private static final BigDecimal SIXTY = BigDecimal.valueOf(60);
-//	private static final BigDecimal PI = new BigDecimal(Math.PI);	
-//	
-//	public static double convertirVersDegreDecimalBis(double nombre) {
-//		BigDecimal bd = BigDecimal.valueOf(nombre);
-//		BigDecimal dValue = BigDecimal.valueOf(bd.intValue()).abs();
-//		BigDecimal mValue = bd.remainder(BigDecimal.ONE).movePointRight(bd.scale()).abs();
-//		BigDecimal dd = mValue.divide(SIXTY,MC).add(dValue);
-//		return dd.divide(ONE_HUNDRED_EIGHTY, MC).multiply(PI).doubleValue();
-//	}
+
+	/**
+	 * Renvoie le point le plus proche d'un point donné en paramètre
+	 * 
+	 * @author Romain DC
+	 * @param pointDepart          Ville3D La ville dont on cherche le point le plus
+	 *                             proche
+	 * @param listePointsRecherche List<Ville3D> La liste des villes dans laquelle
+	 *                             on cherche
+	 * @return tab[0] ville la plus proche et tab[1] la distance entre le
+	 *         pointDepart et la ville la plus proche
+	 */
+
+	public static Object[] pointPlusProche(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
+		Object[] tab = new Object[2];
+		tab[0] = listePointsRecherche.get(0);
+		tab[1] = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(0));
+
+		for (int i = 1; i < listePointsRecherche.size(); i++) {
+			double distance = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(i));
+			if (distance < (double) tab[1]) {
+				tab[0] = listePointsRecherche.get(i);
+				tab[1] = distance;
+			}
+
+		}
+		return tab;
+
+	}
+
+	/**
+	 * Renvoie le point le plus loin d'un point donné en paramètre
+	 * 
+	 * @author Romain DC
+	 * @param pointDepart          Ville3D La ville dont on cherche le point le plus
+	 *                             proche
+	 * @param listePointsRecherche List<Ville3D> La liste des villes dans laquelle
+	 *                             on cherche
+	 * @return tab[0] ville la plus proche et tab[1] la distance entre le
+	 *         pointDepart et la ville la plus proche
+	 */
+
+	public static Ville3D pointPlusLoin(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
+		Ville3D pointPlusLoin = listePointsRecherche.get(0);
+		double distanceMax;
+		distanceMax = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(0));
+
+		for (int i = 1; i < listePointsRecherche.size(); i++) {
+			double distance = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(i));
+			if (distance > distanceMax) {
+				pointPlusLoin = listePointsRecherche.get(i);
+				distanceMax = distance;
+			}
+
+		}
+		return pointPlusLoin;
+
+	}
+
+	//
+	// public static double convertirVers3DBis(Ville3D v1, Ville3D v2) {
+	//
+	// double phiA = convertirVersDegreDecimal(v1.getLongitude());
+	// double phiB = convertirVersDegreDecimal(v2.getLongitude());
+	// double lambdaA = convertirVersDegreDecimal(v1.getLatitude());
+	// double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
+	//
+	//
+	// BigDecimal sinPhiAxSinPhiB =
+	// BigDecimal.valueOf(Math.sin(phiA)).multiply(BigDecimal.valueOf(Math.sin(phiB)));
+	// BigDecimal cosPhiAxCosPhiB =
+	// BigDecimal.valueOf(Math.cos(phiA)).multiply(BigDecimal.valueOf(Math.cos(phiB)));
+	// BigDecimal lambdaALambdaB =
+	// BigDecimal.valueOf(lambdaA).subtract(BigDecimal.valueOf(lambdaB), MC);
+	// BigDecimal cosLambdaALambdaB =
+	// BigDecimal.valueOf(Math.cos(lambdaALambdaB.doubleValue()));
+	//
+	// double angle = Math.acos(cosPhiAxCosPhiB.multiply(cosLambdaALambdaB,
+	// MC).add(sinPhiAxSinPhiB, MC).doubleValue());
+	//
+	// return EARTH_RADIUS_KM * angle;
+	//
+	// }
+	//
+	// private static final MathContext MC = new MathContext(50,
+	// RoundingMode.FLOOR);
+	// private static final BigDecimal ONE_HUNDRED_EIGHTY = BigDecimal.valueOf(180);
+	// private static final BigDecimal SIXTY = BigDecimal.valueOf(60);
+	// private static final BigDecimal PI = new BigDecimal(Math.PI);
+	//
+	// public static double convertirVersDegreDecimalBis(double nombre) {
+	// BigDecimal bd = BigDecimal.valueOf(nombre);
+	// BigDecimal dValue = BigDecimal.valueOf(bd.intValue()).abs();
+	// BigDecimal mValue =
+	// bd.remainder(BigDecimal.ONE).movePointRight(bd.scale()).abs();
+	// BigDecimal dd = mValue.divide(SIXTY,MC).add(dValue);
+	// return dd.divide(ONE_HUNDRED_EIGHTY, MC).multiply(PI).doubleValue();
+	// }
 
 }

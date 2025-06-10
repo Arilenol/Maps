@@ -1,7 +1,5 @@
 package fr.sae.app.utils;
-
 import java.util.ArrayList;
-
 import java.util.List;
 import java.util.Stack;
 
@@ -12,16 +10,24 @@ import fr.sae.app.Ville2D;
  *
  * @author romai
  */
-public class AlgoPCCVR {
+public class AlgoPCCVRVersEuc {
 
     private List<Ville2D> listePoints;
 
-    public AlgoPCCVR(List<Ville2D> listePoints) {
+    public AlgoPCCVRVersEuc(List<Ville2D> listePoints) {
         this.listePoints = listePoints;
 
     }
 
-    public Object[] fonction_plus_court_chemin(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
+    /**
+     * Renvoie un tableau contenant la liste des villes triées selon un algorithme en cercle
+     * 
+     * @author Romain DC
+     * @param listePointsRecherche List<Ville2D> La liste des points dans un plan euclidien
+     * @param pointDepart Ville2D le point de départ pour le parcours 
+     * @return tab Object[] contient le chemin à l'indice 0 et sa distance à l'indice 1
+     */
+    public static Object[] fonction_plus_court_chemin_point_depart(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
 
         List<Ville2D> listeLieuxTries = new ArrayList<>();
         Stack<Ville2D> pileLieuxTries = new Stack<>();
@@ -70,6 +76,32 @@ public class AlgoPCCVR {
 
         return temp;
     }
+
+ /**
+     * Renvoie un tableau contenant la liste des villes triées selon un algorithme en cercle combiné avec le glouton pour un résultat plus court
+     * 
+     * @author Romain DC
+     * @param listePointsRecherche List<Ville2D> La liste des points dans un plan euclidien
+     * @return tab Object[] contient le chemin à l'indice 0 et sa distance à l'indice 1
+     */   
+public static Object[] fonction_plus_court_chemin_glouton(List<Ville2D> listePointsRecherche) {
+    Object[] parcours_mini = new Object[2];
+    parcours_mini[0] = null;
+    parcours_mini[1] = Double.MAX_VALUE;
+
+    for (int i = 0; i < listePointsRecherche.size(); i++) {
+        Ville2D pointDepart = listePointsRecherche.get(i);
+        List<Ville2D> copieListe = new ArrayList<>(listePointsRecherche);
+        Object[] temp = fonction_plus_court_chemin_point_depart(pointDepart, copieListe);
+
+        if ((double) temp[1] < (double) parcours_mini[1]) {
+            parcours_mini = temp;
+        }
+    }
+
+    return parcours_mini;
+}
+
 
     @Override
     public String toString() {
