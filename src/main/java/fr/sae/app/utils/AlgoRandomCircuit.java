@@ -17,6 +17,7 @@ public class AlgoRandomCircuit {
     private double distanceTotale;
     private Random random;
     private List<? extends Ville> villes;
+    private long tempsExecution; // Temps d'exécution en millisecondes
 
     /**
      * Crée un nouveau circuit aléatoire à partir d'un tableau de villes.
@@ -45,6 +46,8 @@ public class AlgoRandomCircuit {
      *
      */
     public void genererCircuitHamiltonienAleatoire() {
+        long debut = System.currentTimeMillis();
+        
         int nbVilles = villes.size();
 
         ordreVisite = new ArrayList<>(nbVilles);
@@ -54,6 +57,9 @@ public class AlgoRandomCircuit {
 
         melangerIndices();
         calculerDistanceTotale();
+        
+        long fin = System.currentTimeMillis();
+        this.tempsExecution = fin - debut;
     }
 
     /**
@@ -148,5 +154,30 @@ public class AlgoRandomCircuit {
      */
     public double getDistanceTotale() {
         return distanceTotale;
+    }
+    
+    /**
+     * Retourne le temps d'exécution de l'algorithme en millisecondes.
+     *
+     * @return Temps d'exécution en millisecondes
+     */
+    public long getTempsExecution() {
+        return tempsExecution;
+    }
+    
+    /**
+     * Retourne le nombre de villes dans le circuit.
+     *
+     * @return Nombre de villes
+     */
+    public int getNombreVilles() {
+        return villes.size();
+    }
+
+    @Override
+    public String toString() {
+        return "AlgoRandomCircuit : avec  " + getNombreVilles() + " pour une distance totale - " + getDistanceTotale() +" " +
+                "Et un temps d'execution de " + getTempsExecution() + " ms";
+
     }
 }

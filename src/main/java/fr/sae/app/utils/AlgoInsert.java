@@ -23,6 +23,7 @@ public class AlgoInsert {
     private List<? extends Ville> villes;
     private int meilleurDepart;
     private double[][] matriceDistances;
+    private long tempsExecution; // Temps d'exécution en millisecondes
 
     /**
      * Crée un algorithme d'insertion et calcule le circuit.
@@ -35,11 +36,17 @@ public class AlgoInsert {
         if (villes.isEmpty()) {
             ordre = new ArrayList<>();
             distanceTotale = 0.0;
+            tempsExecution = 0;
             return;
         }
 
+        long debut = System.currentTimeMillis();
+        
         precalculerMatriceDistances();
         genererMeilleurCircuit();
+        
+        long fin = System.currentTimeMillis();
+        this.tempsExecution = fin - debut;
     }
 
     /**
@@ -247,4 +254,29 @@ public class AlgoInsert {
     public double getDistanceTotale() {
         return distanceTotale;
     }
+    
+    /**
+     * Retourne le temps d'exécution de l'algorithme en millisecondes.
+     *
+     * @return Temps d'exécution en millisecondes
+     */
+    public long getTempsExecution() {
+        return tempsExecution;
+    }
+    
+    /**
+     * Retourne le nombre de villes dans le circuit.
+     *
+     * @return Nombre de villes
+     */
+    public int getNombreVilles() {
+        return villes.size();
+    }
+
+    @Override
+    public String toString() {
+        return "Algorithme par Insert : avec  " + getNombreVilles() + " villes pour une distance totale de  " + getDistanceTotale() +" " +
+                "Et un temps d'execution de " + getTempsExecution() + " ms";
+    }
+
 }
