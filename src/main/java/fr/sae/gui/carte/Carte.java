@@ -17,7 +17,7 @@ import org.jxmapviewer.JXMapViewer;
 import org.jxmapviewer.OSMTileFactoryInfo;
 import org.jxmapviewer.VirtualEarthTileFactoryInfo;
 import org.jxmapviewer.input.PanMouseInputListener;
-import org.jxmapviewer.input.ZoomMouseWheelListenerCenter;
+import org.jxmapviewer.input.ZoomMouseWheelListenerCursor;
 import org.jxmapviewer.viewer.DefaultTileFactory;
 import org.jxmapviewer.viewer.GeoPosition;
 import org.jxmapviewer.viewer.TileFactoryInfo;
@@ -68,7 +68,7 @@ public class Carte extends JPanel {
 		MouseInputListener pan = new PanMouseInputListener(v);
 		v.addMouseListener(pan);
 		v.addMouseMotionListener(pan);
-		v.addMouseWheelListener(new ZoomMouseWheelListenerCenter(v));
+		v.addMouseWheelListener(new ZoomMouseWheelListenerCursor(v));
 	}
 
 	// === Action changement type de carte ===
