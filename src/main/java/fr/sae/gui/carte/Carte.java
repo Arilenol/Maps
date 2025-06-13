@@ -1,7 +1,6 @@
 package fr.sae.gui.carte;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.HashSet;
@@ -156,10 +155,5 @@ public class Carte extends JPanel {
 		this.setLayout(new BorderLayout());
 		this.add(panneauPrincipal, BorderLayout.CENTER);
 		this.setVisible(true);
-	}
-	
-	@Override
-	public Dimension getMinimumSize() {
-	    return new Dimension(200, 200); 
 	}
 }
