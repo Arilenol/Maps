@@ -69,7 +69,7 @@ public class VillesPanel extends JPanel {
 	}
 	
 	
-	public JList getListe() {
+	public JList<Ville> getListe() {
 		return this.list;
 	}
 }

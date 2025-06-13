@@ -20,7 +20,7 @@ public class AlgoInsert {
 
     private List<Integer> ordre;
     private double distanceTotale;
-    private List<? extends Ville> villes;
+    private List<Ville> villes;
     private int meilleurDepart;
     private double[][] matriceDistances;
     private long tempsExecution; // Temps d'exécution en millisecondes

@@ -20,6 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville3D;
 import fr.sae.gui.Listeners.PageTravailListeners;
 import fr.sae.gui.carte.Carte;
 
@@ -28,9 +29,7 @@ public class PageTravail extends JFrame {
 
 	private TableauVilles tab;
 	private JMenuBar menu;
-	private JMenuItem quitter, ouvrirMenu, enregistrer, nouv, imprimer, documentation;
-	private VillesPanel villesPanel;
-	private JPanel travailPanel;   
+	private JMenuItem quitter, ouvrirMenu, enregistrer, nouv, imprimer, documentation;   
 
 	public PageTravail(TableauVilles tab) {
 		this.tab = tab;
@@ -59,16 +58,17 @@ public class PageTravail extends JFrame {
 		JPanel travailPanel;
 		if (tab.getTypeCoordonnees().equals("GEO")) {
 			travailPanel = new Carte(tab);
+			travailPanel.setMinimumSize(new Dimension(200,200));
 		} else {
 			travailPanel = new PlanEuclidien(tab);
 		}
 		
 		villesPanel.getListe().addListSelectionListener(nom -> {
 		    if (travailPanel instanceof Carte c) {
-//		        c.setGeoPosition(villesPanel.getListe().getSelectedValue().getX(), ABORT)
-		    } else if (travailPanel instanceof PlanEuclidien p) {
-//		        p.zoomSur(nom);
-		    }
+		        if (villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
+		        	c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
+		        }
+		    } 
 		});
 
 		// Panel résultats des itinéraires
