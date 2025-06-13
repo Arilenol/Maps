@@ -1,6 +1,7 @@
 package fr.sae.gui.carte;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.util.HashSet;
@@ -8,7 +9,6 @@ import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.event.MouseInputListener;
@@ -51,6 +51,11 @@ public class Carte extends JPanel {
 	
 	private boolean testFile() {
 		return listeVilles.getTableauVille().isEmpty();
+	}
+	
+	public void setGeoPosition(double x, double y) {
+		GeoPosition geo = new GeoPosition(x, y);
+		v.setAddressLocation(geo);
 	}
 
 	// === Initialisation carte ===
@@ -150,7 +155,11 @@ public class Carte extends JPanel {
 		// Ajout au JFrame
 		this.setLayout(new BorderLayout());
 		this.add(panneauPrincipal, BorderLayout.CENTER);
-		this.setSize(800, 600);
 		this.setVisible(true);
+	}
+	
+	@Override
+	public Dimension getMinimumSize() {
+	    return new Dimension(200, 200); 
 	}
 }
