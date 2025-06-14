@@ -1,5 +1,6 @@
 package fr.sae.app.utils;
 import java.util.ArrayList;
+
 import java.util.List;
 
 import fr.sae.app.EucUtils;
@@ -8,6 +9,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
+import fr.sae.app.Villes;
 
 /**
  * Algorithme d'insertion pour résoudre le problème du voyageur de commerce (TSP).
@@ -233,9 +235,9 @@ public class AlgoInsert {
      * 
      * @return Liste des villes dans l'ordre du circuit, ou liste vide si aucun circuit n'a été trouvé
      */
-    public List<Ville> getCircuit() {
+    public Villes getCircuit() {
         if (ordre == null || ordre.isEmpty()) {
-            return new ArrayList<>();
+            return new Villes();
         }
 
         List<Ville> circuit = new ArrayList<>();
@@ -243,9 +245,10 @@ public class AlgoInsert {
             circuit.add(villes.get(index));
         }
 
-        return circuit;
+        return new Villes(circuit);
     }
 
+    
     /**
      * Obtient la distance totale du circuit trouvé.
      * 

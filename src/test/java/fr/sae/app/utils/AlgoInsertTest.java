@@ -45,7 +45,7 @@ public class AlgoInsertTest {
     public void testGenererMeilleurCircuit() {
         AlgoInsert algo = new AlgoInsert(tableauVilles);
         
-        List<Ville> circuit = algo.getCircuit();
+        List<Ville> circuit = algo.getCircuit().getVilles();
         assertEquals(4, circuit.size());
         
         Set<Integer> ids = new HashSet<>();
@@ -63,7 +63,7 @@ public class AlgoInsertTest {
     public void testGetCircuit() {
         AlgoInsert algo = new AlgoInsert(tableauVilles);
         
-        List<Ville> circuit = algo.getCircuit();
+        List<Ville> circuit = algo.getCircuit().getVilles();
         assertNotNull(circuit);
         assertEquals(4, circuit.size());
         
@@ -116,8 +116,8 @@ public class AlgoInsertTest {
         
         assertEquals(algo1.getDistanceTotale(), algo2.getDistanceTotale(), 0.001);
         
-        List<Ville> circuit1 = algo1.getCircuit();
-        List<Ville> circuit2 = algo2.getCircuit();
+        List<Ville> circuit1 = algo1.getCircuit().getVilles();
+        List<Ville> circuit2 = algo2.getCircuit().getVilles();
         
         assertEquals(circuit1.size(), circuit2.size());
         
@@ -129,7 +129,7 @@ public class AlgoInsertTest {
     @Test
     public void testCircuitHamiltonien() {
         AlgoInsert algo = new AlgoInsert(tableauVilles);
-        List<Ville> circuit = algo.getCircuit();
+        List<Ville> circuit = algo.getCircuit().getVilles();
         
         Set<Integer> villesVisitees = new HashSet<>();
         for (Ville ville : circuit) {
