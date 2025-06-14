@@ -72,8 +72,7 @@ public class PageTravail extends JFrame {
 		});
 
 		// Panel résultats des itinéraires
-		JPanel resultatsPanel = new JPanel(new BorderLayout());
-		resultatsPanel.setBackground(Color.LIGHT_GRAY);
+		resultatsPanel resultatsPanel = new resultatsPanel(tab);
 		resultatsPanel.setSize(new Dimension(200,200));
 
 		// Split vertical : Carte en haut, résultats en bas
