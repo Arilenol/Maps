@@ -7,18 +7,24 @@ public class AlgoGloutonBiVers {
 
     private Villes listeLieuxTries;
     private TableauVilles parametre;
+    private long tempsExecution;
 
     public AlgoGloutonBiVers(TableauVilles parametre) {
         this.parametre = parametre;
+        Object[] tab = new Object[3];
 
         if(parametre.getTableauVille2D() != null){
-            listeLieuxTries= (Villes) AlgoGloutonVersEuc.FctAlgoGlouton(parametre.getTableauVille2D())[0];
+            tab=AlgoGloutonVersEuc.FctAlgoGlouton(parametre.getTableauVille2D());
+
+            listeLieuxTries= (Villes) tab[0];
         }
 
         if(parametre.getTableauVille3D()!=null){
-            listeLieuxTries= (Villes) AlgoGloutonVersGeo.FctAlgoGlouton(parametre.getTableauVille3D())[0];
+            tab=AlgoGloutonVersGeo.FctAlgoGlouton(parametre.getTableauVille3D());
+            listeLieuxTries= (Villes) tab[0];
 
         }
+        tempsExecution=(long) tab[2];
     }
 
     public Villes getListeLieuxTries() {
@@ -36,6 +42,12 @@ public class AlgoGloutonBiVers {
     public void setParametre(TableauVilles parametre) {
         this.parametre = parametre;
     }
+
+    public long getTempsExecution() {
+        return tempsExecution;
+    }
+
+    
 
     
 
