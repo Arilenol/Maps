@@ -22,7 +22,7 @@ public class VillesPanel extends JPanel {
 	private TableauVilles tabList;
 	private JLabel titre;
 	private JList<Ville> list;
-	private DefaultListModel<Ville> model;
+	private static DefaultListModel<Ville> model;
 
 	public VillesPanel(TableauVilles tb) {
 		this.tabList = tb;
@@ -34,10 +34,10 @@ public class VillesPanel extends JPanel {
 
 		// Création des composants
 		this.titre = new JLabel("Ville(s) sélectionnée(s) : ");
-		this.model = new DefaultListModel<Ville>();
+		model = new DefaultListModel<Ville>();
 		this.list = new JList<>(model);
 		this.tabList.getTableauVille().forEach(ville -> {
-			this.model.addElement(ville);
+			model.addElement(ville);
 		});
 		JScrollPane scrollPane = new JScrollPane(this.list);
 
@@ -68,8 +68,12 @@ public class VillesPanel extends JPanel {
 
 	}
 	
-	
 	public JList<Ville> getListe() {
 		return this.list;
 	}
+	
+	public static DefaultListModel<Ville> getModel() {
+	    return model;
+	}
+
 }

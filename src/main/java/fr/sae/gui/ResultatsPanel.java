@@ -14,12 +14,12 @@ import fr.sae.gui.utils.ActionArrierePlan;
 import fr.sae.gui.utils.ExecutionActionArrierePlan;
 
 @SuppressWarnings("serial")
-public class resultatsPanel extends JPanel {
+public class ResultatsPanel extends JPanel {
 
 	private TableauVilles tab;
 	private ExecutionActionArrierePlan execAlgo = new ExecutionActionArrierePlan();
 	
-	public resultatsPanel(TableauVilles tab) {
+	public ResultatsPanel(TableauVilles tab) {
 		this.tab = tab;
 		this.setVisible(true);
 		this.initComposants();

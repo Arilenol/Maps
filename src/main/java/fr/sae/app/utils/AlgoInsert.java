@@ -67,10 +67,10 @@ public class AlgoInsert {
                 Ville ville2 = villes.get(j);
 
                 double distance;
-                if (ville1 instanceof Ville2D && ville2 instanceof Ville2D) {
-                    distance = EucUtils.distanceEntreDeuxPoints((Ville2D)ville1, (Ville2D)ville2);
-                } else if (ville1 instanceof Ville3D && ville2 instanceof Ville3D) {
-                    distance = GeoUtils.convertirVers3D((Ville3D)ville1, (Ville3D)ville2);
+                if (ville1 instanceof Ville2D v1 && ville2 instanceof Ville2D v2) {
+                    distance = EucUtils.distanceEntreDeuxPoints(v1, v2);
+                } else if (ville1 instanceof Ville3D v1 && ville2 instanceof Ville3D v2) {
+                    distance = GeoUtils.convertirVers3D(v1, v2);
                 } else {
                     throw new IllegalArgumentException("Types de villes incompatibles");
                 }

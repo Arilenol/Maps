@@ -54,6 +54,15 @@ public class PageAccueil extends JFrame {
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLayout(new BorderLayout());
 
+        BufferedImage icon = null;
+		try {
+			icon = ImageIO.read(
+			       new File("src\\main\\resources\\images\\logoTest.png"));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		this.setIconImage(icon);
 		this.initComposant();
 		this.initMenu();
 		new PageAccueilListeners(this);
