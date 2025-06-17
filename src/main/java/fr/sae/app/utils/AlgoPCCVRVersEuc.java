@@ -71,8 +71,9 @@ public class AlgoPCCVRVersEuc {
         distanceTotale += EucUtils.distanceEntreDeuxPoints(listeLieuxTries.get(listeLieuxTries.size() - 2),
                 pointDepart);
 
-        temp[0] = listeLieuxTries;
-        temp[1] = distanceTotale;
+        temp[0] =listeLieuxTries;
+        temp[1] = Math.round(distanceTotale * 100.0) / 100.0;
+
 
         return temp;
     }

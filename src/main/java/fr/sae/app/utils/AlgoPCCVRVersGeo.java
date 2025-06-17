@@ -71,7 +71,8 @@ public class AlgoPCCVRVersGeo {
                 pointDepart);
 
         temp[0] = listeLieuxTries;
-        temp[1] = distanceTotale;
+        temp[1] = Math.round(distanceTotale * 100.0) / 100.0;
+
 
         return temp;
     }
