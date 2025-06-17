@@ -29,7 +29,7 @@ public class PageTravail extends JFrame {
 
 	private TableauVilles tab;
 	private JMenuBar menu;
-	private JMenuItem quitter, ouvrirMenu, enregistrer, nouv, imprimer, documentation;   
+	private JMenuItem quitter, ouvrirMenu, enregistrer, nouv, imprimer, documentation;
 
 	public PageTravail(TableauVilles tab) {
 		this.tab = tab;
@@ -58,22 +58,22 @@ public class PageTravail extends JFrame {
 		JPanel travailPanel;
 		if (tab.getTypeCoordonnees().equals("GEO")) {
 			travailPanel = new Carte(tab);
-			travailPanel.setMinimumSize(new Dimension(200,200));
+			travailPanel.setMinimumSize(new Dimension(200, 200));
 		} else {
 			travailPanel = new PlanEuclidien(tab);
 		}
-		
+
 		villesPanel.getListe().addListSelectionListener(nom -> {
-		    if (travailPanel instanceof Carte c) {
-		        if (villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
-		        	c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
-		        }
-		    } 
+			if (travailPanel instanceof Carte c) {
+				if (villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
+					c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
+				}
+			}
 		});
 
 		// Panel résultats des itinéraires
-		resultatsPanel resultatsPanel = new resultatsPanel(tab);
-		resultatsPanel.setSize(new Dimension(200,200));
+		ResultatsPanel resultatsPanel = new ResultatsPanel(tab);
+		resultatsPanel.setSize(new Dimension(200, 200));
 
 		// Split vertical : Carte en haut, résultats en bas
 		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, resultatsPanel);
@@ -89,7 +89,6 @@ public class PageTravail extends JFrame {
 
 		// 20% pour les fichiers et villes sélectionnées
 		splitHorizontal.setResizeWeight(0.95);
-
 
 		getContentPane().add(splitHorizontal, BorderLayout.CENTER);
 
@@ -138,37 +137,35 @@ public class PageTravail extends JFrame {
 		// Intégration de la barre dans la fenêtre
 		this.setJMenuBar(menu);
 	}
-	
-	
+
 	public void imprimerFenetre() {
-	    PrinterJob job = PrinterJob.getPrinterJob();
-	    job.setJobName("Impression Page de travail");
+		PrinterJob job = PrinterJob.getPrinterJob();
+		job.setJobName("Impression Page de travail");
 
-	    job.setPrintable(new Printable() {
-	        @Override
-	        public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
-	            if (pageIndex > 0) {
-	                return NO_SUCH_PAGE;
-	            }
+		job.setPrintable(new Printable() {
+			@Override
+			public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
+				if (pageIndex > 0) {
+					return NO_SUCH_PAGE;
+				}
 
-	            Graphics2D g2d = (Graphics2D) g;
-	            g2d.translate(pf.getImageableX(), pf.getImageableY());
+				Graphics2D g2d = (Graphics2D) g;
+				g2d.translate(pf.getImageableX(), pf.getImageableY());
 
-	            
-	            getContentPane().printAll(g);
+				getContentPane().printAll(g);
 
-	            return PAGE_EXISTS;
-	        }
-	    });
+				return PAGE_EXISTS;
+			}
+		});
 
-	    boolean accepte = job.printDialog();
-	    if (accepte) {
-	        try {
-	            job.print();
-	        } catch (PrinterException ex) {
-	            ex.printStackTrace();
-	        }
-	    }
+		boolean accepte = job.printDialog();
+		if (accepte) {
+			try {
+				job.print();
+			} catch (PrinterException ex) {
+				ex.printStackTrace();
+			}
+		}
 	}
 
 	public JMenuItem getQuitter() {
