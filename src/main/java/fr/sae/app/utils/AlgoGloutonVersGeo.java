@@ -20,7 +20,8 @@ public class AlgoGloutonVersGeo {
      *         l'indice 1
      */
     public static Object[] FctAlgoGlouton(List<Ville3D> listePointsRecherche) {
-        Object[] tab = new Object[2]; // [chemin, distanceMin]
+        long t5 = System.nanoTime();
+        Object[] tab = new Object[3]; // [chemin, distanceMin,tmps_exécution]
         tab[1] = Double.MAX_VALUE;
 
         for (int i = 0; i < listePointsRecherche.size(); i++) {
@@ -56,6 +57,8 @@ public class AlgoGloutonVersGeo {
             }
         }
 
+        long t6 = System.nanoTime();
+        tab[3]=t6-t5;
         return tab;
     }
 
