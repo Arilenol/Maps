@@ -50,7 +50,8 @@ public class AlgoGloutonVersEuc {
 
             if ((double) tab[1] > distanceTotale) {
                 tab[0] = cheminTemp;
-                tab[1] = distanceTotale;
+                tab[1] = Math.round(distanceTotale * 100.0) / 100.0;
+
             }
         }
 

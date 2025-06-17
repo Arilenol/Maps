@@ -11,6 +11,7 @@ import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
 import fr.sae.app.Villes;
 
+
 /**
  * Algorithme d'insertion pour résoudre le problème du voyageur de commerce (TSP).
  * <p>
