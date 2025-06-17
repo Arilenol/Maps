@@ -25,7 +25,7 @@ public class ChoixFichier extends JDialog {
 		this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		
 		this.initComposants();
-		
+		this.setResizable(false);
 		this.setLocationRelativeTo(null);
 	}
 
