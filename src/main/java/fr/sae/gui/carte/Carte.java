@@ -114,41 +114,30 @@ public class Carte extends JPanel {
 		this.add(panneauPrincipal, BorderLayout.CENTER);
 		this.setVisible(true);
 	}
-
 	public void ajouterPoint() {
 
-		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
+	    JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
+	    AjouterPoint dialog = new AjouterPoint(parent);
 
-		AjouterPoint dialog = new AjouterPoint(parent);
+	    dialog.setLocationRelativeTo(this);
+	    dialog.setVisible(true);
 
-		dialog.setLocationRelativeTo(this);
-		dialog.setVisible(true);
-
-		if (dialog.isConfirmed()) {
-			return;
-		}
-		Integer id = this.listeVilles.getTableauVille().getLast().getId() + 1;
-		double latitude = Double.NaN;
-		double longitude = Double.NaN;
-		try {
-			latitude = dialog.getLatitude();
-			longitude = dialog.getLongitude();
-		} catch (NumberFormatException ex) {
-			int retry = JOptionPane.showConfirmDialog(this, "Latitude ou longitude invalide.\nVoulez-vous réessayer ?",
-					"Erreur de saisie", JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
-
-			if (retry == JOptionPane.YES_OPTION) {
-				ajouterPoint();
-			}
-		}
-
-		if (latitude != Double.NaN && longitude != Double.NaN) {
-			waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
-			this.listeVilles.getTableauVille3D().add(new Ville3D(id, latitude, longitude));
-			VillesPanel.getModel().addElement(new Ville3D(id, latitude, longitude));
-		}
-		initWayPoint();
-
+	    if (dialog.isConfirmed()) {
+	        return;
+	    }
+	    
+	    Integer id = this.listeVilles.getTableauVille().getLast().getId() + 1;
+	    double latitude = dialog.getLatSaisi();
+	    double longitude = dialog.getLongSaisi();    
+	    
+	    
+	    if (!Double.isNaN(latitude) && !Double.isNaN(longitude)) {
+	        waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
+	        this.listeVilles.getTableauVille3D().add(new Ville3D(id, latitude, longitude));
+	        VillesPanel.getModel().addElement(new Ville3D(id, latitude, longitude));
+	    }
+	    
+	    initWayPoint();
 	}
 
 	// === Initialisation des waypoints ===
