@@ -76,11 +76,16 @@ public class PageTravailListeners implements ActionListener {
 	}
 
 	private void messageErreurEnregistrement() {
-		int result = JOptionPane.showConfirmDialog(mf,
-				"Attention, vous n'avez pas enregistré.\nVoulez-vous vraiment quitter ?", "Confirmation de fermeture",
-				JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+		if (PageTravail.isSaved) {
+			int result = JOptionPane.showConfirmDialog(mf,
+					"Attention, vous n'avez pas enregistré.\nVoulez-vous vraiment quitter ?",
+					"Confirmation de fermeture", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
-		if (result == JOptionPane.YES_OPTION) {
+			if (result == JOptionPane.YES_OPTION) {
+				mf.dispose();
+			}
+		}
+		else {
 			mf.dispose();
 		}
 	}

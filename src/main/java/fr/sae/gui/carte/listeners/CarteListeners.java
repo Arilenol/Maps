@@ -13,6 +13,7 @@ public class CarteListeners implements ActionListener {
         this.carte = carte;
         carte.getCmdAdd().addActionListener(this);
         carte.getTypecarte().addActionListener(this);
+        carte.getCmdClear().addActionListener(this);
     }
 
     @Override
@@ -23,7 +24,7 @@ public class CarteListeners implements ActionListener {
         } else if (source == carte.getCmdClear()) {
         	 carte.clearWayPoint();
         } else if (source == carte.getTypecarte()) {
-        	carte.comboMapTypeActionPerformed(e);
+        	carte.comboMapTypeActionPerformed();
         }
     }
 

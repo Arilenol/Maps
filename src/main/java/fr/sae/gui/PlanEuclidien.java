@@ -9,6 +9,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
 
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import org.jfree.chart.ChartFactory;
@@ -112,11 +113,16 @@ public class PlanEuclidien extends JPanel {
                 	id = tab.getTableauVille2D().getLast().getId() + 1;
                 }
                 Ville2D nouv = new Ville2D(id, chartX, chartY);
-                tab.ajouterVilles(nouv);                    
-                VillesPanel.getModel().addElement(nouv);
+                try {
+                    tab.ajouterVille(nouv);                    
+                    VillesPanel.getModel().addElement(nouv);
 
-                // Ajoute le point aux données
-                series.add(chartX, chartY);
+                    // Ajoute le point aux données
+                    series.add(chartX, chartY);
+                } catch (Exception e) {
+    				JOptionPane.showMessageDialog(PlanEuclidien.this, "Erreur", "Erreur", JOptionPane.ERROR_MESSAGE);
+    			}
+
             }
 
             @Override

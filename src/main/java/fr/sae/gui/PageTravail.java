@@ -33,7 +33,7 @@ import fr.sae.gui.dialogs.ComparerAlgorithmes;
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
 
-	protected boolean isSaved = false;
+	public static boolean isSaved = false;
 	private TableauVilles tab;
 	private JMenuBar menu;
 	private JMenuItem quitter;
