@@ -71,7 +71,15 @@ public class VillesPanel extends JPanel {
 	public JList<Ville> getListe() {
 		return this.list;
 	}
-	
+
+	public static void supprElementID(Integer id) {
+		for (int i = 0; i < VillesPanel.model.getSize(); i++) {
+			if (VillesPanel.model.get(i).getId() == id) {
+				VillesPanel.model.remove(i);
+			}
+		}
+	}
+
 	public static DefaultListModel<Ville> getModel() {
 	    return model;
 	}
