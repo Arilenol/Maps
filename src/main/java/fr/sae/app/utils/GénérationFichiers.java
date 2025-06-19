@@ -1,4 +1,4 @@
-package main.java.fr.sae.app.utils;
+package fr.sae.app.utils;
 
 import java.io.*;
 

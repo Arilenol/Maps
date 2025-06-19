@@ -1,4 +1,4 @@
-package fr.sae.gui.carte;
+package fr.sae.gui.carte.utils;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;

@@ -29,12 +29,14 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 import fr.sae.app.FichiersRecents;
-import fr.sae.gui.Listeners.PageAccueilListeners;
+import fr.sae.gui.listeners.PageAccueilListeners;
 
 @SuppressWarnings("serial")
 public class PageAccueil extends JFrame {
 
-	private JLabel textAccueil, texteAgence, texteRecentFiles;
+	private JLabel textAccueil;
+	private JLabel texteAgence;
+	private JLabel texteRecentFiles;
 	private JLabel start;
 	private JButton nouvFichier;
 	private JButton ouvrir;

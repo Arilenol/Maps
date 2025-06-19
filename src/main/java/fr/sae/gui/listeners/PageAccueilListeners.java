@@ -1,4 +1,4 @@
-package fr.sae.gui.Listeners;
+package fr.sae.gui.listeners;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,8 +14,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
-import fr.sae.gui.Recherche;
 import fr.sae.gui.dialogs.ChoixFichier;
+import fr.sae.gui.utils.Recherche;
 
 public class PageAccueilListeners implements ActionListener {
 
@@ -43,6 +43,7 @@ public class PageAccueilListeners implements ActionListener {
 			ouvrirFichierDepuisBouton();
 		} else if (source == page.getRecherche()) {
 			new Recherche();
+			page.dispose();
 		} else if (source == page.getNouv() || (source == page.getNouvFichier())) {
 			ChoixFichier mf = new ChoixFichier(page);
 			mf.setVisible(true);
@@ -51,9 +52,11 @@ public class PageAccueilListeners implements ActionListener {
 			if (mf.getChoixEuc().isSelected()) {
 				tab.setTypeCoordonnees("EUC");
 				new PageTravail(tab);
+				page.dispose();
 			} else if (mf.getChoixGeo().isSelected()) {
 				tab.setTypeCoordonnees("GEO");
 				new PageTravail(tab);
+				page.dispose();
 			}
 			else {
 				JOptionPane.showMessageDialog(page, "Aucun choix effectué", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -92,6 +95,7 @@ public class PageAccueilListeners implements ActionListener {
 				page.getFiles().ajouterFichier(fichierTrouve);
 				page.getFiles().sauvegarderDansFichier();
 				new PageTravail(tab);
+				page.dispose();
 			}
 		});
 	}
@@ -124,7 +128,7 @@ public class PageAccueilListeners implements ActionListener {
 			page.getFiles().ajouterFichier(fichierChoisi);
 			page.getFiles().sauvegarderDansFichier();
 			new PageTravail(tab);
-
+			page.dispose();
 		} else {
 			JOptionPane.showMessageDialog(page, "Erreur : \nRéessayer", "Erreur", JOptionPane.ERROR_MESSAGE);
 		}

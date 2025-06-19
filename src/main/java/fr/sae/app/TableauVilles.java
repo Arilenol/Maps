@@ -12,6 +12,7 @@ public class TableauVilles {
 
 	private List<Ville> tableauVilles;
 	private String typeCoordonnees;
+	private int nbId = 0 ;
 
 	public TableauVilles() {
 		this.tableauVilles = new ArrayList<>();
@@ -49,6 +50,17 @@ public class TableauVilles {
 		return getTableauVille(Ville3D.class);
 	}
 
+	public void ajouterVilles(Ville ville) throws IllegalArgumentException {
+		
+		if (ville instanceof Ville2D v1) {
+			this.tableauVilles.add(v1);
+		} else if (ville instanceof Ville3D v1) {
+			this.tableauVilles.add(v1);
+		} else {
+			throw new IllegalArgumentException();
+		}
+	}
+	
 	/**
 	 * 
 	 *

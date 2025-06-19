@@ -1,14 +1,19 @@
-package fr.sae.app.utils;
+package fr.sae.app;
 
-import fr.sae.app.Region;
-import fr.sae.app.Ville3D;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+
+import fr.sae.app.utils.CoordoneesAleatoires;
+
+@SuppressWarnings("serial")
 public class FenetreRegion extends JFrame {
 
     private final ArrayList<Region> liste = new ArrayList<>();

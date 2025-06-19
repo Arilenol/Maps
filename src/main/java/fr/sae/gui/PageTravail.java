@@ -5,11 +5,15 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -19,20 +23,29 @@ import javax.swing.JSplitPane;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
-import fr.sae.gui.Listeners.PageTravailListeners;
 import fr.sae.gui.carte.Carte;
+import fr.sae.gui.listeners.PageTravailListeners;
+import fr.sae.gui.worksPanels.ActionPanel;
+import fr.sae.gui.worksPanels.ResultatsPanel;
+import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
 
+	protected boolean isSaved = false;
 	private TableauVilles tab;
 	private JMenuBar menu;
-	private JMenuItem quitter, ouvrirMenu, enregistrer, nouv, imprimer, documentation;
+	private JMenuItem quitter;
+	private JMenuItem ouvrirMenu;
+	private JMenuItem enregistrer;
+	private JMenuItem nouv;
+	private JMenuItem imprimer;
+	private JMenuItem documentation;
 
 	public PageTravail(TableauVilles tab) {
 		this.tab = tab;
 		this.setTitle("Carte");
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		this.setSize(1000, 700);
 
 		this.initComposants();
@@ -43,6 +56,14 @@ public class PageTravail extends JFrame {
 	}
 
 	private void initComposants() {
+		// Initialisation de l'icone de l'application
+		BufferedImage icon = null;
+		try {
+			icon = ImageIO.read(new File("src\\main\\resources\\images\\logoTest.png"));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		this.setIconImage(icon);
 		// Panel fichiers à gauche
 		ActionPanel fichiersPanel = new ActionPanel();
 
@@ -60,9 +81,9 @@ public class PageTravail extends JFrame {
 
 		villesPanel.getListe().addListSelectionListener(nom -> {
 			if (travailPanel instanceof Carte c && villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
-					c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
-				}
-			
+				c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
+			}
+
 		});
 
 		// Panel résultats des itinéraires
@@ -166,48 +187,33 @@ public class PageTravail extends JFrame {
 		return quitter;
 	}
 
-	public void setQuitter(JMenuItem quitter) {
-		this.quitter = quitter;
-	}
-
 	public JMenuItem getOuvrirMenu() {
 		return ouvrirMenu;
-	}
-
-	public void setOuvrirMenu(JMenuItem ouvrirMenu) {
-		this.ouvrirMenu = ouvrirMenu;
 	}
 
 	public JMenuItem getEnregistrer() {
 		return enregistrer;
 	}
 
-	public void setEnregistrer(JMenuItem enregistrer) {
-		this.enregistrer = enregistrer;
-	}
-
 	public JMenuItem getNouv() {
 		return nouv;
-	}
-
-	public void setNouv(JMenuItem nouv) {
-		this.nouv = nouv;
 	}
 
 	public JMenuItem getImprimer() {
 		return imprimer;
 	}
 
-	public void setImprimer(JMenuItem imprimer) {
-		this.imprimer = imprimer;
-	}
-
 	public JMenuItem getDocumentation() {
 		return documentation;
 	}
 
-	public void setDocumentation(JMenuItem documentation) {
-		this.documentation = documentation;
+
+	public boolean isSaved() {
+		return isSaved;
 	}
 
+	public void setSaved(boolean isSaved) {
+		this.isSaved = isSaved;
+	}
+	
 }

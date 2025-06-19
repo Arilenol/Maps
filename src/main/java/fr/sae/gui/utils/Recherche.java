@@ -1,4 +1,4 @@
-package fr.sae.gui;
+package fr.sae.gui.utils;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -13,6 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import fr.sae.app.TableauVilles;
+import fr.sae.gui.PageTravail;
 
 @SuppressWarnings("serial")
 public class Recherche extends JDialog {
