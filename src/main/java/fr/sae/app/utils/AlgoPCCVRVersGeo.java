@@ -71,7 +71,8 @@ public class AlgoPCCVRVersGeo {
                 pointDepart);
 
         temp[0] = listeLieuxTries;
-        temp[1] = distanceTotale;
+        temp[1] = Math.round(distanceTotale * 100.0) / 100.0;
+
 
         return temp;
     }
@@ -84,6 +85,8 @@ public class AlgoPCCVRVersGeo {
      * @return tab Object[] contient le chemin à l'indice 0 et sa distance à l'indice 1
      */   
 public static Object[] fonction_plus_court_chemin_glouton(List<Ville3D> listePointsRecherche) {
+    long t5 = System.nanoTime();
+
     Object[] parcours_mini = new Object[2];
     parcours_mini[0] = null;
     parcours_mini[1] = Double.MAX_VALUE;
@@ -97,6 +100,8 @@ public static Object[] fonction_plus_court_chemin_glouton(List<Ville3D> listePoi
             parcours_mini = temp;
         }
     }
+    long t6 = System.nanoTime();
+    parcours_mini[3]=t6-t5;
 
     return parcours_mini;
 }

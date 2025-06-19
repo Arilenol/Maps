@@ -1,4 +1,4 @@
-package fr.sae.gui;
+package fr.sae.gui.worksPanels;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -13,7 +13,10 @@ import javax.swing.JPanel;
 public class ActionPanel extends JPanel {
 
 	
-	private JButton itineraire, compare, enregistrer, quitter;
+	private JButton itineraire;
+	private JButton compare;
+	private JButton enregistrer;
+	private JButton revenirAccueil;
 	
 	public ActionPanel() {
 		this.setVisible(true);
@@ -38,9 +41,9 @@ public class ActionPanel extends JPanel {
 		boutonEnCliquable(this.enregistrer);
 		secondaire.add(this.enregistrer);
 		
-		this.quitter = new JButton("Quitter");
-		boutonEnCliquable(this.quitter);
-		secondaire.add(this.quitter);
+		this.revenirAccueil = new JButton("Revenir à l'accueil");
+		boutonEnCliquable(this.revenirAccueil);
+		secondaire.add(this.revenirAccueil);
 		this.add(secondaire);
 	}
 	

@@ -1,9 +1,13 @@
 package fr.sae.gui;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Shape;
 import java.awt.event.MouseEvent;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.util.List;
 
 import javax.swing.JPanel;
 
@@ -12,7 +16,6 @@ import org.jfree.chart.ChartMouseEvent;
 import org.jfree.chart.ChartMouseListener;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
-import org.jfree.chart.entity.ChartEntity;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.plot.XYPlot;
 import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
@@ -20,6 +23,8 @@ import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville2D;
+import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
 public class PlanEuclidien extends JPanel {
@@ -35,16 +40,18 @@ public class PlanEuclidien extends JPanel {
 	}
 
 	private void initComposants() {
-        this.series = new XYSeries("Villes reliés");
+		this.setLayout(new BorderLayout());
 
-        // Faut ajouter les villes ici (x, y)
-        // test juste avec des series
-        tab.getTableauVille2D().forEach(ville -> {
-        	series.add(ville.getX(),ville.getY());
-        });
+		this.series = new XYSeries("Villes reliées");
 
-        XYSeriesCollection dataset = new XYSeriesCollection();
-        dataset.addSeries(series);
+		// Ajout des points
+		tab.getTableauVille2D().forEach(ville -> {
+			series.add(ville.getX(), ville.getY());
+		});
+
+		XYSeriesCollection dataset = new XYSeriesCollection();
+		dataset.addSeries(series);
+
         JFreeChart chart = ChartFactory.createXYLineChart(
                 "Vos évènements",          // titre
                 "X",                       // label axe X
@@ -56,23 +63,37 @@ public class PlanEuclidien extends JPanel {
                 false                      // URLs
         );
 
-        XYPlot plot = chart.getXYPlot();
+		XYPlot plot = chart.getXYPlot();
+		XYLineAndShapeRenderer renderer = new XYLineAndShapeRenderer();
+		renderer.setSeriesLinesVisible(0, true);
+		renderer.setSeriesShapesVisible(0, true);
 
-        // Permet d'afficher à la fois les points ET les lignes qui les relient
-        XYLineAndShapeRenderer renderer = new XYLineAndShapeRenderer();
-        renderer.setSeriesLinesVisible(0, true);
-        renderer.setSeriesShapesVisible(0, true);
+		
+		
+		
+		// Forme plus grosse
+		Shape shape = new Ellipse2D.Double(-6, -6, 12, 12); // rayon plus large
+		renderer.setSeriesShape(0, shape);
 
-        plot.setRenderer(renderer);
-        
+		// Tooltip
+		renderer.setSeriesToolTipGenerator(0, (dataset1, seriesIndex, item) -> {
+			double x = dataset1.getXValue(seriesIndex, item);
+			double y = dataset1.getYValue(seriesIndex, item);
 
-        ChartPanel panel = new ChartPanel(chart);
-        panel.setPreferredSize(new Dimension(900, 500)); 
-        
+			return tab.getTableauVille2D().stream()
+					.filter(v -> Math.abs(v.getX() - x) < 0.001 && Math.abs(v.getY() - y) < 0.001).findFirst()
+					.map(v -> String.format("Ville %d : (x = %.2f, y = %.2f)", v.getId(), v.getX(), v.getY()))
+					.orElse(String.format("(x = %.2f, y = %.2f)", x, y));
+		});
+
+		plot.setRenderer(renderer);
+
+		ChartPanel panel = new ChartPanel(chart);	
+		panel.setPreferredSize(new Dimension(900, 500));
         panel.addChartMouseListener(new ChartMouseListener() {
             @Override
             public void chartMouseClicked(ChartMouseEvent event) {
-                ChartEntity entity = event.getEntity();
+                
 
                 // Récupère les coordonnées du clic en pixels
                 MouseEvent mouse = event.getTrigger();
@@ -83,6 +104,17 @@ public class PlanEuclidien extends JPanel {
                 double chartX = plot.getDomainAxis().java2DToValue(p.getX(), dataArea, plot.getDomainAxisEdge());
                 double chartY = plot.getRangeAxis().java2DToValue(p.getY(), dataArea, plot.getRangeAxisEdge());
 
+                Integer id = null;
+                
+                if (tab.getTableauVille2D().isEmpty()) {
+                	id = 1;
+                } else {
+                	id = tab.getTableauVille2D().getLast().getId() + 1;
+                }
+                Ville2D nouv = new Ville2D(id, chartX, chartY);
+                tab.ajouterVilles(nouv);                    
+                VillesPanel.getModel().addElement(nouv);
+
                 // Ajoute le point aux données
                 series.add(chartX, chartY);
             }
@@ -92,7 +124,9 @@ public class PlanEuclidien extends JPanel {
                 // Rien ici
             }
         });
-        this.add(panel);
+
+		panel.setDisplayToolTips(true); // <- Crucial
+
+		this.add(panel, BorderLayout.CENTER);
 	}
-    
 }

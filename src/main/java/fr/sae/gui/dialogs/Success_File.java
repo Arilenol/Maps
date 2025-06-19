@@ -1,13 +1,13 @@
-package informationFenetre;
+package fr.sae.gui.dialogs;
 
 import java.awt.BorderLayout;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 
+@SuppressWarnings("serial")
 public class Success_File extends JDialog {
 
 	private JLabel information;

@@ -26,9 +26,11 @@ import org.jxmapviewer.viewer.WaypointPainter;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
-import fr.sae.gui.VillesPanel;
 import fr.sae.gui.carte.listeners.CarteListeners;
+import fr.sae.gui.carte.utils.MyWayPoint;
+import fr.sae.gui.carte.utils.WayPointRender;
 import fr.sae.gui.dialogs.AjouterPoint;
+import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
 public class Carte extends JPanel {
@@ -126,15 +128,23 @@ public class Carte extends JPanel {
 	        return;
 	    }
 	    
-	    Integer id = this.listeVilles.getTableauVille().getLast().getId() + 1;
+	    Integer id = null;
+	    if (this.listeVilles.getTableauVille().isEmpty()) {
+	    	id = 1;
+	    }
+	    else {
+	    	id = this.listeVilles.getTableauVille3D().getLast().getId() + 1;
+	    }
+	    
 	    double latitude = dialog.getLatSaisi();
 	    double longitude = dialog.getLongSaisi();    
 	    
-	    
+
 	    if (!Double.isNaN(latitude) && !Double.isNaN(longitude)) {
 	        waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
-	        this.listeVilles.getTableauVille3D().add(new Ville3D(id, latitude, longitude));
-	        VillesPanel.getModel().addElement(new Ville3D(id, latitude, longitude));
+	        Ville3D nouv = new Ville3D(id, latitude, longitude);
+	        this.listeVilles.ajouterVilles(nouv);
+	        VillesPanel.getModel().addElement(nouv);
 	    }
 	    
 	    initWayPoint();

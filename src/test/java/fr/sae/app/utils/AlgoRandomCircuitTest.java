@@ -1,19 +1,21 @@
 package fr.sae.app.utils;
 
-import static org.junit.Assert.*;
-import org.junit.Before;
-import org.junit.Test;
-
-import fr.sae.app.utils.AlgoRandomCircuit;
-import fr.sae.app.TableauVilles;
-import fr.sae.app.Ville;
-import fr.sae.app.Ville2D;
-import fr.sae.app.Ville3D;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville;
+import fr.sae.app.Ville2D;
+import fr.sae.app.Ville3D;
 
 public class AlgoRandomCircuitTest {
 

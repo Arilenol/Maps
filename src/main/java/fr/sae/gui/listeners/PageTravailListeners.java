@@ -1,10 +1,14 @@
-package fr.sae.gui.Listeners;
+package fr.sae.gui.listeners;
 
 import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
+
+import javax.swing.JOptionPane;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageTravail;
@@ -17,19 +21,30 @@ public class PageTravailListeners implements ActionListener {
 	public PageTravailListeners(PageTravail mf) {
 		this.mf = mf;
 
-		mf.getQuitter().addActionListener(this);
 		mf.getNouv().addActionListener(this);
+		mf.getQuitter().addActionListener(this);
 		mf.getDocumentation().addActionListener(this);
+
+		mf.addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				messageErreurEnregistrement();
+			}
+		});
+
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		Object source = e.getSource();
-
 		if (source == mf.getQuitter()) {
-			mf.dispose();
+			if (mf.isSaved()) {
+				mf.dispose();
+			} else {
+				messageErreurEnregistrement();
+			}
 		} else if (source == mf.getEnregistrer()) {
-			// EN ATTENTE DE LA FONCTION
+			// EN ATTENTE DE LA FONCTION faire changer IsSaved aussi
 		} else if (source == mf.getNouv()) {
 			ChoixFichier monChoix = new ChoixFichier(mf);
 			monChoix.setVisible(true);
@@ -50,6 +65,16 @@ public class PageTravailListeners implements ActionListener {
 					e1.printStackTrace();
 				}
 			}
+		}
+	}
+
+	private void messageErreurEnregistrement() {
+		int result = JOptionPane.showConfirmDialog(mf,
+				"Attention, vous n'avez pas enregistré.\nVoulez-vous vraiment quitter ?", "Confirmation de fermeture",
+				JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+		if (result == JOptionPane.YES_OPTION) {
+			mf.dispose();
 		}
 	}
 

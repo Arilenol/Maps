@@ -16,7 +16,7 @@ import javax.swing.JTextField;
 @SuppressWarnings("serial")
 public class AjouterPoint extends JDialog {
 
-	private JFrame parent;
+	private JFrame fenetreParent;
 	private JLabel txt;
 	private JLabel longitude;
 	private JLabel latitude;
@@ -107,7 +107,7 @@ public class AjouterPoint extends JDialog {
 						JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
 
 				if (retry == JOptionPane.YES_OPTION) {
-					new AjouterPoint(this.parent);
+					new AjouterPoint(this.fenetreParent);
 				} else if (retry == JOptionPane.NO_OPTION) {
 					this.dispose();
 				}

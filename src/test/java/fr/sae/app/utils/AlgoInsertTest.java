@@ -16,7 +16,6 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
-import fr.sae.app.utils.AlgoInsert;
 
 public class AlgoInsertTest {
 
