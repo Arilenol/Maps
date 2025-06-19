@@ -12,7 +12,6 @@ public class TableauVilles {
 
 	private List<Ville> tableauVilles;
 	private String typeCoordonnees;
-	private int nbId = 0 ;
 
 	public TableauVilles() {
 		this.tableauVilles = new ArrayList<>();
@@ -50,17 +49,50 @@ public class TableauVilles {
 		return getTableauVille(Ville3D.class);
 	}
 
-	public void ajouterVilles(Ville ville) throws IllegalArgumentException {
-		
-		if (ville instanceof Ville2D v1) {
-			this.tableauVilles.add(v1);
-		} else if (ville instanceof Ville3D v1) {
-			this.tableauVilles.add(v1);
-		} else {
-			throw new IllegalArgumentException();
+	/**
+	 * Ajoute une ville à la collection interne tableauVilles si, et seulement si,
+	 * l’instance fournie est de type Ville2D ou Ville3D.
+	 * <p>
+	 * La méthode effectue un contrôle au moment de l’appel ; toute instance d’un
+	 * autre sous‑type de {@link Ville} (ou une référence {@code null}) est rejetée
+	 * via une {@link IllegalArgumentException}.
+	 * </p>
+	 *
+	 * @param ville la ville à ajouter ; doit être une instance valide de
+	 *              {@link Ville2D} ou {@link Ville3D}.
+	 *
+	 * @throws IllegalArgumentException si {@code ville} est {@code null} ou
+	 *                                  n’appartient pas aux sous classes acceptées.
+	 */
+	public void ajouterVille(Ville ville) throws IllegalArgumentException {
+		switch (ville) {
+		case Ville2D v1 -> this.tableauVilles.add(v1);
+
+		case Ville3D v1 -> this.tableauVilles.add(v1);
+
+		default -> throw new IllegalArgumentException();
 		}
 	}
-	
+
+	/**
+	 * Supprime la première ville correspondant à l’identifiant donné de la liste
+	 * tableauVilles.
+	 * <p>
+	 * Si aucune ville ne correspond à l’ID spécifié, la liste reste inchangée.
+	 * </p>
+	 *
+	 * @param id l’identifiant unique de la ville à supprimer ; ne doit pas être
+	 *           {@code null}.
+	 * @return {@code true} si une ville a été trouvée et supprimée, {@code false}
+	 *         sinon (aucune correspondance ou {@code id} nul).
+	 */
+	public boolean supprimerVille(Integer id) {
+		if (id == null)
+			return false;
+
+		return tableauVilles.removeIf(ville -> id.equals(ville.getId()));
+	}
+
 	/**
 	 * 
 	 *
@@ -96,7 +128,7 @@ public class TableauVilles {
 			}
 		}
 
-		if (trouve == false) {
+		if (!trouve) {
 			extrait = fichier.substring(0, i - 1);
 		}
 		// Chemin vers le fichier dans le dossier src/files

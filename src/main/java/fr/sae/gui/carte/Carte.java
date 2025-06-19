@@ -2,8 +2,9 @@ package fr.sae.gui.carte;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 
 import javax.swing.JButton;
@@ -26,10 +27,12 @@ import org.jxmapviewer.viewer.WaypointPainter;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
+import fr.sae.gui.PageTravail;
 import fr.sae.gui.carte.listeners.CarteListeners;
 import fr.sae.gui.carte.utils.MyWayPoint;
 import fr.sae.gui.carte.utils.WayPointRender;
 import fr.sae.gui.dialogs.AjouterPoint;
+import fr.sae.gui.dialogs.SupprimerPoint;
 import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
@@ -38,7 +41,8 @@ public class Carte extends JPanel {
 	private final JXMapViewer v;
 	private final JComboBox<String> typecarte;
 	private final TableauVilles listeVilles;
-	private final JButton cmdClear, cmdAdd;
+	private final JButton cmdClear;
+	private final JButton cmdAdd;
 	private final Set<MyWayPoint> waypoints = new HashSet<>();
 
 	public Carte(TableauVilles tv) {
@@ -116,41 +120,86 @@ public class Carte extends JPanel {
 		this.add(panneauPrincipal, BorderLayout.CENTER);
 		this.setVisible(true);
 	}
+
 	public void ajouterPoint() {
 
-	    JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
-	    AjouterPoint dialog = new AjouterPoint(parent);
+		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
+		AjouterPoint dialog = new AjouterPoint(parent);
 
-	    dialog.setLocationRelativeTo(this);
-	    dialog.setVisible(true);
+		dialog.setLocationRelativeTo(this);
+		dialog.setVisible(true);
 
-	    if (dialog.isConfirmed()) {
-	        return;
-	    }
-	    
-	    Integer id = null;
-	    if (this.listeVilles.getTableauVille().isEmpty()) {
-	    	id = 1;
-	    }
-	    else {
-	    	id = this.listeVilles.getTableauVille3D().getLast().getId() + 1;
-	    }
-	    
-	    double latitude = dialog.getLatSaisi();
-	    double longitude = dialog.getLongSaisi();    
-	    
+		if (dialog.isConfirmed()) {
+			return;
+		}
 
-	    if (!Double.isNaN(latitude) && !Double.isNaN(longitude)) {
-	        waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
-	        Ville3D nouv = new Ville3D(id, latitude, longitude);
-	        this.listeVilles.ajouterVilles(nouv);
-	        VillesPanel.getModel().addElement(nouv);
-	    }
-	    
-	    initWayPoint();
+		Integer id = null;
+		if (this.listeVilles.getTableauVille().isEmpty()) {
+			id = 1;
+		} else {
+			id = this.listeVilles.getTableauVille3D().getLast().getId() + 1;
+		}
+
+		double latitude = dialog.getLatSaisi();
+		double longitude = dialog.getLongSaisi();
+
+		if (!Double.isNaN(latitude) && !Double.isNaN(longitude)) {
+			waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
+			Ville3D nouv = new Ville3D(id, latitude, longitude);
+			try {
+				this.listeVilles.ajouterVille(nouv);
+				VillesPanel.getModel().addElement(nouv);
+			} catch (Exception e) {
+				JOptionPane.showMessageDialog(parent, "Erreur", "Erreur", JOptionPane.ERROR_MESSAGE);
+			}
+
+		}
+
+		if (!PageTravail.isSaved) {
+			PageTravail.isSaved = true;
+		}
+
+		initWayPoint();
 	}
 
-	// === Initialisation des waypoints ===
+
+	/**
+	 *  Suppression des waypoints sélectionnés au préalable par la JDialog
+	 */
+	public void clearWayPoint() {
+
+		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
+		SupprimerPoint dlg = new SupprimerPoint(parent, this.listeVilles);
+		dlg.setVisible(true);
+
+		ArrayList<Integer> elemASuppr = (ArrayList<Integer>) dlg.getRemainingPoints();
+		elemASuppr.forEach(element -> {
+			this.listeVilles.supprimerVille(element);
+			VillesPanel.supprElementID(element);
+		});
+
+		if (!PageTravail.isSaved) {
+			PageTravail.isSaved = true;
+		}
+
+		Iterator<MyWayPoint> it = waypoints.iterator();
+		while (it.hasNext()) {
+			MyWayPoint point = it.next();
+			elemASuppr.forEach(elem -> {
+				if (point.getName().equals(elem.toString())) {
+					v.remove(point.getBouton());
+					// suppression sûre pendant l’itération
+					it.remove();
+				}
+			});
+		}
+
+		initWayPoint();
+	}
+
+	/**
+	 * Initialisation des waypoints
+	 */
 	private void initWayPoint() {
 		WaypointPainter<MyWayPoint> wp = new WayPointRender();
 		wp.setWaypoints(waypoints);
@@ -161,17 +210,8 @@ public class Carte extends JPanel {
 		}
 	}
 
-	// === Suppression des waypoints ===
-	public void clearWayPoint() {
-		for (MyWayPoint d : waypoints) {
-			v.remove(d.getBouton());
-		}
-		waypoints.clear();
-		initWayPoint();
-	}
-
 	// === Action changement type de carte ===
-	public void comboMapTypeActionPerformed(ActionEvent e) {
+	public void comboMapTypeActionPerformed() {
 		DefaultTileFactory tileFactory = new DefaultTileFactory(newTileFactoryInfo());
 		v.setTileFactory(tileFactory);
 	}

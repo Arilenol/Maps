@@ -9,6 +9,8 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import fr.sae.gui.worksPanels.listeners.ActionPanelListeners;
+
 @SuppressWarnings("serial")
 public class ActionPanel extends JPanel {
 
@@ -21,13 +23,13 @@ public class ActionPanel extends JPanel {
 	public ActionPanel() {
 		this.setVisible(true);
 		this.initComposants();
+		new ActionPanelListeners(this);
 	}
 
 	private void initComposants() {
 		this.setLayout(new GridBagLayout());
 		JPanel secondaire = new JPanel();
 		secondaire.setLayout(new BoxLayout(secondaire, BoxLayout.Y_AXIS));
-	    secondaire.add(Box.createVerticalGlue());
 		
 		this.itineraire = new JButton("Calculer Itinéraire");
 		boutonEnCliquable(this.itineraire);
@@ -53,5 +55,22 @@ public class ActionPanel extends JPanel {
 		bouton.setFont(new Font("SansSerif", Font.ITALIC | Font.BOLD, 15));
 		bouton.setForeground(Color.blue);
 	}
+
+	//getters pour les listeners de ActionPanelListeners
 	
+	public JButton getItineraire() {
+		return itineraire;
+	}
+
+	public JButton getCompare() {
+		return compare;
+	}
+
+	public JButton getEnregistrer() {
+		return enregistrer;
+	}
+
+	public JButton getRevenirAccueil() {
+		return revenirAccueil;
+	}
 }
