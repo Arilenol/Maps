@@ -7,12 +7,13 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
-
 import javax.swing.JOptionPane;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageTravail;
 import fr.sae.gui.dialogs.ChoixFichier;
+import fr.sae.gui.dialogs.ComparerAlgorithmes;
+
 
 public class PageTravailListeners implements ActionListener {
 
@@ -32,6 +33,12 @@ public class PageTravailListeners implements ActionListener {
 			}
 		});
 
+		mf.getActionPanel().getCompare().addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				mf.ouvrirComparaisonAlgorithmes();
+			}
+		});
 	}
 
 	@Override
@@ -75,6 +82,31 @@ public class PageTravailListeners implements ActionListener {
 
 		if (result == JOptionPane.YES_OPTION) {
 			mf.dispose();
+		}
+	}
+
+	// Méthode pour ouvrir la boîte de dialogue de comparaison
+	private void ouvrirComparaisonAlgorithmes() {
+		ComparerAlgorithmes dialog = new ComparerAlgorithmes(mf, true);
+
+		// Récupérer les algorithmes sélectionnés
+		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
+
+		// Exploiter les résultats de la sélection
+		if (algorithmes != null && algorithmes.length >= 4) {
+			StringBuilder resultats = new StringBuilder("Comparaison des algorithmes sélectionnés:\n");
+
+			if (algorithmes[0])
+				resultats.append("- Algorithme Circuit Aléatoire\n");
+			if (algorithmes[1])
+				resultats.append("- Algorithme par insertion\n");
+			if (algorithmes[2])
+				resultats.append("- Algorithme Glouton\n");
+			if (algorithmes[3])
+				resultats.append("- Algorithme personnel\n");
+
+			// Afficher les résultats ou les utiliser pour lancer la comparaison
+			System.out.println(resultats.toString());
 		}
 	}
 

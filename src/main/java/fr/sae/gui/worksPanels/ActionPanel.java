@@ -53,5 +53,8 @@ public class ActionPanel extends JPanel {
 		bouton.setFont(new Font("SansSerif", Font.ITALIC | Font.BOLD, 15));
 		bouton.setForeground(Color.blue);
 	}
-	
+
+	public JButton getCompare() {
+		return compare;
+	}
 }
