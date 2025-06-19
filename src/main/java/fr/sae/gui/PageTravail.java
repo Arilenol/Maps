@@ -115,7 +115,6 @@ public class PageTravail extends JFrame {
 		// Création des menus principaux
 		JMenu fichier = new JMenu("Fichier");
 		JMenu aide = new JMenu("Aide");
-		JMenu algorithmes = new JMenu("Algorithmes"); // Nouveau menu pour les algorithmes
 
 		// Création de la barre de menu
 		this.menu = new JMenuBar();
@@ -151,7 +150,6 @@ public class PageTravail extends JFrame {
 
 		// Ajout des menus à la barre de menu
 		this.menu.add(fichier);
-		this.menu.add(algorithmes); // Ajout du nouveau menu
 		this.menu.add(aide);
 
 		// Intégration de la barre dans la fenêtre
@@ -191,7 +189,6 @@ public class PageTravail extends JFrame {
 	public void ouvrirComparaisonAlgorithmes() {
 		ComparerAlgorithmes dialog = new ComparerAlgorithmes(this, true);
 		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
-		// Utiliser les résultats de la sélection ici
 	}
 
 	public JMenuItem getQuitter() {
