@@ -28,6 +28,7 @@ import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
 import fr.sae.gui.worksPanels.VillesPanel;
+import fr.sae.gui.dialogs.ComparerAlgorithmes;
 
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
@@ -41,6 +42,7 @@ public class PageTravail extends JFrame {
 	private JMenuItem nouv;
 	private JMenuItem imprimer;
 	private JMenuItem documentation;
+	private ActionPanel actionPanel; // Ajout d'une référence à ActionPanel
 
 	public PageTravail(TableauVilles tab) {
 		this.tab = tab;
@@ -65,7 +67,7 @@ public class PageTravail extends JFrame {
 		}
 		this.setIconImage(icon);
 		// Panel fichiers à gauche
-		ActionPanel fichiersPanel = new ActionPanel();
+		this.actionPanel = new ActionPanel();
 
 		VillesPanel villesPanel = new VillesPanel(tab);
 		villesPanel.setBackground(new Color(0xD44239));
@@ -96,7 +98,7 @@ public class PageTravail extends JFrame {
 		// 60% pour la carte
 		splitVertical.setResizeWeight(0.6);
 
-		JSplitPane splitPartieDroite = new JSplitPane(JSplitPane.VERTICAL_SPLIT, fichiersPanel, villesPanel);
+		JSplitPane splitPartieDroite = new JSplitPane(JSplitPane.VERTICAL_SPLIT, actionPanel, villesPanel);
 		splitPartieDroite.setResizeWeight(0.3);
 
 		// Split horizontal : Fichiers à gauche, carte+résultats à droite
@@ -113,6 +115,7 @@ public class PageTravail extends JFrame {
 		// Création des menus principaux
 		JMenu fichier = new JMenu("Fichier");
 		JMenu aide = new JMenu("Aide");
+		JMenu algorithmes = new JMenu("Algorithmes"); // Nouveau menu pour les algorithmes
 
 		// Création de la barre de menu
 		this.menu = new JMenuBar();
@@ -142,11 +145,13 @@ public class PageTravail extends JFrame {
 
 		fichier.add(this.quitter);
 
+
 		// Construction du menu "Aide"
 		aide.add(this.documentation);
 
 		// Ajout des menus à la barre de menu
 		this.menu.add(fichier);
+		this.menu.add(algorithmes); // Ajout du nouveau menu
 		this.menu.add(aide);
 
 		// Intégration de la barre dans la fenêtre
@@ -183,6 +188,12 @@ public class PageTravail extends JFrame {
 		}
 	}
 
+	public void ouvrirComparaisonAlgorithmes() {
+		ComparerAlgorithmes dialog = new ComparerAlgorithmes(this, true);
+		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
+		// Utiliser les résultats de la sélection ici
+	}
+
 	public JMenuItem getQuitter() {
 		return quitter;
 	}
@@ -207,6 +218,9 @@ public class PageTravail extends JFrame {
 		return documentation;
 	}
 
+	public ActionPanel getActionPanel() {
+		return actionPanel;
+	}
 
 	public boolean isSaved() {
 		return isSaved;
@@ -215,5 +229,7 @@ public class PageTravail extends JFrame {
 	public void setSaved(boolean isSaved) {
 		this.isSaved = isSaved;
 	}
+
+	
 	
 }
