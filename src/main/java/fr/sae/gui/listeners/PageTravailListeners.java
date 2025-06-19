@@ -45,10 +45,10 @@ public class PageTravailListeners implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		Object source = e.getSource();
 		if (source == mf.getQuitter()) {
-			if (mf.isSaved()) {
-				mf.dispose();
-			} else {
+			if (PageTravail.isSaved()) {
 				messageErreurEnregistrement();
+			} else {
+				mf.close();
 			}
 		} else if (source == mf.getEnregistrer()) {
 			// EN ATTENTE DE LA FONCTION faire changer IsSaved aussi
@@ -76,13 +76,13 @@ public class PageTravailListeners implements ActionListener {
 	}
 
 	private void messageErreurEnregistrement() {
-		if (PageTravail.isSaved) {
+		if (PageTravail.isSaved()) {
 			int result = JOptionPane.showConfirmDialog(mf,
 					"Attention, vous n'avez pas enregistré.\nVoulez-vous vraiment quitter ?",
 					"Confirmation de fermeture", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
 			if (result == JOptionPane.YES_OPTION) {
-				mf.dispose();
+				mf.close();
 			}
 		}
 		else {

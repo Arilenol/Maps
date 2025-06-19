@@ -7,7 +7,6 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.util.List;
 
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -30,7 +29,7 @@ import fr.sae.gui.worksPanels.VillesPanel;
 @SuppressWarnings("serial")
 public class PlanEuclidien extends JPanel {
 
-	private TableauVilles tab;
+	private transient TableauVilles tab;
 	private XYSeries series;
 
 	public PlanEuclidien(TableauVilles tabDeVilles) {
@@ -46,9 +45,7 @@ public class PlanEuclidien extends JPanel {
 		this.series = new XYSeries("Villes reliées");
 
 		// Ajout des points
-		tab.getTableauVille2D().forEach(ville -> {
-			series.add(ville.getX(), ville.getY());
-		});
+		tab.getTableauVille2D().forEach(ville -> series.add(ville.getX(), ville.getY()));
 
 		XYSeriesCollection dataset = new XYSeriesCollection();
 		dataset.addSeries(series);

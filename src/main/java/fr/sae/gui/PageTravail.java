@@ -24,18 +24,18 @@ import javax.swing.JSplitPane;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
 import fr.sae.gui.carte.Carte;
+import fr.sae.gui.dialogs.ComparerAlgorithmes;
 import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
 import fr.sae.gui.worksPanels.VillesPanel;
-import fr.sae.gui.dialogs.ComparerAlgorithmes;
 
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
 
-	public static boolean isSaved = false;
-	private TableauVilles tab;
-	private JMenuBar menu;
+	private static boolean isSaved = false;
+	private transient TableauVilles listeVilles;
+	
 	private JMenuItem quitter;
 	private JMenuItem ouvrirMenu;
 	private JMenuItem enregistrer;
@@ -45,16 +45,21 @@ public class PageTravail extends JFrame {
 	private ActionPanel actionPanel; // Ajout d'une référence à ActionPanel
 
 	public PageTravail(TableauVilles tab) {
-		this.tab = tab;
+		this.listeVilles = tab;
 		this.setTitle("Carte");
-		this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		this.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 		this.setSize(1000, 700);
 
 		this.initComposants();
 		this.initMenu();
 		new PageTravailListeners(this);
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setExtendedState(MAXIMIZED_BOTH);
 		this.setVisible(true);
+	}
+	
+	public void close() {
+		dispose();
+		System.exit(0);
 	}
 
 	private void initComposants() {
@@ -69,16 +74,16 @@ public class PageTravail extends JFrame {
 		// Panel fichiers à gauche
 		this.actionPanel = new ActionPanel();
 
-		VillesPanel villesPanel = new VillesPanel(tab);
+		VillesPanel villesPanel = new VillesPanel(listeVilles);
 		villesPanel.setBackground(new Color(0xD44239));
 
 		// JPanel qui dépend du type de fichier qu'on utilise
 		JPanel travailPanel;
-		if (tab.getTypeCoordonnees().equals("GEO")) {
-			travailPanel = new Carte(tab);
+		if (listeVilles.getTypeCoordonnees().equals("GEO")) {
+			travailPanel = new Carte(listeVilles);
 			travailPanel.setMinimumSize(new Dimension(200, 200));
 		} else {
-			travailPanel = new PlanEuclidien(tab);
+			travailPanel = new PlanEuclidien(listeVilles);
 		}
 
 		villesPanel.getListe().addListSelectionListener(nom -> {
@@ -89,7 +94,7 @@ public class PageTravail extends JFrame {
 		});
 
 		// Panel résultats des itinéraires
-		ResultatsPanel resultatsPanel = new ResultatsPanel(tab);
+		ResultatsPanel resultatsPanel = new ResultatsPanel(listeVilles);
 		resultatsPanel.setSize(new Dimension(200, 200));
 
 		// Split vertical : Carte en haut, résultats en bas
@@ -112,12 +117,13 @@ public class PageTravail extends JFrame {
 	}
 
 	private void initMenu() {
+  JMenuBar menu;
 		// Création des menus principaux
 		JMenu fichier = new JMenu("Fichier");
 		JMenu aide = new JMenu("Aide");
 
 		// Création de la barre de menu
-		this.menu = new JMenuBar();
+		menu = new JMenuBar();
 
 		// Création des items de menu
 
@@ -149,8 +155,8 @@ public class PageTravail extends JFrame {
 		aide.add(this.documentation);
 
 		// Ajout des menus à la barre de menu
-		this.menu.add(fichier);
-		this.menu.add(aide);
+		menu.add(fichier);
+		menu.add(aide);
 
 		// Intégration de la barre dans la fenêtre
 		this.setJMenuBar(menu);
@@ -219,12 +225,12 @@ public class PageTravail extends JFrame {
 		return actionPanel;
 	}
 
-	public boolean isSaved() {
+	public static boolean isSaved() {
 		return isSaved;
 	}
 
-	public void setSaved(boolean isSaved) {
-		this.isSaved = isSaved;
+	public static void setSaved(boolean saved) {
+		isSaved = saved;
 	}
 
 	

@@ -2,6 +2,7 @@ package fr.sae.app;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -10,11 +11,11 @@ import java.util.Scanner;
 
 public class TableauVilles {
 
-	private List<Ville> tableauVilles;
+	private List<Ville> villes;
 	private String typeCoordonnees;
 
 	public TableauVilles() {
-		this.tableauVilles = new ArrayList<>();
+		this.villes = new ArrayList<>();
 	}
 
 	/**
@@ -24,7 +25,7 @@ public class TableauVilles {
 	 */
 
 	public List<Ville> getTableauVille() {
-		return tableauVilles;
+		return villes;
 	}
 
 	/**
@@ -66,9 +67,9 @@ public class TableauVilles {
 	 */
 	public void ajouterVille(Ville ville) throws IllegalArgumentException {
 		switch (ville) {
-		case Ville2D v1 -> this.tableauVilles.add(v1);
+		case Ville2D v1 -> this.villes.add(v1);
 
-		case Ville3D v1 -> this.tableauVilles.add(v1);
+		case Ville3D v1 -> this.villes.add(v1);
 
 		default -> throw new IllegalArgumentException();
 		}
@@ -90,7 +91,7 @@ public class TableauVilles {
 		if (id == null)
 			return false;
 
-		return tableauVilles.removeIf(ville -> id.equals(ville.getId()));
+		return villes.removeIf(ville -> id.equals(ville.getId()));
 	}
 
 	/**
@@ -99,13 +100,13 @@ public class TableauVilles {
 	 * @return Une liste d'objets
 	 */
 	private <T> List<T> getTableauVille(Class<T> classType) {
-		List<T> villes = new ArrayList<>();
-		tableauVilles.forEach(v -> {
+		List<T> listVilles = new ArrayList<>();
+		listVilles.forEach(v -> {
 			if (classType.isInstance(v)) {
-				villes.add(classType.cast(v));
+				listVilles.add(classType.cast(v));
 			}
 		});
-		return villes;
+		return listVilles;
 	}
 
 	/**
@@ -113,9 +114,9 @@ public class TableauVilles {
 	 * coordonnées que contient le fichier dans une ArrayList
 	 * 
 	 * @param une chaine qui est le nom de votre fichier
-	 * @throws Exception
+	 * @throws IOException 
 	 */
-	public void setTableauVillesDepFichier(String fichier) throws Exception {
+	public void setTableauVillesDepFichier(String fichier) throws IOException {
 		boolean trouve = true;
 		String extrait = fichier;
 		int i;
@@ -136,8 +137,7 @@ public class TableauVilles {
 		setTableauVillesDepFichier(path.toFile());
 	}
 
-	public void setTableauVillesDepFichier(File file) throws Exception {
-		try {
+	public void setTableauVillesDepFichier(File file) throws IOException  {
 
 			// Ouvrir le fichier
 			// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
@@ -158,19 +158,16 @@ public class TableauVilles {
 							if (this.typeCoordonnees.equals("GEO")) {
 								Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mot[1]),
 										Double.parseDouble(mot[2]));
-								this.tableauVilles.add(v1);
+								this.villes.add(v1);
 							} else {
 								Ville2D v1 = new Ville2D(identifier, Double.parseDouble(mot[1]),
 										Double.parseDouble(mot[2]));
-								this.tableauVilles.add(v1);
+								this.villes.add(v1);
 							}
 						}
 					}
 				}
 			}
-		} catch (Exception e) {
-			throw e;
-		}
 	}
 
 	/**

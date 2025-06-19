@@ -155,8 +155,8 @@ public class Carte extends JPanel {
 
 		}
 
-		if (!PageTravail.isSaved) {
-			PageTravail.isSaved = true;
+		if (!PageTravail.isSaved()) {
+			PageTravail.setSaved(true);
 		}
 
 		initWayPoint();
@@ -178,8 +178,8 @@ public class Carte extends JPanel {
 			VillesPanel.supprElementID(element);
 		});
 
-		if (!PageTravail.isSaved) {
-			PageTravail.isSaved = true;
+		if (!PageTravail.isSaved()) {
+			PageTravail.setSaved(true);
 		}
 
 		Iterator<MyWayPoint> it = waypoints.iterator();
