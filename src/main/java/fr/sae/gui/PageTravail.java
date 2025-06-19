@@ -11,8 +11,6 @@ import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
 
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -46,10 +44,7 @@ public class PageTravail extends JFrame {
 
 	private void initComposants() {
 		// Panel fichiers à gauche
-		JPanel fichiersPanel = new JPanel(new BorderLayout());
-		fichiersPanel.add(new JLabel("Fichiers"), BorderLayout.NORTH);
-		fichiersPanel.add(new JList<>(new String[] { "fichier1.txt", "itineraire.txt" }), BorderLayout.CENTER);
-		fichiersPanel.setBackground(new Color(0xD44239));
+		ActionPanel fichiersPanel = new ActionPanel();
 
 		VillesPanel villesPanel = new VillesPanel(tab);
 		villesPanel.setBackground(new Color(0xD44239));
@@ -64,11 +59,10 @@ public class PageTravail extends JFrame {
 		}
 
 		villesPanel.getListe().addListSelectionListener(nom -> {
-			if (travailPanel instanceof Carte c) {
-				if (villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
+			if (travailPanel instanceof Carte c && villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
 					c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
 				}
-			}
+			
 		});
 
 		// Panel résultats des itinéraires

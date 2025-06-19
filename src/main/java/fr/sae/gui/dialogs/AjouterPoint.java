@@ -16,9 +16,16 @@ import javax.swing.JTextField;
 @SuppressWarnings("serial")
 public class AjouterPoint extends JDialog {
 
-	private JLabel txt, longitude, latitude;
-	private JTextField tflong, tflat;
-	private JButton annuler, ok;
+	private JFrame parent;
+	private JLabel txt;
+	private JLabel longitude;
+	private JLabel latitude;
+	private double longSaisi = Double.NaN;
+	private double latSaisi = Double.NaN;
+	private JTextField tflong;
+	private JTextField tflat;
+	private JButton annuler;
+	private JButton ok;
 	private boolean confirmed = false;
 
 	public AjouterPoint(JFrame parent) {
@@ -59,7 +66,7 @@ public class AjouterPoint extends JDialog {
 		gc.gridx = 1;
 		gc.fill = GridBagConstraints.HORIZONTAL;
 		panneau.add(this.tflat, gc);
-		
+
 		gc.fill = GridBagConstraints.NONE;
 		gc.gridy = 2;
 		gc.gridx = 0;
@@ -69,16 +76,16 @@ public class AjouterPoint extends JDialog {
 		gc.gridx = 1;
 		panneau.add(this.tflong, gc);
 		gc.fill = GridBagConstraints.NONE;
-		
+
 		JPanel tmp = new JPanel();
 		tmp.setLayout(new FlowLayout(FlowLayout.CENTER));
 		tmp.add(this.annuler);
 		tmp.add(this.ok);
-		
+
 		gc.gridy = 3;
 		gc.gridx = 0;
 		gc.gridwidth = 2;
-		panneau.add(tmp,gc);
+		panneau.add(tmp, gc);
 		this.add(panneau);
 		this.pack();
 	}
@@ -89,26 +96,43 @@ public class AjouterPoint extends JDialog {
 			this.dispose();
 		});
 		this.ok.addActionListener(event -> {
-			if (this.tflat.getText().isEmpty() || this.tflong.getText().isEmpty()) {
-				JOptionPane.showMessageDialog(this, "Il manque une donnée", "Erreur", JOptionPane.ERROR_MESSAGE);
-			} else {
+
+			try {
+				this.latSaisi = this.getLatText();
+				this.longSaisi = this.getLongText();
 				this.dispose();
+			} catch (NumberFormatException ex) {
+				int retry = JOptionPane.showConfirmDialog(this,
+						"Latitude ou longitude invalide.\nVoulez-vous réessayer ?", "Erreur de saisie",
+						JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
+
+				if (retry == JOptionPane.YES_OPTION) {
+					new AjouterPoint(this.parent);
+				} else if (retry == JOptionPane.NO_OPTION) {
+					this.dispose();
+				}
 			}
 		});
 	}
 
-	public double getLatitude() throws NumberFormatException {
-	    return Double.parseDouble(tflat.getText().trim());
+	private double getLatText() throws NumberFormatException {
+		return Double.parseDouble(tflat.getText().trim());
 	}
 
-
-	public double getLongitude() throws NumberFormatException {
-	    return Double.parseDouble(tflong.getText().trim());
+	private double getLongText() throws NumberFormatException {
+		return Double.parseDouble(tflong.getText().trim());
 	}
-	
+
+	public double getLongSaisi() {
+		return longSaisi;
+	}
+
+	public double getLatSaisi() {
+		return latSaisi;
+	}
+
 	public boolean isConfirmed() {
-        return confirmed;
-    }
-
+		return confirmed;
+	}
 
 }
