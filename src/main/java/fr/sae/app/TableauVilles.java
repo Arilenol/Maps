@@ -101,7 +101,7 @@ public class TableauVilles {
 	 */
 	private <T> List<T> getTableauVille(Class<T> classType) {
 		List<T> listVilles = new ArrayList<>();
-		listVilles.forEach(v -> {
+		villes.forEach(v -> {
 			if (classType.isInstance(v)) {
 				listVilles.add(classType.cast(v));
 			}
