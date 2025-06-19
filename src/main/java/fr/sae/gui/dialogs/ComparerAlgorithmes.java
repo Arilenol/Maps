@@ -7,6 +7,7 @@ import java.awt.event.*;
 /**
  * Boîte de dialogue permettant de sélectionner des algorithmes à comparer
  */
+@SuppressWarnings("serial")
 public class ComparerAlgorithmes extends JDialog {
     
     private JCheckBox checkBox1, checkBox2, checkBox3, checkBox4;
