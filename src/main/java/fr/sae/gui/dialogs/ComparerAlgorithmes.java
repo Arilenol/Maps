@@ -1,8 +1,18 @@
 package fr.sae.gui.dialogs;
 
-import javax.swing.*;
+
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JCheckBox;
+import javax.swing.JButton;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
 import java.awt.*;
-import java.awt.event.*;
+import javax.swing.UIManager;
+import javax.swing.Icon;
+import java.awt.event.ItemListener;
+
 
 /**
  * Boîte de dialogue permettant de sélectionner des algorithmes à comparer
