@@ -2,7 +2,11 @@ package fr.sae.app.utils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
+
+import fr.sae.app.DistanceVille;
 import fr.sae.app.GeoUtils;
+import fr.sae.app.ParcoursVilles;
+import fr.sae.app.Ville;
 import fr.sae.app.Ville3D;
 
 /**
@@ -24,16 +28,14 @@ public class AlgoPCCVRVersGeo {
      * @author Romain DC
      * @param listePointsRecherche List<Ville3D> La liste des points dans un plan euclidien
      * @param pointDepart Ville3D le point de départ pour le parcours 
-     * @return tab Object[] contient le chemin à l'indice 0 et sa distance à l'indice 1
+     * @return le parcours des villes et la distance parcourue
      */
-    public static Object[] fonction_plus_court_chemin_point_depart(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
+    public static ParcoursVilles plusCourtCheminDepuisPointDepart(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
 
-        List<Ville3D> listeLieuxTries = new ArrayList<>();
-        Stack<Ville3D> pileLieuxTries = new Stack<>();
-        Ville3D pointPlusLoin = null;
-        double distanceTotale = 0;
-
-        Object[] temp = new Object[2];
+        List<Ville> listeLieuxTries = new ArrayList<>();
+        Stack<Ville> pileLieuxTries = new Stack<>();
+        Ville pointPlusLoin = null;
+        long distanceTotale = 0;
 
         listeLieuxTries.add(pointDepart);
         pileLieuxTries.add(pointDepart);
@@ -44,19 +46,22 @@ public class AlgoPCCVRVersGeo {
             listePointsRecherche.remove(pointPlusLoin);
         }
 
-        int var = listePointsRecherche.size() / 2;
+        int moitiePoints = listePointsRecherche.size() / 2;
 
-        for (int i = 0; i < var; i++) {
-            temp = GeoUtils.pointPlusProche(listeLieuxTries.get(i), listePointsRecherche);
-            listeLieuxTries.add((Ville3D) temp[0]);
-            distanceTotale += (double) temp[1];
-            listePointsRecherche.remove((Ville3D) temp[0]);
+        for (int i = 0; i < moitiePoints; i++) {
+            if (listeLieuxTries.get(i) instanceof Ville3D ville3D) {
+              DistanceVille pointPlusProche = GeoUtils.pointPlusProche(ville3D, listePointsRecherche);
+              listeLieuxTries.add(pointPlusProche.getVille());
+              distanceTotale += pointPlusProche.getDistance();
+              listePointsRecherche.remove(pointPlusProche.getVille());
+            }
 
-            temp = GeoUtils.pointPlusProche(pileLieuxTries.peek(), listePointsRecherche);
-            pileLieuxTries.push((Ville3D) temp[0]);
-            distanceTotale += (double) temp[1];
-            listePointsRecherche.remove((Ville3D) temp[0]);
-
+            if (pileLieuxTries.peek() instanceof Ville3D ville3D) {
+              DistanceVille pointPlusProche = GeoUtils.pointPlusProche(ville3D, listePointsRecherche);
+              pileLieuxTries.push(pointPlusProche.getVille());
+              distanceTotale += pointPlusProche.getDistance();
+              listePointsRecherche.remove(pointPlusProche.getVille());
+            }
         }
 
         if (pointPlusLoin != null) {
@@ -67,44 +72,35 @@ public class AlgoPCCVRVersGeo {
             listeLieuxTries.add(pileLieuxTries.pop());
         }
 
-        distanceTotale += GeoUtils.convertirVers3D(listeLieuxTries.get(listeLieuxTries.size() - 2),
-                pointDepart);
+        Ville3D ville3D = (Ville3D) listeLieuxTries.get(listeLieuxTries.size() - 2);
+        distanceTotale += GeoUtils.distanceEntreVilles(ville3D, pointDepart);
 
-        temp[0] = listeLieuxTries;
-        temp[1] = Math.round(distanceTotale * 100.0) / 100.0;
-
-
-        return temp;
+        return new ParcoursVilles(listeLieuxTries, (long) (Math.round(distanceTotale * 100.0) / 100.0));
     }
 
- /**
+    /**
      * Renvoie un tableau contenant la liste des villes triées selon un algorithme en cercle combiné avec le glouton pour un résultat plus court
      * 
      * @author Romain DC
      * @param listePointsRecherche List<Ville3D> La liste des points dans un plan euclidien
-     * @return tab Object[] contient le chemin à l'indice 0 et sa distance à l'indice 1
+     * @return le chemin des villes à parcourir et la distance totale parcourue {@linkplain ParcoursVilles}, {@code null} si parcours impossible.
      */   
-public static Object[] fonction_plus_court_chemin_glouton(List<Ville3D> listePointsRecherche) {
-    long t5 = System.nanoTime();
-
-    Object[] parcours_mini = new Object[2];
-    parcours_mini[0] = null;
-    parcours_mini[1] = Double.MAX_VALUE;
-
-    for (int i = 0; i < listePointsRecherche.size(); i++) {
-        Ville3D pointDepart = listePointsRecherche.get(i);
-        List<Ville3D> copieListe = new ArrayList<>(listePointsRecherche);
-        Object[] temp = fonction_plus_court_chemin_point_depart(pointDepart, copieListe);
-
-        if ((double) temp[1] < (double) parcours_mini[1]) {
-            parcours_mini = temp;
-        }
+    public static ParcoursVilles plusCourtCheminGlouton(List<Ville3D> listePointsRecherche) {
+      
+      ParcoursVilles parcoursMinimum = null;
+  
+      for (int i = 0; i < listePointsRecherche.size(); i++) {
+          Ville3D pointDepart = listePointsRecherche.get(i);
+          List<Ville3D> copieListe = new ArrayList<>(listePointsRecherche);
+          ParcoursVilles parcoursVilles = plusCourtCheminDepuisPointDepart(pointDepart, copieListe);
+  
+          if (parcoursMinimum == null || parcoursVilles.getDistanceParcourue() < parcoursMinimum.getDistanceParcourue()) {
+            parcoursMinimum = parcoursVilles;
+          }
+      }
+  
+      return parcoursMinimum;
     }
-    long t6 = System.nanoTime();
-    parcours_mini[3]=t6-t5;
-
-    return parcours_mini;
-}
 
 
     @Override

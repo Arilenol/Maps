@@ -16,22 +16,20 @@ public class GeoUtils {
 	 */
 	private static double convertirVersDegreDecimal(double nombre) {
 		double valeurAbsolue = Math.abs(nombre); // Ignore le signe temporairement
-		int D = (int) valeurAbsolue; // Partie entière = degrés
-		double decimal = valeurAbsolue - D; // Partie décimale
+		int d = (int) valeurAbsolue; // Partie entière = degrés
+		double decimal = valeurAbsolue - d; // Partie décimale
 		decimal = Math.round(decimal * 100.0) / 100.0;
 
-		double M = decimal * 100; // Minutes
-		M = Math.round(M * 100.0) / 100.0;
-		double DD = D + M / 60.0; // Recalcul de degrés décimaux
+		double m = decimal * 100; // Minutes
+		m = Math.round(m * 100.0) / 100.0;
+		double dd = d + m / 60.0; // Recalcul de degrés décimaux
 
 		// Remettre le signe initial
 		if (nombre < 0) {
-			DD = -DD;
+			dd = -dd;
 		}
 
-		double R = Math.PI * DD / 180;
-
-		return R;
+		return Math.PI * dd / 180;
 	}
 
 	/**
@@ -45,15 +43,16 @@ public class GeoUtils {
 	 * @param v2 La deuxième ville (avec latitude et longitude en radians)
 	 * @return La distance entre les deux villes en kilomètres
 	 */
-	public static int convertirVers3D(Ville3D v1, Ville3D v2) {
+	public static int distanceEntreVilles(Ville3D v1, Ville3D v2) {
 
 		double phiA = convertirVersDegreDecimal(v1.getLongitude());
 		double phiB = convertirVersDegreDecimal(v2.getLongitude());
 		double lambdaA = convertirVersDegreDecimal(v1.getLatitude());
 		double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
 
-		double angle = Math.acos(
-				Math.sin(lambdaA) * Math.sin(lambdaB) + Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
+		double angle = Math
+				.acos(Math.sin(lambdaA) * Math.sin(lambdaB)
+						+ Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
 
 		return (int) (EARTH_RADIUS_KM * angle);
 
@@ -67,26 +66,23 @@ public class GeoUtils {
 	 *                             proche
 	 * @param listePointsRecherche List<Ville3D> La liste des villes dans laquelle
 	 *                             on cherche
-	 * @return tab[0] ville la plus proche et tab[1] la distance entre le
-	 *         pointDepart et la ville la plus proche
+	 * @return ville la plus proche et la distance entre le point de départ et la ville la plus proche
 	 */
-
-	public static Object[] pointPlusProche(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
-		Object[] tab = new Object[2];
-		tab[0] = listePointsRecherche.get(0);
-		tab[1] = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(0));
-
-		for (int i = 1; i < listePointsRecherche.size(); i++) {
-			double distance = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(i));
-			if (distance < (double) tab[1]) {
-				tab[0] = listePointsRecherche.get(i);
-				tab[1] = distance;
-			}
-
-		}
-		return tab;
-
-	}
+        public static DistanceVille pointPlusProche(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
+          Ville3D pointPlusProche = listePointsRecherche.get(0);
+          long distanceDepuisPointDepart = GeoUtils.distanceEntreVilles(pointDepart, pointPlusProche);
+          
+          for (int i = 1; i < listePointsRecherche.size(); i++) {
+            Ville3D point = listePointsRecherche.get(i);
+            int distance = GeoUtils.distanceEntreVilles(pointDepart, point);
+            if (distance < distanceDepuisPointDepart) {
+              pointPlusProche = point;
+              distanceDepuisPointDepart = distance;
+            }
+            
+          }
+          return new DistanceVille(pointPlusProche, distanceDepuisPointDepart);
+        }
 
 	/**
 	 * Renvoie le point le plus loin d'un point donné en paramètre
@@ -102,16 +98,15 @@ public class GeoUtils {
 
 	public static Ville3D pointPlusLoin(Ville3D pointDepart, List<Ville3D> listePointsRecherche) {
 		Ville3D pointPlusLoin = listePointsRecherche.get(0);
-		double distanceMax;
-		distanceMax = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(0));
+		double distanceMax = GeoUtils.distanceEntreVilles(pointDepart, pointPlusLoin);
 
 		for (int i = 1; i < listePointsRecherche.size(); i++) {
-			double distance = GeoUtils.convertirVers3D(pointDepart, listePointsRecherche.get(i));
-			if (distance > distanceMax) {
-				pointPlusLoin = listePointsRecherche.get(i);
-				distanceMax = distance;
-			}
-
+                  Ville3D point = listePointsRecherche.get(i);
+                  double distance = GeoUtils.distanceEntreVilles(pointDepart, point);
+                  if (distance > distanceMax) {
+                          pointPlusLoin = point;
+                          distanceMax = distance;
+                  }
 		}
 		return pointPlusLoin;
 

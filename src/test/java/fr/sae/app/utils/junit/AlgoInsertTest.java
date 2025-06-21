@@ -1,4 +1,4 @@
-package fr.sae.app.utils;
+package fr.sae.app.utils.junit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -16,6 +16,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
+import fr.sae.app.utils.AlgoInsert;
 
 public class AlgoInsertTest {
 
@@ -25,10 +26,10 @@ public class AlgoInsertTest {
     public void setUp() {
         tableauVilles = new TableauVilles();
         
-        tableauVilles.getTableauVille().add(new Ville2D(1, 0, 0));
-        tableauVilles.getTableauVille().add(new Ville2D(2, 3, 0));
-        tableauVilles.getTableauVille().add(new Ville2D(3, 0, 4));
-        tableauVilles.getTableauVille().add(new Ville2D(4, 3, 4));
+        tableauVilles.ajouterVille(new Ville2D(1, 0, 0));
+        tableauVilles.ajouterVille(new Ville2D(2, 3, 0));
+        tableauVilles.ajouterVille(new Ville2D(3, 0, 4));
+        tableauVilles.ajouterVille(new Ville2D(4, 3, 4));
     }
 
     @Test

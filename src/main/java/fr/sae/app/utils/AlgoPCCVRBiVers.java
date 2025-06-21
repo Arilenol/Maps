@@ -1,6 +1,15 @@
 package fr.sae.app.utils;
 
+import static java.time.temporal.ChronoUnit.NANOS;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+
+import fr.sae.app.ParcoursVilles;
 import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville2D;
+import fr.sae.app.Ville3D;
 import fr.sae.app.Villes;
 
 public class AlgoPCCVRBiVers {
@@ -11,20 +20,23 @@ public class AlgoPCCVRBiVers {
 
     public AlgoPCCVRBiVers(TableauVilles parametre) {
         this.parametre = parametre;
-        Object[] tab = new Object[3];
-
-        if(parametre.getTableauVille2D() != null){
-            tab=AlgoPCCVRVersEuc.fonction_plus_court_chemin_glouton(parametre.getTableauVille2D());
-            listeLieuxTries= (Villes) tab[0];
+        var t0 = Instant.now();
+        ParcoursVilles plusCourtChemin = null;
+        List<Ville2D> tableauVille2D = parametre.getTableauVille2D();
+        if (!tableauVille2D.isEmpty()) {
+          plusCourtChemin = AlgoPCCVRVersEuc.plusCourtCheminGlouton(tableauVille2D);
+        } else {
+          List<Ville3D> tableauVille3D = parametre.getTableauVille3D();
+          if (!tableauVille3D.isEmpty()) {
+            plusCourtChemin = AlgoPCCVRVersGeo.plusCourtCheminGlouton(tableauVille3D);
+          }
         }
-
-        if(parametre.getTableauVille3D()!=null){
-            tab= AlgoPCCVRVersGeo.fonction_plus_court_chemin_glouton(parametre.getTableauVille3D());
-            listeLieuxTries= (Villes) tab[0];
+        if (plusCourtChemin != null) {
+          var t1 = Instant.now();
+          var duration = Duration.between(t0, t1);
+          tempsExecution = duration.get(NANOS);
+          listeLieuxTries = plusCourtChemin.getVillesParcourues();
         }
-        tempsExecution=(long) tab[2];
-
-
     }
 
     public Villes getListeLieuxTries() {

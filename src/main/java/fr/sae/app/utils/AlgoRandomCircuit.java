@@ -12,7 +12,6 @@ import fr.sae.app.Ville3D;
 
 
 public class AlgoRandomCircuit {
-    private TableauVilles tableauVilles;
     private List<Integer> ordreVisite;
     private double distanceTotale;
     private Random random;
@@ -28,7 +27,6 @@ public class AlgoRandomCircuit {
      * @param tableauVilles Le tableau contenant les villes à visiter
      */
     public AlgoRandomCircuit(TableauVilles tableauVilles) {
-        this.tableauVilles = tableauVilles;
         this.random = new Random();
 
         // On utilise directement la liste complète des villes
@@ -118,11 +116,9 @@ public class AlgoRandomCircuit {
      * @throws IllegalArgumentException si les types de villes sont incompatibles
      */
     private double calculerDistance(Ville ville1, Ville ville2) {
-        if (ville1 instanceof Ville2D && ville2 instanceof Ville2D) {
-            return EucUtils.distanceEntreDeuxPoints((Ville2D) ville1, (Ville2D) ville2);
-        } else if (ville1 instanceof Ville3D && ville2 instanceof Ville3D) {
-            Ville3D v1 = (Ville3D) ville1;
-            Ville3D v2 = (Ville3D) ville2;
+        if (ville1 instanceof Ville2D v1 && ville2 instanceof Ville2D v2) {
+            return EucUtils.distanceEntreDeuxPoints( v1, v2);
+        } else if (ville1 instanceof Ville3D v1 && ville2 instanceof Ville3D v2) {
             double dx = v1.getLatitude() - v2.getLatitude();
             double dy = v1.getLongitude() - v2.getLongitude();
             return Math.sqrt(dx * dx + dy * dy);

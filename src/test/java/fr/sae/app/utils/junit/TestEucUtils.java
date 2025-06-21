@@ -1,4 +1,4 @@
-package fr.sae.app;
+package fr.sae.app.utils.junit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -7,6 +7,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.junit.Test;
+
+import fr.sae.app.DistanceVille;
+import fr.sae.app.EucUtils;
+import fr.sae.app.Ville2D;
 
 public class TestEucUtils {
 
@@ -29,7 +33,7 @@ public class TestEucUtils {
 	}
 
 	@Test
-	public void TestpointPlusProche() {
+	public void testPointPlusProche() {
         // Point de départ
         Ville2D depart = new Ville2D(1, 0, 0);
 
@@ -41,15 +45,13 @@ public class TestEucUtils {
         List<Ville2D> villes = Arrays.asList(ville1, ville2, ville3);
 
         // Appel de la méthode à tester
-        Object[] resultat = EucUtils.pointPlusProche(depart, villes);
+        DistanceVille resultat = EucUtils.pointPlusProche(depart, villes);
 
         // Vérification
-        assertTrue(resultat[0] instanceof Ville2D);
-        Ville2D villeProche = (Ville2D) resultat[0];
-        double distance = (double) resultat[1];
-
+        assertTrue(resultat.getVille() instanceof Ville2D);
+        Ville2D villeProche = resultat.getVille(Ville2D.class);
         assertEquals(4, villeProche.getId(),0);
-        assertEquals(Math.sqrt(2), distance, 0);
+        assertEquals(Math.sqrt(2), resultat.getDistance(), 0);
 		
 
 	}
