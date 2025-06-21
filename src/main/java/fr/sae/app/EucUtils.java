@@ -25,24 +25,23 @@ public class EucUtils {
      * @author Romain DC
      * @param pointDepart Ville2D La ville dont on cherche le point le plus proche
      * @param listePointsRecherche List<Ville2D> La liste des villes dans laquelle on cherche
-     * @return tab[0] ville la plus proche et tab[1] la distance entre le pointDepart et la ville la plus proche
+     * @return ville la plus proche et la distance entre le point de départ et la ville la plus proche
      */
 
-    public static Object[] pointPlusProche(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
-        Object[] tab = new Object[2];
-        tab[0] = listePointsRecherche.get(0);
-        tab[1] = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(0));
+    public static DistanceVille pointPlusProche(Ville2D pointDepart, List<Ville2D> listePointsRecherche) {
+        Ville2D pointPlusProche = listePointsRecherche.get(0);
+        double distanceDepuisPointDepart = EucUtils.distanceEntreDeuxPoints(pointDepart, pointPlusProche);
 
         for (int i = 1; i < listePointsRecherche.size(); i++) {
-            double distance = EucUtils.distanceEntreDeuxPoints(pointDepart, listePointsRecherche.get(i));
-            if (distance < (double) tab[1]) {
-                tab[0] = listePointsRecherche.get(i);
-                tab[1] = distance;
+            Ville2D point = listePointsRecherche.get(i);
+            double distance = EucUtils.distanceEntreDeuxPoints(pointDepart, point);
+            if (distance < distanceDepuisPointDepart) {
+                pointPlusProche = point;
+                distanceDepuisPointDepart = distance;
             }
 
         }
-        return tab;
-
+        return new DistanceVille(pointPlusProche, distanceDepuisPointDepart);
     }
 
      /**

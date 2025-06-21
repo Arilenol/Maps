@@ -15,6 +15,7 @@ import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
 import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.dialogs.ComparerAlgorithmes;
+import fr.sae.gui.dialogs.Enregistrer;
 import fr.sae.gui.utils.AbstractActionArrierePlan;
 import fr.sae.gui.utils.ActionArrierePlan;
 import fr.sae.gui.utils.ExecutionActionArrierePlan;
@@ -41,9 +42,8 @@ public class ActionPanelListeners implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		Object source = e.getSource();
-
+		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this.monPanneau);
 		if (source == this.monPanneau.getRevenirAccueil()) {
-			JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this.monPanneau);
 			if (PageTravail.isSaved()) {
 				int result = JOptionPane.showConfirmDialog(parent,
 						"Attention, vous n'avez pas enregistré.\nVoulez-vous vraiment quitter ?",
@@ -62,6 +62,8 @@ public class ActionPanelListeners implements ActionListener {
 			new ComparerAlgorithmes();
 		} else if (source == this.monPanneau.getItineraire()) {
 			this.execAlgo.execution(actionAlgo);
+		} else if (source == this.monPanneau.getEnregistrer()) {
+			new Enregistrer(parent);
 		}
 
 	}

@@ -20,9 +20,12 @@ import fr.sae.app.Villes;
  */
 public class AlgoInsert {
 
+    private static final String ALGORITHME_DESCRIPTION =
+      "Algorithme par Insert : avec %s villes pour une distance totale de %s Et un temps d'execution de %s ms";
+
     private List<Integer> ordre;
     private double distanceTotale;
-    private List<Ville> villes;
+    private final List<Ville> villes = new ArrayList<>();
     private int meilleurDepart;
     private double[][] matriceDistances;
     private long tempsExecution; // Temps d'exécution en millisecondes
@@ -33,7 +36,7 @@ public class AlgoInsert {
      * @param tableauVilles Tableau contenant les villes à visiter
      */
     public AlgoInsert(TableauVilles tableauVilles) {
-        this.villes = tableauVilles.getTableauVille();
+        this.villes.addAll(tableauVilles.getTableauVille());
 
         if (villes.isEmpty()) {
             ordre = new ArrayList<>();
@@ -49,6 +52,10 @@ public class AlgoInsert {
         
         long fin = System.currentTimeMillis();
         this.tempsExecution = fin - debut;
+    }
+    
+    public int getMeilleurDepart() {
+      return meilleurDepart;
     }
 
     /**
@@ -66,12 +73,12 @@ public class AlgoInsert {
                 Ville ville2 = villes.get(j);
 
                 double distance;
-                if (ville1 instanceof Ville2D v1 && ville2 instanceof Ville2D v2) {
-                    distance = EucUtils.distanceEntreDeuxPoints(v1, v2);
-                } else if (ville1 instanceof Ville3D v1 && ville2 instanceof Ville3D v2) {
-                    distance = GeoUtils.convertirVers3D(v1, v2);
-                } else {
-                    throw new IllegalArgumentException("Types de villes incompatibles");
+                switch (ville1) {
+                  case Ville2D v1 when ville2 instanceof Ville2D v2 -> distance = EucUtils.distanceEntreDeuxPoints(v1, v2);
+                  
+                  case Ville3D v1 when ville2 instanceof Ville3D v2 -> distance = GeoUtils.distanceEntreVilles(v1, v2);
+                  
+                  default -> throw new IllegalArgumentException("Types de villes incompatibles");
                 }
 
                 matriceDistances[i][j] = distance;
@@ -181,7 +188,7 @@ public class AlgoInsert {
     /**
      * Insère une ville dans le circuit qui minimise le coût d'insertion.
      * Pour chaque arête du circuit, on calcule le coût d'insertion, qui est la différence entre
-     * la nouvelle distanceet l'ancienne distance.
+     * la nouvelle distance et l'ancienne distance.
      * 
      * @param indexVille Indice de la ville à insérer
      * @param circuit Circuit en cours de construction (sera modifié)
@@ -217,14 +224,12 @@ public class AlgoInsert {
     private double calculerDistanceTotale(List<Integer> circuit) {
         double distance = 0.0;
 
-        if (circuit.size() <= 1) {
-            return distance;
-        }
-
-        for (int i = 0; i < circuit.size(); i++) {
-            int villeActuelle = circuit.get(i);
-            int villeSuivante = circuit.get((i + 1) % circuit.size());
-            distance += matriceDistances[villeActuelle][villeSuivante];
+        if (circuit.size() > 1) {
+            for (int i = 0; i < circuit.size(); i++) {
+              int villeActuelle = circuit.get(i);
+              int villeSuivante = circuit.get((i + 1) % circuit.size());
+              distance += matriceDistances[villeActuelle][villeSuivante];
+            }
         }
 
         return distance;
@@ -278,8 +283,7 @@ public class AlgoInsert {
 
     @Override
     public String toString() {
-        return "Algorithme par Insert : avec  " + getNombreVilles() + " villes pour une distance totale de  " + getDistanceTotale() +" " +
-                "Et un temps d'execution de " + getTempsExecution() + " ms";
+        return String.format(ALGORITHME_DESCRIPTION, getNombreVilles(), getDistanceTotale(), getTempsExecution());
     }
 
 }

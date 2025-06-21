@@ -14,13 +14,13 @@ public class AlgoGloutonBiVers {
         Object[] tab = new Object[3];
 
         if(parametre.getTableauVille2D() != null){
-            tab=AlgoGloutonVersEuc.FctAlgoGlouton(parametre.getTableauVille2D());
+            tab=AlgoGloutonVersEuc.triSelonAlgoGlouton(parametre.getTableauVille2D());
 
             listeLieuxTries= (Villes) tab[0];
         }
 
         if(parametre.getTableauVille3D()!=null){
-            tab=AlgoGloutonVersGeo.FctAlgoGlouton(parametre.getTableauVille3D());
+            tab=AlgoGloutonVersGeo.triSelonAlgoGlouton(parametre.getTableauVille3D());
             listeLieuxTries= (Villes) tab[0];
 
         }

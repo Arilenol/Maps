@@ -1,4 +1,4 @@
-package fr.sae.app.utils;
+package fr.sae.app.utils.junit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -16,6 +16,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
+import fr.sae.app.utils.AlgoRandomCircuit;
 
 public class AlgoRandomCircuitTest {
 

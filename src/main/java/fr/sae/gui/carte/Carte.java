@@ -214,11 +214,9 @@ public class Carte extends JPanel implements PlanItineraire {
 		}
 
 		// Récupère la trace : ordre naturel de la liste
-		List<GeoPosition> trace = villes.getTableauVille3D().stream()
-				.map(ville -> new GeoPosition(ville.getLatitude(), ville.getLongitude())).toList();
 
 		// Painter pour la trace
-		RoutePainter routePainter = new RoutePainter(trace);
+		RoutePainter routePainter = new RoutePainter(villes);
 
 		// painter pour les waypoints déjà utilisés dans initWayPoint()
 		WaypointPainter<MyWayPoint> wpPainter = new WayPointRender();
