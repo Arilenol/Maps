@@ -6,6 +6,7 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -27,6 +28,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.WindowConstants;
 
 import fr.sae.app.FichiersRecents;
 import fr.sae.gui.listeners.PageAccueilListeners;
@@ -34,9 +36,9 @@ import fr.sae.gui.listeners.PageAccueilListeners;
 @SuppressWarnings("serial")
 public class PageAccueil extends JFrame {
 
+	private static final String ACTION_1 = "SansSerif"; 
+	
 	private JLabel textAccueil;
-	private JLabel texteAgence;
-	private JLabel texteRecentFiles;
 	private JLabel start;
 	private JButton nouvFichier;
 	private JButton ouvrir;
@@ -49,17 +51,16 @@ public class PageAccueil extends JFrame {
 	private File fichierchoisi;
 	private JList<String> recentFiles;
 	private DefaultListModel<String> model;
-	private FichiersRecents files;
+	private transient FichiersRecents files;
 
 	public PageAccueil() {
 		this.setTitle("Page d'accueil");
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		this.setLayout(new BorderLayout());
 
-        BufferedImage icon = null;
+		BufferedImage icon = null;
 		try {
-			icon = ImageIO.read(
-			       new File("src\\main\\resources\\images\\logoTest.png"));
+			icon = ImageIO.read(new File("src\\main\\resources\\images\\logoTest.png"));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -70,21 +71,23 @@ public class PageAccueil extends JFrame {
 		new PageAccueilListeners(this);
 		this.setMinimumSize(this.getPreferredSize());
 		this.setLocationRelativeTo(null);
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setExtendedState(Frame.MAXIMIZED_BOTH);
 		this.setVisible(true);
 
 	}
 
 	public void initComposant() {
+		JLabel texteAgence;
+		JLabel texteRecentFiles;
 		// Initialisation de tous les composants
 		this.ouvrir = new JButton("Ouvrir...");
-		this.texteAgence = new JLabel("Agence des MOBILITES");
+		texteAgence = new JLabel("Agence des MOBILITES");
 		this.titre = new JLabel("Recherche du plus court chemin");
 		this.textAccueil = new JLabel("Fête Des Lumières");
 		this.nouvFichier = new JButton("Nouveau fichier...");
 		this.start = new JLabel("Commencer : ");
 		this.recherche = new JButton("Rechercher mon fichier...");
-		this.texteRecentFiles = new JLabel("Fichiers récents : ");
+		texteRecentFiles = new JLabel("Fichiers récents : ");
 		this.model = new DefaultListModel<>();
 		this.recentFiles = new JList<>(model);
 
@@ -94,9 +97,7 @@ public class PageAccueil extends JFrame {
 
 		this.files = new FichiersRecents();
 
-		files.getFichiers().forEach(file -> {
-			model.addElement(file.getName());
-		});
+		files.getFichiers().forEach(file -> model.addElement(file.getName()));
 
 		// modification des boutons en texte cliquable
 		this.buttonToClicable(this.ouvrir);
@@ -104,8 +105,8 @@ public class PageAccueil extends JFrame {
 		this.buttonToClicable(this.recherche);
 
 		// modification du texte
-		this.texteAgence.setFont(new Font("Jokerman", Font.BOLD, 19));
-		this.texteAgence.setForeground(Color.white);
+		texteAgence.setFont(new Font("Jokerman", Font.BOLD, 19));
+		texteAgence.setForeground(Color.white);
 
 		// Position des composants
 		JPanel panneauButton = new JPanel(new GridBagLayout());
@@ -117,17 +118,17 @@ public class PageAccueil extends JFrame {
 		gc.weightx = 1.0;
 		gc.weighty = 1.0;
 		gc.anchor = GridBagConstraints.WEST;
-		this.titre.setFont(new Font("SansSerif", Font.BOLD, 25));
+		this.titre.setFont(new Font(ACTION_1, Font.BOLD, 25));
 		panneauButton.add(this.titre, gc);
 
 		gc.gridy = 1;
 		gc.insets = new Insets(5, 0, 13, 0);
-		this.textAccueil.setFont(new Font("SansSerif", Font.ITALIC, 20));
+		this.textAccueil.setFont(new Font(ACTION_1, Font.ITALIC, 20));
 		panneauButton.add(this.textAccueil, gc);
 
 		gc.gridy = 2;
 		gc.insets = new Insets(0, 0, 10, 0);
-		this.start.setFont(new Font("SansSerif", Font.PLAIN, 18));
+		this.start.setFont(new Font(ACTION_1, Font.PLAIN, 18));
 		panneauButton.add(this.start, gc);
 
 		gc.gridy = 4;
@@ -142,8 +143,8 @@ public class PageAccueil extends JFrame {
 
 		gc.insets = new Insets(20, 0, 5, 20);
 		gc.gridy = 7;
-		this.texteRecentFiles.setFont(new Font("SansSerif", Font.PLAIN, 18));
-		panneauButton.add(this.texteRecentFiles, gc);
+		texteRecentFiles.setFont(new Font(ACTION_1, Font.PLAIN, 18));
+		panneauButton.add(texteRecentFiles, gc);
 
 		gc.insets = new Insets(10, 18, 10, 10);
 		gc.gridy = 8;
@@ -176,12 +177,12 @@ public class PageAccueil extends JFrame {
 
 		// Ajout dans panneau principal
 		JPanel bandeau = new JPanel(new BorderLayout());
-		bandeau.add(this.texteAgence, BorderLayout.WEST);
-        BufferedImage image;
+		bandeau.add(texteAgence, BorderLayout.WEST);
+		BufferedImage image;
 		try {
 			image = ImageIO.read(new File("src\\main\\resources\\images\\logoTest.png"));
-	        JLabel imageLabel = new JLabel(new ImageIcon(image));
-	        imageLabel.setSize(new Dimension(100,300));
+			JLabel imageLabel = new JLabel(new ImageIcon(image));
+			imageLabel.setSize(new Dimension(100, 300));
 			bandeau.add(imageLabel, BorderLayout.EAST);
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -212,7 +213,7 @@ public class PageAccueil extends JFrame {
 	}
 
 	private void buttonToClicable(JButton bouton) {
-		bouton.setFont(new Font("SansSerif", Font.BOLD, 14));
+		bouton.setFont(new Font(ACTION_1, Font.BOLD, 14));
 		bouton.setBorderPainted(false); // Retire les bordures
 		bouton.setOpaque(false); // Fond transparent
 		bouton.setBackground(Color.WHITE);
@@ -222,7 +223,7 @@ public class PageAccueil extends JFrame {
 	}
 
 	private void buttonToClicable(JLabel texte) {
-		texte.setFont(new Font("SansSerif", Font.BOLD, 14));
+		texte.setFont(new Font(ACTION_1, Font.BOLD, 14));
 		texte.setOpaque(false); // Fond transparent
 		texte.setBackground(Color.WHITE);
 		texte.setForeground(Color.BLUE); // Couleur type lien

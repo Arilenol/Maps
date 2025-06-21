@@ -8,21 +8,27 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import fr.sae.app.TableauVilles;
+import fr.sae.gui.ItineraireModel;
+import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.worksPanels.listeners.ActionPanelListeners;
 
 @SuppressWarnings("serial")
 public class ActionPanel extends JPanel {
 
-	
+	private transient TableauVilles listeVilles;
+	private transient PlanItineraire monItin;
 	private JButton itineraire;
 	private JButton compare;
 	private JButton enregistrer;
 	private JButton revenirAccueil;
 	
-	public ActionPanel() {
+	public ActionPanel(TableauVilles tab, PlanItineraire plan, ItineraireModel model) {
+		this.monItin = plan;
+		this.listeVilles = tab;
 		this.setVisible(true);
 		this.initComposants();
-		new ActionPanelListeners(this);
+		new ActionPanelListeners(this, monItin, model);
 	}
 
 	private void initComposants() {
@@ -72,4 +78,9 @@ public class ActionPanel extends JPanel {
 	public JButton getRevenirAccueil() {
 		return revenirAccueil;
 	}
+
+	public TableauVilles getListeVilles() {
+		return listeVilles;
+	}
+	
 }

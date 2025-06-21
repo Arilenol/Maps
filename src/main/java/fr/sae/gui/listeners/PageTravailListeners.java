@@ -32,13 +32,6 @@ public class PageTravailListeners implements ActionListener {
 				messageErreurEnregistrement();
 			}
 		});
-
-		mf.getActionPanel().getCompare().addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				mf.ouvrirComparaisonAlgorithmes();
-			}
-		});
 	}
 
 	@Override
@@ -86,7 +79,7 @@ public class PageTravailListeners implements ActionListener {
 			}
 		}
 		else {
-			mf.dispose();
+			mf.close();
 		}
 	}
 

@@ -8,22 +8,26 @@ import java.awt.Insets;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageTravail;
 
 @SuppressWarnings("serial")
 public class Recherche extends JDialog {
 
+	private JFrame fenetreParent;
 	private JButton valider;
 	private JTextField saisi;
 	private JLabel nom;
 
-	public Recherche() {
-		this.setTitle("Recherche de fichier");
+	public Recherche(JFrame parent) {
+		super(parent,"Rechercher votre texte",true);
+		this.fenetreParent = parent;
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		this.setLayout(new BorderLayout());
 
@@ -65,12 +69,14 @@ public class Recherche extends JDialog {
 			TableauVilles tab = new TableauVilles();
 			try {
 				tab.setTableauVillesDepFichier(fichier);
+				this.fenetreParent.dispose();
 				this.dispose();
+				new PageTravail(tab);
 			} catch (Exception ex) {
 				JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage() + "\nRéessayer", "Erreur",
 						JOptionPane.ERROR_MESSAGE);
 			}
-			new PageTravail(tab);
+			
 
 		});
 

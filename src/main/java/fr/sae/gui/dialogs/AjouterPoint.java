@@ -12,14 +12,13 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.WindowConstants;
 
 @SuppressWarnings("serial")
 public class AjouterPoint extends JDialog {
 
 	private JFrame fenetreParent;
-	private JLabel txt;
-	private JLabel longitude;
-	private JLabel latitude;
+
 	private double longSaisi = Double.NaN;
 	private double latSaisi = Double.NaN;
 	private JTextField tflong;
@@ -30,7 +29,7 @@ public class AjouterPoint extends JDialog {
 
 	public AjouterPoint(JFrame parent) {
 		super(parent, "Mon choix de fichier", true);
-		this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		this.initComposants();
 		this.initEcouteurs();
@@ -39,11 +38,14 @@ public class AjouterPoint extends JDialog {
 	}
 
 	private void initComposants() {
+		JLabel txt;
+		JLabel longitude;
+		JLabel latitude;
 		// Création des composants
-		this.txt = new JLabel("Remplissez les champs ci-dessous pour obtenir votre nouveau lieu");
+		txt = new JLabel("Remplissez les champs ci-dessous pour obtenir votre nouveau lieu");
 
-		this.longitude = new JLabel("Longitude : ");
-		this.latitude = new JLabel("Latitude : ");
+		longitude = new JLabel("Longitude : ");
+		latitude = new JLabel("Latitude : ");
 		this.tflat = new JTextField(5);
 		this.tflong = new JTextField(5);
 		this.ok = new JButton("OK");
@@ -57,11 +59,11 @@ public class AjouterPoint extends JDialog {
 		gc.gridy = 0;
 		gc.gridx = 0;
 		gc.gridwidth = 2;
-		panneau.add(this.txt, gc);
+		panneau.add(txt, gc);
 
 		gc.gridwidth = 1;
 		gc.gridy = 1;
-		panneau.add(this.latitude, gc);
+		panneau.add(latitude, gc);
 
 		gc.gridx = 1;
 		gc.fill = GridBagConstraints.HORIZONTAL;
@@ -70,7 +72,7 @@ public class AjouterPoint extends JDialog {
 		gc.fill = GridBagConstraints.NONE;
 		gc.gridy = 2;
 		gc.gridx = 0;
-		panneau.add(this.longitude, gc);
+		panneau.add(longitude, gc);
 
 		gc.fill = GridBagConstraints.HORIZONTAL;
 		gc.gridx = 1;
@@ -96,7 +98,6 @@ public class AjouterPoint extends JDialog {
 			this.dispose();
 		});
 		this.ok.addActionListener(event -> {
-
 			try {
 				this.latSaisi = this.getLatText();
 				this.longSaisi = this.getLongText();

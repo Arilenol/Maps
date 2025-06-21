@@ -52,9 +52,8 @@ public class GeoUtils {
 		double lambdaA = convertirVersDegreDecimal(v1.getLatitude());
 		double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
 
-		double angle = Math
-				.acos(Math.sin(lambdaA) * Math.sin(lambdaB)
-						+ Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
+		double angle = Math.acos(
+				Math.sin(lambdaA) * Math.sin(lambdaB) + Math.cos(lambdaA) * Math.cos(lambdaB) * Math.cos(phiA - phiB));
 
 		return (int) (EARTH_RADIUS_KM * angle);
 

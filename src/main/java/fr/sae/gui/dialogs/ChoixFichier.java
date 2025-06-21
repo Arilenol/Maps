@@ -12,58 +12,60 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.WindowConstants;
 
 @SuppressWarnings("serial")
 public class ChoixFichier extends JDialog {
 
-	private JLabel txt;
 	private JButton ok;
-	private JRadioButton choixEuc, choixGeo ;
+	private JRadioButton choixEuc;
+	private JRadioButton choixGeo;
 
 	public ChoixFichier(JFrame parent) {
-		super(parent,"Mon choix de fichier", true);
-		this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		
+		super(parent, "Mon choix de fichier", true);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
 		this.initComposants();
 		this.setResizable(false);
 		this.setLocationRelativeTo(null);
 	}
 
 	private void initComposants() {
+		JLabel txt;
 		JPanel panneau = new JPanel(new GridBagLayout());
 		GridBagConstraints gc = new GridBagConstraints();
-		
+
 		this.ok = new JButton("OK");
 		this.ok.addActionListener(event -> this.dispose());
-		
-		this.txt = new JLabel("Veuillez choisir un format de plan : ");
-		this.txt.setFont(new Font("Sans Serif", Font.PLAIN, 15));
-		
+
+		txt = new JLabel("Veuillez choisir un format de plan : ");
+		txt.setFont(new Font("Sans Serif", Font.PLAIN, 15));
+
 		this.choixEuc = new JRadioButton("Plan Euclidien");
 		this.choixGeo = new JRadioButton("Plan Géographique");
-		//Pour que 1 seul soit cliquable
+		// Pour que 1 seul soit cliquable
 		ButtonGroup boutons = new ButtonGroup();
 		boutons.add(choixEuc);
 		boutons.add(choixGeo);
-		
+
 		gc.gridy = 0;
 		gc.gridx = 0;
 		gc.weightx = 1;
 		gc.weighty = 1;
 		gc.insets = new Insets(5, 5, 5, 5);
-		panneau.add(this.txt,gc);
-		
+		panneau.add(txt, gc);
+
 		gc.gridy = 1;
-		panneau.add(this.choixEuc,gc);
+		panneau.add(this.choixEuc, gc);
 		gc.gridx = 1;
-		panneau.add(this.choixGeo,gc);
-		
+		panneau.add(this.choixGeo, gc);
+
 		gc.gridy = 2;
 		gc.gridx = 0;
 		gc.gridwidth = 2;
 		gc.anchor = GridBagConstraints.CENTER;
-		panneau.add(this.ok,gc);
-		
+		panneau.add(this.ok, gc);
+
 		this.add(panneau);
 		this.pack();
 	}

@@ -18,7 +18,7 @@ public class FichiersRecents {
 			fichiers.remove(fichiers.size() - 1); // max 4 fichiers
 		}
 	}
-	
+
 	public File getFichierSauvegarde() {
 		return fichierSauvegarde;
 	}
@@ -34,7 +34,7 @@ public class FichiersRecents {
 			for (File f : fichiers) {
 				if (f.getAbsoluteFile() != null) {
 					writer.write(f.getAbsolutePath());
-					writer.newLine();	
+					writer.newLine();
 				}
 			}
 		} catch (IOException e) {
