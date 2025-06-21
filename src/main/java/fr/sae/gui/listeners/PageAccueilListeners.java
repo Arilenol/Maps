@@ -42,8 +42,7 @@ public class PageAccueilListeners implements ActionListener {
 		} else if (source == page.getOuvrirMenu() || source == page.getOuvrir()) {
 			ouvrirFichierDepuisBouton();
 		} else if (source == page.getRecherche()) {
-			new Recherche();
-			page.dispose();
+			new Recherche(page);
 		} else if (source == page.getNouv() || (source == page.getNouvFichier())) {
 			ChoixFichier mf = new ChoixFichier(page);
 			mf.setVisible(true);

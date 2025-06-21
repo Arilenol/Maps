@@ -22,9 +22,9 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
 import fr.sae.gui.carte.Carte;
-import fr.sae.gui.dialogs.ComparerAlgorithmes;
 import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
@@ -35,14 +35,14 @@ public class PageTravail extends JFrame {
 
 	private static boolean isSaved = false;
 	private transient TableauVilles listeVilles;
-	
+
 	private JMenuItem quitter;
 	private JMenuItem ouvrirMenu;
 	private JMenuItem enregistrer;
 	private JMenuItem nouv;
 	private JMenuItem imprimer;
 	private JMenuItem documentation;
-	private ActionPanel actionPanel; // Ajout d'une référence à ActionPanel
+	private ActionPanel actionPanel;
 
 	public PageTravail(TableauVilles tab) {
 		this.listeVilles = tab;
@@ -56,14 +56,14 @@ public class PageTravail extends JFrame {
 		this.setExtendedState(MAXIMIZED_BOTH);
 		this.setVisible(true);
 	}
-	
+
 	public void close() {
 		dispose();
 		System.exit(0);
 	}
 
 	private void initComposants() {
-		// Initialisation de l'icone de l'application
+
 		BufferedImage icon = null;
 		try {
 			icon = ImageIO.read(new File("src\\main\\resources\\images\\logoTest.png"));
@@ -71,53 +71,57 @@ public class PageTravail extends JFrame {
 			e.printStackTrace();
 		}
 		this.setIconImage(icon);
-		// Panel fichiers à gauche
-		this.actionPanel = new ActionPanel();
 
+		// Instancier une seule fois le bon plan 
+		PlanItineraire plan;
+		JPanel travailPanel;
+
+		if ("GEO".equals(listeVilles.getTypeCoordonnees())) {
+			Carte carte = new Carte(listeVilles); 
+			carte.setMinimumSize(new Dimension(200, 200));
+			plan = carte; // même référence
+			travailPanel = carte; // pour le split
+		} else {
+			PlanEuclidien euc = new PlanEuclidien(listeVilles);
+			plan = euc;
+			travailPanel = euc;
+		}
+
+		// Panneau de gauche qui connaît le plan 
+		ItineraireModel modele = new ItineraireModel();
+
+		this.actionPanel   = new ActionPanel(listeVilles, plan, modele);
+
+		// Panel “villes” + listener qui parle à la même instance 
 		VillesPanel villesPanel = new VillesPanel(listeVilles);
 		villesPanel.setBackground(new Color(0xD44239));
 
-		// JPanel qui dépend du type de fichier qu'on utilise
-		JPanel travailPanel;
-		if (listeVilles.getTypeCoordonnees().equals("GEO")) {
-			travailPanel = new Carte(listeVilles);
-			travailPanel.setMinimumSize(new Dimension(200, 200));
-		} else {
-			travailPanel = new PlanEuclidien(listeVilles);
-		}
-
-		villesPanel.getListe().addListSelectionListener(nom -> {
-			if (travailPanel instanceof Carte c && villesPanel.getListe().getSelectedValue() instanceof Ville3D ville) {
-				c.setGeoPosition(ville.getLatitude(), ville.getLongitude());
+		villesPanel.getListe().addListSelectionListener(e -> {
+			Object sel = villesPanel.getListe().getSelectedValue();
+			if (plan instanceof Carte c && sel instanceof Ville3D v3d) {
+				c.setGeoPosition(v3d.getLatitude(), v3d.getLongitude());
+			} else if (plan instanceof PlanEuclidien pe && sel instanceof Ville2D v2d) {
+				pe.pointSelectionnee(v2d.getId());
 			}
-
 		});
+		
+		ResultatsPanel res = new ResultatsPanel(modele);
 
-		// Panel résultats des itinéraires
-		ResultatsPanel resultatsPanel = new ResultatsPanel(listeVilles);
-		resultatsPanel.setSize(new Dimension(200, 200));
-
-		// Split vertical : Carte en haut, résultats en bas
-		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, resultatsPanel);
-
-		// 60% pour la carte
+		//  Résultats puis construction des splits 
+		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, res);
 		splitVertical.setResizeWeight(0.6);
 
 		JSplitPane splitPartieDroite = new JSplitPane(JSplitPane.VERTICAL_SPLIT, actionPanel, villesPanel);
 		splitPartieDroite.setResizeWeight(0.3);
 
-		// Split horizontal : Fichiers à gauche, carte+résultats à droite
 		JSplitPane splitHorizontal = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitVertical, splitPartieDroite);
-
-		// 20% pour les fichiers et villes sélectionnées
 		splitHorizontal.setResizeWeight(0.95);
 
 		getContentPane().add(splitHorizontal, BorderLayout.CENTER);
-
 	}
 
 	private void initMenu() {
-  JMenuBar menu;
+		JMenuBar menu;
 		// Création des menus principaux
 		JMenu fichier = new JMenu("Fichier");
 		JMenu aide = new JMenu("Aide");
@@ -149,7 +153,6 @@ public class PageTravail extends JFrame {
 		fichier.addSeparator();
 
 		fichier.add(this.quitter);
-
 
 		// Construction du menu "Aide"
 		aide.add(this.documentation);
@@ -192,11 +195,6 @@ public class PageTravail extends JFrame {
 		}
 	}
 
-	public void ouvrirComparaisonAlgorithmes() {
-		ComparerAlgorithmes dialog = new ComparerAlgorithmes(this, true);
-		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
-	}
-
 	public JMenuItem getQuitter() {
 		return quitter;
 	}
@@ -233,6 +231,4 @@ public class PageTravail extends JFrame {
 		isSaved = saved;
 	}
 
-	
-	
 }

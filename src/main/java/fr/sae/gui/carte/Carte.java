@@ -5,6 +5,7 @@ import java.awt.FlowLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
@@ -20,6 +21,7 @@ import org.jxmapviewer.OSMTileFactoryInfo;
 import org.jxmapviewer.VirtualEarthTileFactoryInfo;
 import org.jxmapviewer.input.PanMouseInputListener;
 import org.jxmapviewer.input.ZoomMouseWheelListenerCursor;
+import org.jxmapviewer.painter.CompoundPainter;
 import org.jxmapviewer.viewer.DefaultTileFactory;
 import org.jxmapviewer.viewer.GeoPosition;
 import org.jxmapviewer.viewer.TileFactoryInfo;
@@ -28,21 +30,24 @@ import org.jxmapviewer.viewer.WaypointPainter;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
 import fr.sae.gui.PageTravail;
+import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.carte.listeners.CarteListeners;
 import fr.sae.gui.carte.utils.MyWayPoint;
+import fr.sae.gui.carte.utils.RoutePainter;
 import fr.sae.gui.carte.utils.WayPointRender;
 import fr.sae.gui.dialogs.AjouterPoint;
 import fr.sae.gui.dialogs.SupprimerPoint;
 import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
-public class Carte extends JPanel {
+public class Carte extends JPanel implements PlanItineraire {
 
 	private final JXMapViewer v;
 	private final JComboBox<String> typecarte;
-	private final TableauVilles listeVilles;
+	private final transient TableauVilles listeVilles;
 	private final JButton cmdClear;
 	private final JButton cmdAdd;
+	private final JButton cmdAddRandom;
 	private final Set<MyWayPoint> waypoints = new HashSet<>();
 
 	public Carte(TableauVilles tv) {
@@ -51,6 +56,7 @@ public class Carte extends JPanel {
 		this.typecarte = new JComboBox<>(new String[] { "Open Street", "Virtual Map", "Hybrid", "Satellite" });
 		this.cmdAdd = new JButton("Ajouter point");
 		this.cmdClear = new JButton("Supprimer point");
+		this.cmdAddRandom = new JButton("Ajouter un point aléatoire");
 
 		initComponent();
 		initMapViewer();
@@ -60,7 +66,7 @@ public class Carte extends JPanel {
 		new CarteListeners(this);
 	}
 
-	private boolean testFile() {
+	protected boolean testFile() {
 		return listeVilles.getTableauVille().isEmpty();
 	}
 
@@ -104,6 +110,7 @@ public class Carte extends JPanel {
 		JPanel panelLeft = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		panelLeft.add(cmdAdd);
 		panelLeft.add(cmdClear);
+		panelLeft.add(cmdAddRandom);
 
 		JPanel panelRight = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 		panelRight.add(typecarte);
@@ -149,24 +156,22 @@ public class Carte extends JPanel {
 			try {
 				this.listeVilles.ajouterVille(nouv);
 				VillesPanel.getModel().addElement(nouv);
+				if (!PageTravail.isSaved()) {
+					PageTravail.setSaved(true);
+				}
 			} catch (Exception e) {
 				JOptionPane.showMessageDialog(parent, "Erreur", "Erreur", JOptionPane.ERROR_MESSAGE);
 			}
 
 		}
 
-		if (!PageTravail.isSaved()) {
-			PageTravail.setSaved(true);
-		}
-
 		initWayPoint();
 	}
 
-
 	/**
-	 *  Suppression des waypoints sélectionnés au préalable par la JDialog
+	 * Suppression des waypoints sélectionnés au préalable par la JDialog
 	 */
-	public void clearWayPoint() {
+	public void supprimerPoint() {
 
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
 		SupprimerPoint dlg = new SupprimerPoint(parent, this.listeVilles);
@@ -178,7 +183,7 @@ public class Carte extends JPanel {
 			VillesPanel.supprElementID(element);
 		});
 
-		if (!PageTravail.isSaved()) {
+		if (!elemASuppr.isEmpty() && !PageTravail.isSaved()) {
 			PageTravail.setSaved(true);
 		}
 
@@ -198,9 +203,40 @@ public class Carte extends JPanel {
 	}
 
 	/**
+	 * 
+	 * @param villes
+	 */
+	@Override
+	public void tracerItineraire(TableauVilles villes) {
+		// Pas de ligne si moins de deux points
+		if (villes == null || villes.getTableauVille3D().size() < 2) {
+			return;
+		}
+
+		// Récupère la trace : ordre naturel de la liste
+		List<GeoPosition> trace = villes.getTableauVille3D().stream()
+				.map(ville -> new GeoPosition(ville.getLatitude(), ville.getLongitude())).toList();
+
+		// Painter pour la trace
+		RoutePainter routePainter = new RoutePainter(trace);
+
+		// painter pour les waypoints déjà utilisés dans initWayPoint()
+		WaypointPainter<MyWayPoint> wpPainter = new WayPointRender();
+		wpPainter.setWaypoints(waypoints);
+
+		// Superposition : waypoints + ligne
+		
+		CompoundPainter<JXMapViewer> compound = new CompoundPainter<>(wpPainter, routePainter);
+		v.setOverlayPainter(compound);
+
+		// on force le rafraîchissement
+		v.repaint();
+	}
+
+	/**
 	 * Initialisation des waypoints
 	 */
-	private void initWayPoint() {
+	public void initWayPoint() {
 		WaypointPainter<MyWayPoint> wp = new WayPointRender();
 		wp.setWaypoints(waypoints);
 		v.setOverlayPainter(wp);
@@ -249,4 +285,7 @@ public class Carte extends JPanel {
 		return waypoints;
 	}
 
+	public JButton getCmdAddRandom() {
+		return cmdAddRandom;
+	}
 }

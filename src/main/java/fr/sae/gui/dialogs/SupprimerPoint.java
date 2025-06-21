@@ -25,7 +25,7 @@ import fr.sae.app.Ville;
 public class SupprimerPoint extends JDialog {
 
 	private JFrame fenetreParent;
-	private TableauVilles tab;
+	private transient TableauVilles tab;
 	private final DefaultListModel<Ville> listModel = new DefaultListModel<>();
 	private final JList<Ville> maListe = new JList<>(listModel);
 	private JButton ok;

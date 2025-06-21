@@ -1,57 +1,74 @@
 package fr.sae.gui.worksPanels;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.util.List;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
-import fr.sae.app.Villes;
-import fr.sae.app.utils.AlgoInsert;
-import fr.sae.gui.utils.AbstractActionArrierePlan;
-import fr.sae.gui.utils.ActionArrierePlan;
-import fr.sae.gui.utils.ExecutionActionArrierePlan;
+import fr.sae.gui.ItineraireModel;
 
 @SuppressWarnings("serial")
-public class ResultatsPanel extends JPanel {
+public class ResultatsPanel extends JPanel implements PropertyChangeListener {
 
-	private TableauVilles tab;
-	private ExecutionActionArrierePlan execAlgo = new ExecutionActionArrierePlan();
-	
-	public ResultatsPanel(TableauVilles tab) {
-		this.tab = tab;
-		this.setVisible(true);
-		this.initComposants();
+	private final JLabel lblNbVilles = new JLabel("Nombre de villes : —");
+	private final JLabel lblDistance = new JLabel("Distance totale : —");
+	private final DefaultListModel<Ville> listModel = new DefaultListModel<>();
+	private final JList<Ville> listeOrdre = new JList<>(listModel);
+
+	public ResultatsPanel(ItineraireModel model) {
+		setBackground(Color.LIGHT_GRAY);
+		setLayout(new GridBagLayout());
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.gridx = 0;
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+		gbc.insets = new Insets(4, 4, 4, 4);
+
+		// lignes de résumé
+		gbc.gridy = 0;
+		add(lblNbVilles, gbc);
+		gbc.gridy = 1;
+		add(lblDistance, gbc);
+
+		// liste déroulante – on la met dans un JScrollPane
+		gbc.gridy = 2;
+		gbc.fill = GridBagConstraints.BOTH;
+		gbc.weightx = 1;
+		gbc.weighty = 1;
+		add(new JScrollPane(listeOrdre), gbc);
+
+		listeOrdre.setVisibleRowCount(6);
+		listeOrdre.setBorder(BorderFactory.createTitledBorder("Ordre des villes"));
+
+		// abonnement au modèle
+		model.addPropertyChangeListener(this);
 	}
 
-	private void initComposants() {
-		// Création des résultats
-
-		this.execAlgo.execution(actionAlgo);
-
-		// Organisation du panel
-		this.setLayout(new BorderLayout());
-		this.setBackground(Color.LIGHT_GRAY);
-
-	}
-
-
-	private ActionArrierePlan<Villes> actionAlgo = new AbstractActionArrierePlan<>() {
-		@Override
-		public Villes actionEnArrierePlan() {
-			AlgoInsert result = new AlgoInsert(tab);
-			return result.getCircuit();
+	@Override
+	public void propertyChange(PropertyChangeEvent evt) {
+		if (!"itineraire".equals(evt.getPropertyName())) {
+			return;
 		}
 
-		@Override
-		public void retourAction(Villes villes) {
-			notifierVilles(villes.getVilles());
-		}
-	};
-	
-	private void notifierVilles(List<Ville> listVilles) {
-		listVilles.forEach(ville -> System.out.println(ville));
+		ItineraireModel src = (ItineraireModel) evt.getSource();
+		TableauVilles chemin = src.getChemin();
 
+		// Mettre à jour labels 
+		lblNbVilles.setText("Nombre de villes : " + chemin.getTableauVille().size());
+		lblDistance.setText(String.format("Distance totale : %.2f km", src.getDistance()));
+
+		// Mettre à jour la liste d’ordre 
+		listModel.clear();
+		chemin.getTableauVille().forEach(listModel::addElement);
 	}
 }
