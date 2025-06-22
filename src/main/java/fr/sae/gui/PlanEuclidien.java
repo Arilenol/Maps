@@ -36,6 +36,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 
 	private transient TableauVilles tab;
 	private XYSeries series;
+	private XYSeriesCollection dataset; // Ajout de l'attribut dataset
 	private static final String ACTION_1 = "Route";
 
 	public PlanEuclidien(TableauVilles tabDeVilles) {
@@ -53,7 +54,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		// Ajout des points
 		tab.getTableauVille2D().forEach(ville -> series.add(ville.getX(), ville.getY()));
 
-		XYSeriesCollection dataset = new XYSeriesCollection();
+		this.dataset = new XYSeriesCollection(); // Initialisation de l'attribut dataset
 		dataset.addSeries(series);
 
 		JFreeChart chart = ChartFactory.createXYLineChart("Vos évènements", // titre
@@ -134,58 +135,47 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 	}
 
 	public void pointSelectionnee(Integer id) {
-
 		// Trouver la ville correspondante dans la liste
-		Optional<Ville2D> optVille = tab.getTableauVille2D().stream().filter(v -> v.getId().equals(id)).findFirst();
+		Optional<Ville2D> optVille = tab.getTableauVille2D().stream()
+				.filter(v -> v.getId().equals(id))
+				.findFirst();
 
 		if (optVille.isEmpty()) {
-			JOptionPane.showMessageDialog(this, "Ville avec l'ID " + id + " non trouvée.");
-			return;
+			return; // Silencieusement ignorer si la ville n'existe pas
 		}
 
 		Ville2D ville = optVille.get();
-
-		// Retrouver l’index du point dans la série
-		int index = -1;
-		for (int i = 0; i < series.getItemCount(); i++) {
-			double x = series.getX(i).doubleValue();
-			double y = series.getY(i).doubleValue();
-
-			if (Math.abs(x - ville.getX()) < 0.001 && Math.abs(y - ville.getY()) < 0.001) {
-				index = i;
-				break;
-			}
-		}
-
-		if (index == -1) {
-			JOptionPane.showMessageDialog(this, "Coordonnées de la ville non trouvées dans la série.");
-			return;
+		
+		// Récupérer le ChartPanel et le XYPlot
+		ChartPanel chartPanel = (ChartPanel) getComponent(0);
+		XYPlot plot = (XYPlot) chartPanel.getChart().getPlot();
+		XYSeriesCollection datasetActuel = (XYSeriesCollection) plot.getDataset();
+		
+		// Supprimer l'ancienne série "Sélection" si elle existe
+		int indexSerieSelection = datasetActuel.getSeriesIndex("Sélection");
+		if (indexSerieSelection >= 0) {
+			datasetActuel.removeSeries(indexSerieSelection);
 		}
 
 		// Créer une forme personnalisée (un carré)
 		Shape formeSpeciale = new Rectangle2D.Double(-8, -8, 16, 16);
 
 		// Récupère le renderer du graphique
-		XYPlot plot = ((XYPlot) ((ChartPanel) getComponent(0)).getChart().getPlot());
 		XYLineAndShapeRenderer renderer = (XYLineAndShapeRenderer) plot.getRenderer();
 
-		// Appliquer la forme uniquement à ce point : via setSeriesShape (attention, pas
-		// de méthode directe pour point unique !)
-		// Solution : recréer une série spéciale contenant uniquement le point
-		// sélectionné
+		// Créer une nouvelle série pour le point sélectionné
 		XYSeries highlighted = new XYSeries("Sélection");
 		highlighted.add(ville.getX(), ville.getY());
+		datasetActuel.addSeries(highlighted);
 
-		XYSeriesCollection dataset = (XYSeriesCollection) plot.getDataset();
-		dataset.addSeries(highlighted);
+		// Activer la série avec une forme différente et une couleur visible
+		int nouvelIndexSelection = datasetActuel.getSeriesIndex("Sélection");
+		renderer.setSeriesShape(nouvelIndexSelection, formeSpeciale);
+		renderer.setSeriesPaint(nouvelIndexSelection, Color.RED);
+		renderer.setSeriesShapesVisible(nouvelIndexSelection, true);
+		renderer.setSeriesLinesVisible(nouvelIndexSelection, false); // juste le point
 
-		// Activer la deuxième série avec une forme différente et une couleur visible
-		renderer.setSeriesShape(1, formeSpeciale);
-		renderer.setSeriesPaint(1, Color.RED);
-		renderer.setSeriesShapesVisible(1, true);
-		renderer.setSeriesLinesVisible(1, false); // juste le point
-
-		repaint();
+		chartPanel.repaint();
 	}
 
 	@Override
@@ -254,4 +244,65 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		}
 	}
 
+	public void EnleverPointEuc(int id) {
+		ChartPanel chartPanel = (ChartPanel) getComponent(0);
+		XYPlot plot = (XYPlot) chartPanel.getChart().getPlot();
+
+		XYSeriesCollection datasetActuel = (XYSeriesCollection) plot.getDataset();
+
+		Optional<Ville2D> optVille = tab.getTableauVille2D().stream()
+				.filter(v -> v.getId() == id)
+				.findFirst();
+		
+		if (!optVille.isPresent()) {
+			XYSeries nouvelleSerieVilles = new XYSeries("Villes reliées");
+
+			for (Ville2D ville : tab.getTableauVille2D()) {
+				nouvelleSerieVilles.add(ville.getX(), ville.getY());
+			}
+			int indexVillesReliees = datasetActuel.getSeriesIndex("Villes reliées");
+			if (indexVillesReliees >= 0) {
+				datasetActuel.removeSeries(indexVillesReliees);
+				datasetActuel.addSeries(nouvelleSerieVilles);
+			}
+			this.series = nouvelleSerieVilles;
+		} else {
+			Ville2D ville = optVille.get();
+			XYSeries serieVillesReliees = null;
+			int indexSerieVillesReliees = datasetActuel.getSeriesIndex("Villes reliées");
+			if (indexSerieVillesReliees >= 0) {
+				serieVillesReliees = datasetActuel.getSeries(indexSerieVillesReliees);
+				
+				// Chercher et supprimer le point correspondant
+				for (int i = 0; i < serieVillesReliees.getItemCount(); i++) {
+					double x = serieVillesReliees.getX(i).doubleValue();
+					double y = serieVillesReliees.getY(i).doubleValue();
+					
+					if (Math.abs(x - ville.getX()) < 0.001 && Math.abs(y - ville.getY()) < 0.001) {
+						serieVillesReliees.remove(i);
+						break;
+					}
+				}
+			}
+		}
+		int indexSerieSelection = datasetActuel.getSeriesIndex("Sélection");
+		if (indexSerieSelection >= 0) {
+			datasetActuel.removeSeries(indexSerieSelection);
+		}
+
+		chartPanel.repaint();
+	}
+
+	/**
+	 * Ajoute un point au plan euclidien
+	 * @param ville La ville à ajouter
+	 */
+	public void ajouterPoint(Ville2D ville) {
+		// Ajouter le point à la série principale
+		series.add(ville.getX(), ville.getY());
+		
+		// Rafraîchir l'affichage
+		ChartPanel chartPanel = (ChartPanel) getComponent(0);
+		chartPanel.repaint();
+	}
 }

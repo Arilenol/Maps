@@ -146,12 +146,12 @@ public class Carte extends JPanel implements PlanItineraire {
 	public void ajouterPointFen() {
 
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
-		AjouterPoint dialog = new AjouterPoint(parent);
+		AjouterPoint dialog = new AjouterPoint(parent, true);
 
 		dialog.setLocationRelativeTo(this);
 		dialog.setVisible(true);
 
-		if (dialog.isConfirmed()) {
+		if (!dialog.isConfirmed()) {
 			return;
 		}
 

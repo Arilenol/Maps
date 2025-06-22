@@ -57,8 +57,12 @@ public class SupprimerPoint extends JDialog {
 	    JLabel titre = new JLabel("Quel point souhaitez-vous supprimer ?");
 	    titre.setFont(titre.getFont().deriveFont(Font.BOLD));
 
-	    // On remplit le modèle avec les villes déjà chargées
-	    this.tab.getTableauVille3D().forEach(this.listModel::addElement);
+	    // On remplit le modèle avec les villes du bon type selon les coordonnées
+	    if ("GEO".equals(this.tab.getTypeCoordonnees())) {
+	        this.tab.getTableauVille3D().forEach(this.listModel::addElement);
+	    } else {
+	        this.tab.getTableauVille2D().forEach(this.listModel::addElement);
+	    }
 
 	    maListe.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 	    maListe.setVisibleRowCount(8);
