@@ -19,16 +19,25 @@ public class AjouterPoint extends JDialog {
 
 	private JFrame fenetreParent;
 
-	private double longSaisi = Double.NaN;
-	private double latSaisi = Double.NaN;
-	private JTextField tflong;
-	private JTextField tflat;
+	private double coordX = Double.NaN;
+	private double coordY = Double.NaN;
+	private JTextField tfCoordX;
+	private JTextField tfCoordY;
 	private JButton annuler;
 	private JButton ok;
 	private boolean confirmed = false;
+	private boolean isGeo; // True pour coordonnées géographiques, false pour coordonnées euclidiennes
 
-	public AjouterPoint(JFrame parent) {
-		super(parent, "Mon choix de fichier", true);
+	/**
+	 * Constructeur avec paramètre indiquant le type de coordonnées
+	 * @param parent La fenêtre parente
+	 * @param isGeo True pour des coordonnées géographiques (latitude/longitude), 
+	 *              False pour coordonnées euclidiennes (x/y)
+	 */
+	public AjouterPoint(JFrame parent, boolean isGeo) {
+		super(parent, "Ajouter un point", true);
+		this.fenetreParent = parent;
+		this.isGeo = isGeo;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		this.initComposants();
@@ -36,18 +45,33 @@ public class AjouterPoint extends JDialog {
 		this.setResizable(false);
 		this.setLocationRelativeTo(null);
 	}
+	
+	/**
+	 * Constructeur par défaut - assume des coordonnées géographiques
+	 * @param parent La fenêtre parente
+	 */
+	public AjouterPoint(JFrame parent) {
+		this(parent, true);
+	}
 
 	private void initComposants() {
 		JLabel txt;
-		JLabel longitude;
-		JLabel latitude;
-		// Création des composants
-		txt = new JLabel("Remplissez les champs ci-dessous pour obtenir votre nouveau lieu");
-
-		longitude = new JLabel("Longitude : ");
-		latitude = new JLabel("Latitude : ");
-		this.tflat = new JTextField(5);
-		this.tflong = new JTextField(5);
+		JLabel labelX;
+		JLabel labelY;
+		
+		// Adapter les libellés selon le type de coordonnées
+		if (isGeo) {
+			txt = new JLabel("Remplissez les champs ci-dessous pour obtenir votre nouveau lieu");
+			labelX = new JLabel("Latitude : ");
+			labelY = new JLabel("Longitude : ");
+		} else {
+			txt = new JLabel("Entrez les coordonnées X et Y du nouveau point");
+			labelX = new JLabel("X : ");
+			labelY = new JLabel("Y : ");
+		}
+		
+		this.tfCoordY = new JTextField(5);
+		this.tfCoordX = new JTextField(5);
 		this.ok = new JButton("OK");
 		this.annuler = new JButton("Annuler");
 
@@ -63,20 +87,20 @@ public class AjouterPoint extends JDialog {
 
 		gc.gridwidth = 1;
 		gc.gridy = 1;
-		panneau.add(latitude, gc);
+		panneau.add(labelX, gc);
 
 		gc.gridx = 1;
 		gc.fill = GridBagConstraints.HORIZONTAL;
-		panneau.add(this.tflat, gc);
+		panneau.add(this.tfCoordX, gc);
 
 		gc.fill = GridBagConstraints.NONE;
 		gc.gridy = 2;
 		gc.gridx = 0;
-		panneau.add(longitude, gc);
+		panneau.add(labelY, gc);
 
 		gc.fill = GridBagConstraints.HORIZONTAL;
 		gc.gridx = 1;
-		panneau.add(this.tflong, gc);
+		panneau.add(this.tfCoordY, gc);
 		gc.fill = GridBagConstraints.NONE;
 
 		JPanel tmp = new JPanel();
@@ -99,16 +123,21 @@ public class AjouterPoint extends JDialog {
 		});
 		this.ok.addActionListener(event -> {
 			try {
-				this.latSaisi = this.getLatText();
-				this.longSaisi = this.getLongText();
+				this.coordX = this.getCoordX();
+				this.coordY = this.getCoordY();
+				this.confirmed = true;
 				this.dispose();
 			} catch (NumberFormatException ex) {
+				String errorMsg = isGeo ? 
+						"Latitude ou longitude invalide.\nVoulez-vous réessayer ?" :
+						"Coordonnée X ou Y invalide.\nVoulez-vous réessayer ?";
+						
 				int retry = JOptionPane.showConfirmDialog(this,
-						"Latitude ou longitude invalide.\nVoulez-vous réessayer ?", "Erreur de saisie",
+						errorMsg, "Erreur de saisie",
 						JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
 
 				if (retry == JOptionPane.YES_OPTION) {
-					new AjouterPoint(this.fenetreParent);
+					new AjouterPoint(this.fenetreParent, this.isGeo);
 				} else if (retry == JOptionPane.NO_OPTION) {
 					this.dispose();
 				}
@@ -116,24 +145,33 @@ public class AjouterPoint extends JDialog {
 		});
 	}
 
-	private double getLatText() throws NumberFormatException {
-		return Double.parseDouble(tflat.getText().trim());
+	private double getCoordX() throws NumberFormatException {
+		return Double.parseDouble(tfCoordX.getText().trim());
 	}
 
-	private double getLongText() throws NumberFormatException {
-		return Double.parseDouble(tflong.getText().trim());
+	private double getCoordY() throws NumberFormatException {
+		return Double.parseDouble(tfCoordY.getText().trim());
 	}
 
+	// Méthodes d'accès avec noms spécifiques pour la rétrocompatibilité
 	public double getLongSaisi() {
-		return longSaisi;
+		return coordY;
 	}
 
 	public double getLatSaisi() {
-		return latSaisi;
+		return coordX;
+	}
+	
+	// Nouvelles méthodes plus génériques
+	public double getXCoordinate() {
+		return coordX;
+	}
+	
+	public double getYCoordinate() {
+		return coordY;
 	}
 
 	public boolean isConfirmed() {
 		return confirmed;
 	}
-
 }

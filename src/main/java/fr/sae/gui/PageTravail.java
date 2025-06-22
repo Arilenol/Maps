@@ -267,6 +267,48 @@ public class PageTravail extends JFrame {
 		
 		// Actions des boutons
 		addPointButton.addActionListener(e -> {
+			// Créer la boîte de dialogue pour coordonnées euclidiennes (false)
+			AjouterPoint dialog = new AjouterPoint(this, false);
+			dialog.setLocationRelativeTo(this);
+			dialog.setVisible(true);
+			
+			// Si l'utilisateur a confirmé et les coordonnées sont valides
+			if (dialog.isConfirmed() && !Double.isNaN(dialog.getXCoordinate()) && !Double.isNaN(dialog.getYCoordinate())) {
+				// Générer un nouvel ID
+				Integer id;
+				if (listeVilles.getTableauVille().isEmpty()) {
+					id = 1;
+				} else {
+					id = listeVilles.getTableauVille2D().getLast().getId() + 1;
+				}
+				
+				// Créer la nouvelle ville
+				Ville2D nouvelleVille = new Ville2D(id, dialog.getXCoordinate(), dialog.getYCoordinate());
+				
+				try {
+					// Ajouter à la liste des villes
+					listeVilles.ajouterVille(nouvelleVille);
+					// Ajouter au modèle pour la liste visuelle
+					VillesPanel.getModel().addElement(nouvelleVille);
+					// Ajouter au plan euclidien
+					planEuclidien.ajouterPoint(nouvelleVille);
+					
+					// Marquer comme modifié
+					if (!isSaved) {
+						isSaved = true;
+					}
+					
+					JOptionPane.showMessageDialog(this, 
+						"Point ajouté avec succès", 
+						"Ajout réussi", 
+						JOptionPane.INFORMATION_MESSAGE);
+				} catch (Exception ex) {
+					JOptionPane.showMessageDialog(this, 
+						"Erreur lors de l'ajout du point: " + ex.getMessage(), 
+						"Erreur", 
+						JOptionPane.ERROR_MESSAGE);
+				}
+			}
 		});
 		
 		deletePointButton.addActionListener(e -> {
@@ -291,7 +333,6 @@ public class PageTravail extends JFrame {
         });
 		
 		RanddomPointButton.addActionListener(e -> {
-	
 		});
 		
 		buttonPanel.add(addPointButton);
