@@ -8,6 +8,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class TableauVilles {
 
@@ -114,11 +116,11 @@ public class TableauVilles {
 	 * coordonnées que contient le fichier dans une ArrayList
 	 * 
 	 * @param une chaine qui est le nom de votre fichier
-	 * @throws IOException 
+	 * @throws IOException
 	 */
 	public void setTableauVillesDepFichier(String fichier) throws IOException {
 		if (!fichier.endsWith(".txt")) {
-		    fichier = fichier + ".txt"; // enlève ".txt"
+			fichier = fichier + ".txt"; // enlève ".txt"
 		}
 
 		// Chemin vers le fichier dans le dossier src/files
@@ -126,37 +128,62 @@ public class TableauVilles {
 		setTableauVillesDepFichier(path.toFile());
 	}
 
-	public void setTableauVillesDepFichier(File file) throws IOException  {
+	private static final String EUC_2_2D_TYPE = "EUC_2D";
+	private static final String GEO_TYPE = "GEO";
+	private static final String GROUP_COORD = "GroupCoord";
+	private static final String EDGE_WEIGHT_TYPE_COORD = "^(?i)EDGE_WEIGHT_TYPE\s{0,2}:\s{0,2}(?<" + GROUP_COORD
+			+ ">.{3,6})$";
+	private static final Pattern EDGE_WEIGHT_TYPE_LINE_PATTERN = Pattern.compile(EDGE_WEIGHT_TYPE_COORD);
 
-			// Ouvrir le fichier
-			// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
-			// quitte le try meme sur exception
-			try (FileInputStream fis = new FileInputStream(file); Scanner scanner = new Scanner(fis)) {
-				String line = null;
-				int nbligne = 0;
-				// Lire le fichier ligne par ligne
-				while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
-					nbligne++;
-					String[] mot = line.split(" ");
-					if (nbligne == 5) {
-						this.typeCoordonnees = mot[1];
-					}
-					if (mot.length == 3) {
-						Integer identifier = readIdentifier(mot);
-						if (identifier != null) {
-							if (this.typeCoordonnees.equals("GEO")) {
-								Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mot[1]),
-										Double.parseDouble(mot[2]));
-								this.villes.add(v1);
-							} else {
-								Ville2D v1 = new Ville2D(identifier, Double.parseDouble(mot[1]),
-										Double.parseDouble(mot[2]));
-								this.villes.add(v1);
-							}
+	public void setTableauVillesDepFichier(File file) throws IOException {
+
+		// Ouvrir le fichier
+		// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
+		// quitte le try meme sur exception
+		try (FileInputStream fis = new FileInputStream(file); Scanner scanner = new Scanner(fis)) {
+			String line = null;
+			// Lire le fichier ligne par ligne
+			while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
+				String[] mots = line.split(" ");
+				if (!isExpectedGeoOrEuc2DType(line) && mots.length == 3) {
+					Integer identifier = readIdentifier(mots);
+					if (identifier != null) {
+						switch (this.typeCoordonnees) {
+						case GEO_TYPE -> creerVille3DType(identifier, mots);
+						case EUC_2_2D_TYPE -> creerVille2DType(identifier, mots);
+						default -> throw new IllegalArgumentException("Unexpected value: " + this.typeCoordonnees);
 						}
 					}
 				}
 			}
+		}
+	}
+
+	private void creerVille3DType(Integer identifier, String[] mots) {
+		Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mots[1]), Double.parseDouble(mots[2]));
+		this.villes.add(v1);
+	}
+
+	private void creerVille2DType(Integer identifier, String[] mots) {
+		Ville2D v1 = new Ville2D(identifier, Double.parseDouble(mots[1]), Double.parseDouble(mots[2]));
+		this.villes.add(v1);
+	}
+
+	/**
+	 * @param line
+	 * @return
+	 */
+	private boolean isExpectedGeoOrEuc2DType(String line) {
+		boolean expectedType = false;
+		Matcher matcherEdgeWeight = EDGE_WEIGHT_TYPE_LINE_PATTERN.matcher(line);
+		if (matcherEdgeWeight.find()) {
+			String groupCoord = matcherEdgeWeight.group(GROUP_COORD);
+			if (EUC_2_2D_TYPE.equals(groupCoord) || GEO_TYPE.equals(groupCoord)) {
+				expectedType = true;
+				this.typeCoordonnees = groupCoord;
+			}
+		}
+		return expectedType;
 	}
 
 	/**
