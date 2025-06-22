@@ -9,7 +9,7 @@ public class ItineraireModel {
 
 	// la liste après algo des villes
 	private TableauVilles chemin; 
-	
+	private String choixAlgo;
 	private double distanceTotale; 
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
@@ -22,11 +22,12 @@ public class ItineraireModel {
 	}
 
 	// Méthode appelée par l’algorithme une fois le résultat connu :
-	public void setResultat(TableauVilles nvChemin, double nvDist) {
+	public void setResultat(String choixAlg, TableauVilles nvChemin, double nvDist) {
 		TableauVilles oldChemin = this.chemin;
+		this.choixAlgo = choixAlg;
 		this.chemin = nvChemin;
 		this.distanceTotale = nvDist;
-		pcs.firePropertyChange("itineraire", oldChemin, nvChemin);
+		pcs.firePropertyChange("itineraire",oldChemin, nvChemin);
 	}
 
 	public TableauVilles getChemin() {
@@ -36,4 +37,9 @@ public class ItineraireModel {
 	public double getDistance() {
 		return distanceTotale;
 	}
+
+	public String getChoixAlgo() {
+		return choixAlgo;
+	}
+	
 }
