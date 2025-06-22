@@ -1,18 +1,18 @@
 package fr.sae.app;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Villes {
 	private final List<Ville> listVilles;
 	
-	public Villes(List<Ville> listVille) {
-		this.listVilles = listVille;
-	}
-	
-	public Villes() {
-		this.listVilles = Collections.emptyList();
-	}
+    public Villes(List<Ville> listVille) {
+        this.listVilles = new ArrayList<>(listVille);
+    }
+
+    public Villes() {
+        this.listVilles = new ArrayList<>();
+    }
 
 	public List<Ville> getVilles() {
 		return listVilles;
@@ -25,4 +25,8 @@ public class Villes {
 	public boolean isEmpty() {
 		return this.listVilles.isEmpty();
 	}
+	
+    public void ajouterVille(Ville ville) {
+        this.listVilles.add(ville);
+    }
 }

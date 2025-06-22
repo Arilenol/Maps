@@ -69,10 +69,21 @@ public class VillesPanel extends JPanel {
 
 	}
 
+	/**
+	 * Retourne la JList contenant les villes affichées.
+	 * 
+	 * @return la JList des villes
+	 */
 	public JList<Ville> getListe() {
 		return this.list;
 	}
 
+	/**
+	 * Supprime un élément du modèle de la liste des villes à partir de son
+	 * identifiant.
+	 * 
+	 * @param id l'identifiant de la ville à supprimer
+	 */
 	public static void supprElementID(Integer id) {
 		for (int i = 0; i < VillesPanel.model.getSize(); i++) {
 			if (Objects.equals(VillesPanel.model.get(i).getId(), id)) {
@@ -81,6 +92,11 @@ public class VillesPanel extends JPanel {
 		}
 	}
 
+	/**
+	 * Retourne le modèle de la liste des villes.
+	 * 
+	 * @return le DefaultListModel contenant les villes
+	 */
 	public static DefaultListModel<Ville> getModel() {
 		return model;
 	}
@@ -94,8 +110,7 @@ public class VillesPanel extends JPanel {
 		for (int i = 0; i < model.getSize(); i++) {
 			idsActuels.add(model.get(i).getId());
 		}
-		
-		// Récupérer la liste des IDs des villes encore présentes
+	
 		List<Integer> idsRestants = new ArrayList<>();
 		if ("GEO".equals(villes.getTypeCoordonnees())) {
 			villes.getTableauVille3D().forEach(v -> idsRestants.add(v.getId()));
@@ -113,6 +128,13 @@ public class VillesPanel extends JPanel {
 		
 		// Rafraîchir l'affichage
 		list.repaint();
+	}
+
+	/**
+	 * Réinitialise le modèle de la liste des villes, en le vidant.
+	 */
+	public static void renitialiserModel() {
+		VillesPanel.model = new DefaultListModel<>();
 	}
 
 }

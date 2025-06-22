@@ -1,6 +1,8 @@
 package fr.sae.gui.carte.utils;
 
 
+import java.util.function.Consumer;
+
 import javax.swing.JButton;
 
 import org.jxmapviewer.viewer.DefaultWaypoint;
@@ -11,10 +13,11 @@ public class MyWayPoint extends DefaultWaypoint {
 	private String name;
 	private JButton bouton;
 
-	public MyWayPoint(String name, GeoPosition geo) {
+	public MyWayPoint(String name, GeoPosition geo,  Consumer<MyWayPoint> reference) {
 		super(geo);
 		this.name = name;
 		this.initButton();
+		bouton.addActionListener(e -> reference.accept(this));
 	}
 
 	public String getName() {

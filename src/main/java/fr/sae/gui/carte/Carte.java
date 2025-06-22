@@ -109,7 +109,7 @@ public class Carte extends JPanel implements PlanItineraire {
 	private void initComponent() {
 		// Afficher liste villes
 		listeVilles.getTableauVille3D().forEach(ville -> waypoints.add(
-				new MyWayPoint(ville.getId().toString(), new GeoPosition(ville.getLatitude(), ville.getLongitude()))));
+				new MyWayPoint(ville.getId().toString(), new GeoPosition(ville.getLatitude(), ville.getLongitude()), this::confirmerSuppression)));
 		initWayPoint();
 
 		// Création layout général
@@ -166,7 +166,7 @@ public class Carte extends JPanel implements PlanItineraire {
 		double longitude = dialog.getLongSaisi();
 
 		if (!Double.isNaN(latitude) && !Double.isNaN(longitude)) {
-			waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude)));
+			waypoints.add(new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude), this::confirmerSuppression));
 			Ville3D nouv = new Ville3D(id, latitude, longitude);
 			try {
 				this.listeVilles.ajouterVille(nouv);
@@ -260,6 +260,31 @@ public class Carte extends JPanel implements PlanItineraire {
 	}
 	
 
+	public void confirmerSuppression(MyWayPoint wp) {
+	    int rep = JOptionPane.showConfirmDialog(
+	            this,
+	            "Voulez-vous supprimer ce point ?",
+	            "Suppression",
+	            JOptionPane.YES_NO_OPTION);
+
+	    if (rep == JOptionPane.YES_OPTION) {
+	        // Retire le bouton de la carte
+	        v.remove(wp.getBouton());
+	        
+	        // Retire le waypoint de l’ensemble
+	        waypoints.remove(wp);
+
+	        // Supprime la ville de la liste (conserve l’ID dans le name)
+	        Integer id = Integer.parseInt(wp.getName());
+	        listeVilles.supprimerVille(id);
+	        VillesPanel.supprElementID(id);
+
+	        // Rafraîchit l’overlay
+	        initWayPoint();
+	    }
+
+	}
+
 	/**
 	 * Ajoute un nouveau point sur la carte à partir de coordonnées géographiques.
 	 *
@@ -275,7 +300,7 @@ public class Carte extends JPanel implements PlanItineraire {
 		}
 
 		// Créer le nouveau waypoint
-		MyWayPoint newWaypoint = new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude));
+		MyWayPoint newWaypoint = new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude), this::confirmerSuppression);
 		waypoints.add(newWaypoint);
 
 		Ville3D nouv = new Ville3D(id, latitude, longitude);

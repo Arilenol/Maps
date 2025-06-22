@@ -12,3 +12,7 @@
 nbproject/private/
 build/
 dist/
+
+# IDE : VSCode
+.vscode
+

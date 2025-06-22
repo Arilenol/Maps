@@ -47,10 +47,7 @@ public class CarteListeners extends MouseAdapter implements ActionListener {
 		ajouterPoint = new JMenuItem("Ajouter point");
 		ajouterPoint.addActionListener(ev -> ajouterPointAuClic());
 
-		JMenuItem supprimerPoint = new JMenuItem("Supprimer point");
-
 		popupMenu.add(ajouterPoint);
-		popupMenu.add(supprimerPoint);
 	}
 
 	private void ajouterPointAuClic() {
@@ -95,7 +92,7 @@ public class CarteListeners extends MouseAdapter implements ActionListener {
 			ArrayList<Ville3D> result = (ArrayList<Ville3D>) md.getResult();
 			result.forEach(ville -> {
 				carte.getWaypoints().add(new MyWayPoint(ville.getId().toString(),
-						new GeoPosition(ville.getLatitude(), ville.getLongitude())));
+						new GeoPosition(ville.getLatitude(), ville.getLongitude()), carte::confirmerSuppression));
 				try {
 					ville.setId(carte.getListeVilles().getTableauVille().size() + 1);
 					carte.getListeVilles().ajouterVille(ville);

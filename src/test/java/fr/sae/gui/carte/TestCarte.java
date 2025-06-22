@@ -55,7 +55,7 @@ public class TestCarte {
 			Carte carte = new CarteStub(tv);
 
 			// Ajout manuel d'un waypoint
-			MyWayPoint wp = new MyWayPoint("1", new org.jxmapviewer.viewer.GeoPosition(45.75, 4.85));
+			MyWayPoint wp = new MyWayPoint("1", new org.jxmapviewer.viewer.GeoPosition(45.75, 4.85), carte::confirmerSuppression);
 			Set<MyWayPoint> waypoints = carte.getWaypoints();
 			int oldSize = waypoints.size();
 			waypoints.add(wp);
@@ -87,7 +87,7 @@ public class TestCarte {
 
             assertTrue(carte.getListeVilles().getTableauVille().isEmpty());
             // Ajoute un waypoint
-            MyWayPoint wp = new MyWayPoint("Test", new GeoPosition(43.6, 1.44));
+            MyWayPoint wp = new MyWayPoint("Test", new GeoPosition(43.6, 1.44),carte::confirmerSuppression);
             carte.getWaypoints().add(wp);
             assertTrue(carte.getWaypoints().contains(wp));
 

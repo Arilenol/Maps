@@ -5,6 +5,7 @@ import java.util.List;
 
 import fr.sae.app.DistanceVille;
 import fr.sae.app.GeoUtils;
+import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville3D;
 
 public class AlgoGloutonVersGeo {
@@ -14,19 +15,19 @@ public class AlgoGloutonVersGeo {
      * glouton
      * 
      * @author Romain DC
-     * @param listePointsRecherche List<Ville3D> La liste des points avec des
+     * @param tableauVilles List<Ville3D> La liste des points avec des
      *                             coordonnées géographiques
      * 
      * @return tab Object[] contient le chemin à l'indice 0 et sa distance à
      *         l'indice 1
      */
-    public static Object[] triSelonAlgoGlouton(List<Ville3D> listePointsRecherche) {
+    public static Object[] triSelonAlgoGlouton(TableauVilles tableauVilles) {
         long t5 = System.nanoTime();
         Object[] tab = new Object[3]; // [chemin, distanceMin,tmps_exécution]
-        tab[1] = Double.MAX_VALUE;
+        tab[1] = Integer.MAX_VALUE;
 
-        for (int i = 0; i < listePointsRecherche.size(); i++) {
-            List<Ville3D> listeLieux = new ArrayList<>(listePointsRecherche); // copie
+        for (int i = 0; i < tableauVilles.getTableauVille().size(); i++) {
+            List<Ville3D> listeLieux = new ArrayList<>(tableauVilles.getTableauVille3D()); // copie
             List<Ville3D> cheminTemp = new ArrayList<>();
             int distanceTotale = 0;
 
@@ -51,9 +52,9 @@ public class AlgoGloutonVersGeo {
             distanceTotale += GeoUtils.distanceEntreVilles(current, pointDepart);
             cheminTemp.add(pointDepart);
 
-            if ((double) tab[1] > distanceTotale) {
+            if ((int) tab[1] > distanceTotale) {
                 tab[0] = cheminTemp;
-                tab[1] = Math.round(distanceTotale * 100.0) / 100.0;
+                tab[1] = distanceTotale;
 
             }
         }

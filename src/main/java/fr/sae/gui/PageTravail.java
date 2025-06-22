@@ -184,36 +184,6 @@ public class PageTravail extends JFrame {
 		this.setJMenuBar(menu);
 	}
 
-	public void imprimerFenetre() {
-		PrinterJob job = PrinterJob.getPrinterJob();
-		job.setJobName("Impression Page de travail");
-
-		job.setPrintable(new Printable() {
-			@Override
-			public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
-				if (pageIndex > 0) {
-					return NO_SUCH_PAGE;
-				}
-
-				Graphics2D g2d = (Graphics2D) g;
-				g2d.translate(pf.getImageableX(), pf.getImageableY());
-
-				getContentPane().printAll(g);
-
-				return PAGE_EXISTS;
-			}
-		});
-
-		boolean accepte = job.printDialog();
-		if (accepte) {
-			try {
-				job.print();
-			} catch (PrinterException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
 	public JMenuItem getQuitter() {
 		return quitter;
 	}
