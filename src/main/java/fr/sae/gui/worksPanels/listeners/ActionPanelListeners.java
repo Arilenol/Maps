@@ -142,7 +142,9 @@ public class ActionPanelListeners implements ActionListener {
 		 */
 		@Override
 		public void retourAction(ResultatItineraire res) {
-			notifierVilles(res.AlgoUtilisee,res.circuit(), res.distance());
+			if (res!=null) {
+				notifierVilles(res.AlgoUtilisee,res.circuit(), res.distance());
+			}
 		}
 
 		private void notifierVilles(String choix, Villes circuit, double distance) {

@@ -32,7 +32,7 @@ public class ExecutionActionArrierePlan {
 				try {
 					EventQueue.invokeAndWait(r);
 				} catch (InvocationTargetException | InterruptedException e) {
-					throw new RuntimeException(e);
+					throw new IllegalArgumentException(e);
 				}
 			}
 		};
