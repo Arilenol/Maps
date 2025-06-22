@@ -4,6 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import javax.swing.DefaultListCellRenderer;
@@ -81,6 +83,36 @@ public class VillesPanel extends JPanel {
 
 	public static DefaultListModel<Ville> getModel() {
 		return model;
+	}
+
+	public void updateList(TableauVilles villes) {
+		// Récupérer le modèle actuel
+		DefaultListModel<Ville> model = (DefaultListModel<Ville>) list.getModel();
+		
+		// Créer une liste des IDs actuellement présents
+		List<Integer> idsActuels = new ArrayList<>();
+		for (int i = 0; i < model.getSize(); i++) {
+			idsActuels.add(model.get(i).getId());
+		}
+		
+		// Récupérer la liste des IDs des villes encore présentes
+		List<Integer> idsRestants = new ArrayList<>();
+		if ("GEO".equals(villes.getTypeCoordonnees())) {
+			villes.getTableauVille3D().forEach(v -> idsRestants.add(v.getId()));
+		} else {
+			villes.getTableauVille2D().forEach(v -> idsRestants.add(v.getId()));
+		}
+		
+		// Trouver les IDs qui ont été supprimés
+		idsActuels.removeAll(idsRestants);
+		
+		// Supprimer chaque élément qui n'est plus présent
+		for (Integer id : idsActuels) {
+			supprElementID(id);
+		}
+		
+		// Rafraîchir l'affichage
+		list.repaint();
 	}
 
 }

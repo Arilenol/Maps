@@ -52,6 +52,9 @@ public class PageTravail extends JFrame {
 	private JMenuItem documentation;
 	private ActionPanel actionPanel;
 
+	// Ajout d'une variable membre pour référencer le VillesPanel
+	private VillesPanel villesPanel;
+
 	public PageTravail(TableauVilles tab) {
 		this.listeVilles = tab;
 		this.setTitle("Carte");
@@ -107,8 +110,8 @@ public class PageTravail extends JFrame {
 
 		this.actionPanel   = new ActionPanel(listeVilles, plan, modele);
 
-		// Panel “villes” + listener qui parle à la même instance 
-		VillesPanel villesPanel = new VillesPanel(listeVilles);
+		// Panel "villes" + listener qui parle à la même instance 
+		this.villesPanel = new VillesPanel(listeVilles);
 		villesPanel.setBackground(new Color(0xD44239));
 
 		villesPanel.getListe().addListSelectionListener(e -> {
@@ -267,7 +270,25 @@ public class PageTravail extends JFrame {
 		});
 		
 		deletePointButton.addActionListener(e -> {
-		});
+            SupprimerPoint dialog = new SupprimerPoint(this, listeVilles);
+            dialog.setVisible(true);
+            List<Integer> pointsASupprimer = dialog.getRemainingPoints();
+            if (!pointsASupprimer.isEmpty()) {
+                for (Integer id : pointsASupprimer) {
+                    listeVilles.supprimerVille(id);
+                    VillesPanel.supprElementID(id);
+                    planEuclidien.EnleverPointEuc(id);
+                }
+                if (!isSaved) {
+                    isSaved = true;
+                }
+                
+                JOptionPane.showMessageDialog(this, 
+                    pointsASupprimer.size() + " point(s) supprimé(s) avec succès", 
+                    "Suppression réussie", 
+                    JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
 		
 		RanddomPointButton.addActionListener(e -> {
 	
