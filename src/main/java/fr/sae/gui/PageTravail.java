@@ -10,8 +10,11 @@ import java.awt.print.PageFormat;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
+import java.awt.Insets;
+
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
@@ -19,8 +22,10 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
+import javax.swing.SwingUtilities;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville2D;
@@ -30,6 +35,8 @@ import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
 import fr.sae.gui.worksPanels.VillesPanel;
+import fr.sae.gui.dialogs.AjouterPoint;
+import fr.sae.gui.dialogs.SupprimerPoint;
 
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
@@ -85,7 +92,14 @@ public class PageTravail extends JFrame {
 		} else {
 			PlanEuclidien euc = new PlanEuclidien(listeVilles);
 			plan = euc;
-			travailPanel = euc;
+			
+			// Créer un panneau avec les boutons au-dessus du plan euclidien
+			JPanel euclidienPanel = new JPanel(new BorderLayout());
+			JPanel buttonPanel = createButtonPanel(euc);
+			euclidienPanel.add(buttonPanel, BorderLayout.NORTH);
+			euclidienPanel.add(euc, BorderLayout.CENTER);
+			
+			travailPanel = euclidienPanel;
 		}
 
 		// Panneau de gauche qui connaît le plan 
@@ -234,32 +248,35 @@ public class PageTravail extends JFrame {
 	
 	/**
 	 * Crée un panneau contenant des boutons pour manipuler le plan euclidien
+	 * @param planEuclidien le plan euclidien à manipuler
 	 * @return JPanel contenant les boutons
 	 */
-	private JPanel createButtonPanel() {
+	private JPanel createButtonPanel(PlanEuclidien planEuclidien) {
 		JPanel buttonPanel = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 		buttonPanel.setBackground(new Color(240, 240, 240));
-		JButton addPointButton = new javax.swing.JButton("Ajouter Point");
-		JButton deletePointButton = new javax.swing.JButton("Supprimer Point");
+		JButton addPointButton = new JButton("Ajouter Point");
+		JButton deletePointButton = new JButton("Supprimer Point");
+		JButton RanddomPointButton = new JButton("Ajouter un point aleatoire");
 		// Marge pour plus joli :)
-		addPointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
-		deletePointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
+		addPointButton.setMargin(new Insets(5, 10, 5, 10));
+		deletePointButton.setMargin(new Insets(5, 10, 5, 10));
+		RanddomPointButton.setMargin(new Insets(5, 10, 5, 10));
 		
 		// Actions des boutons
 		addPointButton.addActionListener(e -> {
-			// To DO
 		});
 		
 		deletePointButton.addActionListener(e -> {
-			// TO DO
+		});
+		
+		RanddomPointButton.addActionListener(e -> {
+	
 		});
 		
 		buttonPanel.add(addPointButton);
 		buttonPanel.add(deletePointButton);
+		buttonPanel.add(RanddomPointButton);
 		
 		return buttonPanel;
 	}
-
-
-
 }
