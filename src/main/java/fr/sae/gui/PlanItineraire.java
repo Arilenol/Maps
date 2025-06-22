@@ -3,6 +3,20 @@ package fr.sae.gui;
 import fr.sae.app.TableauVilles;
 
 public interface PlanItineraire {
-	/** points exprimés dans le système de coordonnées propre au plan */
+
+	/**
+	 * Trace l'itinéraire correspondant à une liste de villes donnée.
+	 * <p>
+	 * Cette méthode utilise les coordonnées des villes fournies dans 
+	 * l'objet {@code TableauVilles} pour construire une série de points 
+	 * représentant le chemin, puis affiche cette trajectoire sur le graphique.
+	 * Elle ajoute également des annotations indiquant la distance entre 
+	 * chaque paire consécutive de villes sur le tracé.
+	 * </p>
+	 *
+	 * @param chemin un objet {@link TableauVilles} contenant la liste ordonnée 
+	 *               des villes à tracer dans l'itinéraire. Chaque ville doit 
+	 *               contenir ses coordonnées 2D (x, y).
+	 */
 	void tracerItineraire(TableauVilles chemin);
 }

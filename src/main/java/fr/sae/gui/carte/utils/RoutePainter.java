@@ -47,21 +47,22 @@ public class RoutePainter implements Painter<JXMapViewer> {
 
 			if (prevPixel != null) {
 
-				/* 1. Segment */
+				// Segment
 				g2d.drawLine((int) prevPixel.getX(), (int) prevPixel.getY(), (int) pixel.getX(), (int) pixel.getY());
 
-				/* 2. Distance pour ce segment */
+				// Distance pour ce segment
 				double dKm = GeoUtils.distanceEntreVilles(prevVille, ville);
-				String txt = String.format("%.1f km", dKm);
+				String txt = String.format("%.1f km", dKm);
 
-				/* 3. Milieu du segment */
+				// Milieu du segment
 				int mx = (int) ((prevPixel.getX() + pixel.getX()) / 2);
 				int my = (int) ((prevPixel.getY() + pixel.getY()) / 2);
 
-				/* 4. Petit fond + texte */
+				// Petit fond + texte
 				g2d.setFont(g2d.getFont().deriveFont(Font.BOLD, 11f));
 				FontMetrics fm = g2d.getFontMetrics();
-				int tw = fm.stringWidth(txt), th = fm.getAscent();
+				int tw = fm.stringWidth(txt);
+				int th = fm.getAscent();
 
 				g2d.setColor(new Color(255, 255, 255, 200));
 				g2d.fillRoundRect(mx - tw / 2 - 3, my - th, tw + 6, th + 4, 6, 6);
@@ -74,5 +75,6 @@ public class RoutePainter implements Painter<JXMapViewer> {
 			prevVille = ville;
 		}
 		g2d.dispose();
+
 	}
 }

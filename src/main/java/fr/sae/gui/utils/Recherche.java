@@ -5,30 +5,33 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.io.File;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.WindowConstants;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
 
 @SuppressWarnings("serial")
 public class Recherche extends JDialog {
 
-	private JFrame fenetreParent;
+	private static final String ERREUR = "Erreur";
+	private PageAccueil fenetreParent;
 	private JButton valider;
 	private JTextField saisi;
 	private JLabel nom;
 
-	public Recherche(JFrame parent) {
-		super(parent,"Rechercher votre texte",true);
+	public Recherche(PageAccueil parent) {
+		super(parent, "Rechercher votre texte", true);
 		this.fenetreParent = parent;
-		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.setLayout(new BorderLayout());
 
 		this.initComposant();
@@ -64,20 +67,41 @@ public class Recherche extends JDialog {
 		gc.anchor = GridBagConstraints.CENTER;
 
 		// Action du bouton valider
-		this.valider.addActionListener(e -> {
-			String fichier = this.saisi.getText();
-			TableauVilles tab = new TableauVilles();
+		valider.addActionListener(e -> {
+			String fichier = saisi.getText().trim();
+			String projectPath = System.getProperty("user.dir");
+			File cheminFichier = null;
+			if (fichier.endsWith(".txt")) {
+				cheminFichier = new File(projectPath  + "/src/test/ressources/" + fichier) ;
+			} else {
+				cheminFichier = new File(projectPath  + "/src/test/ressources/" + fichier + ".txt") ;
+			}
+			if (fichier.isEmpty()) {
+				JOptionPane.showMessageDialog(this, "Veuillez choisir un fichier.", ERREUR,
+						JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+//			if (!cheminFichier.exists()) {
+//				JOptionPane.showMessageDialog(this, "Le fichier n’existe pas :\n" + cheminFichier.getAbsolutePath(),
+//						ERREUR, JOptionPane.ERROR_MESSAGE);
+//				return;
+//			}
+
 			try {
+				TableauVilles tab = new TableauVilles();
 				tab.setTableauVillesDepFichier(fichier);
-				this.fenetreParent.dispose();
+				fenetreParent.getFiles().ajouterFichier(cheminFichier);
+				fenetreParent.getFiles().sauvegarderDansFichier();
+				fenetreParent.dispose();
 				this.dispose();
+
 				new PageTravail(tab);
+
 			} catch (Exception ex) {
-				JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage() + "\nRéessayer", "Erreur",
+				ex.printStackTrace(); // pour le débogage console
+				JOptionPane.showMessageDialog(this, "Impossible de charger le fichier :\n" + ex.getMessage(), ERREUR,
 						JOptionPane.ERROR_MESSAGE);
 			}
-			
-
 		});
 
 		panneauPrinc.add(this.valider, gc);

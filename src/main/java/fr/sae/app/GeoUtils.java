@@ -14,7 +14,7 @@ public class GeoUtils {
 	 * @param degresEtMinutes la valeur en degrés et minutes (ex. 48.30 pour 48°30')
 	 * @return l'angle en radians
 	 */
-	private static double convertirVersDegreDecimal(double nombre) {
+	public static double convertirVersDegreDecimal(double nombre) {
 		double valeurAbsolue = Math.abs(nombre); // Ignore le signe temporairement
 		int d = (int) valeurAbsolue; // Partie entière = degrés
 		double decimal = valeurAbsolue - d; // Partie décimale
