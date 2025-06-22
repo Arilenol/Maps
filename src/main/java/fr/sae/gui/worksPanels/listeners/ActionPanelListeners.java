@@ -116,7 +116,7 @@ public class ActionPanelListeners implements ActionListener {
 			Object[] tab = AlgoGloutonVersGeo.triSelonAlgoGlouton(monPanneau.getListeVilles());
 			@SuppressWarnings("unchecked")
 			List<Ville3D> chemin = (List<Ville3D>) tab[0];
-			double distance = ((Double) (tab[1])).doubleValue();
+			int distance = (int) (tab[1]);
 			Villes circuit = new Villes();
 			chemin.forEach(ville -> circuit.getVilles().add(ville)
 
