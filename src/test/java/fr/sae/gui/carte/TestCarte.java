@@ -26,7 +26,7 @@ public class TestCarte {
 			// Test de base d'une interface graphique, on vérifie que les composants
 			// principaux sont bien créés
 			
-			assertNotNull(carte.getV());
+			assertNotNull(carte.getMapViewer());
 			assertNotNull(carte.getTypecarte());
 			assertNotNull(carte.getCmdAdd());
 			assertNotNull(carte.getCmdClear());
@@ -73,7 +73,7 @@ public class TestCarte {
 
 			// Change la position centrale de la carte
 			carte.setGeoPosition(48.85, 2.35); // Paris
-			GeoPosition pos = carte.getV().getAddressLocation();
+			GeoPosition pos = carte.getMapViewer().getAddressLocation();
 			assertEquals(48.85, pos.getLatitude(), 0.001);
 			assertEquals(2.35, pos.getLongitude(), 0.001);
 		});

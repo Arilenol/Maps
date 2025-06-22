@@ -3,6 +3,7 @@ package fr.sae.gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
@@ -18,9 +19,11 @@ import org.jfree.chart.ChartMouseEvent;
 import org.jfree.chart.ChartMouseListener;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
+import org.jfree.chart.annotations.XYTextAnnotation;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.plot.XYPlot;
 import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
+import org.jfree.chart.ui.TextAnchor;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 
@@ -33,7 +36,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 
 	private transient TableauVilles tab;
 	private XYSeries series;
-	private static final String ACTION_1 = "Route"; 
+	private static final String ACTION_1 = "Route";
 
 	public PlanEuclidien(TableauVilles tabDeVilles) {
 		this.tab = tabDeVilles;
@@ -194,15 +197,16 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		XYSeriesCollection dataset = (XYSeriesCollection) plot.getDataset();
 		XYLineAndShapeRenderer renderer = (XYLineAndShapeRenderer) plot.getRenderer();
 
-		// Nettoyer l’ancien itinéraire s’il existe (nom de série = "Route") 
+		// Nettoyer l’ancien itinéraire s’il existe (nom de série = "Route")
 		int idxAncienne = dataset.getSeriesIndex(ACTION_1);
 		if (idxAncienne >= 0) {
 			dataset.removeSeries(idxAncienne);
-			// Les index des séries suivantes changent : on pourrait devoir
-			// ajuster leurs styles ; ici on repart de zéro, plus simple.
 		}
 
-		// Construire la nouvelle série "Route" 
+		// Supprimer les annotations distance précédentes
+		plot.clearAnnotations();
+
+		// Construire la nouvelle série "Route"
 		XYSeries route = new XYSeries(ACTION_1, false, true);
 		chemin.getTableauVille2D().forEach(v -> route.add(v.getX(), v.getY()));
 
@@ -221,8 +225,33 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		renderer.setSeriesShape(newIndex, new Ellipse2D.Double(-3, -3, 6, 6));
 		renderer.setSeriesPaint(newIndex, Color.BLUE); // ligne + points bleus
 
-		// Rafraîchir 
-		repaint();
+		// --- AJOUTER LES DISTANCES ENTRE LES POINTS ---
+		for (int i = 1; i < chemin.getTableauVille2D().size(); i++) {
+			Ville2D v1 = chemin.getTableauVille2D().get(i - 1);
+			Ville2D v2 = chemin.getTableauVille2D().get(i);
+
+			// Calculer distance euclidienne simple
+			double dx = v2.getX() - v1.getX();
+			double dy = v2.getY() - v1.getY();
+			double dist = Math.sqrt(dx * dx + dy * dy);
+
+			// Position moyenne entre les deux points
+			double xm = (v1.getX() + v2.getX()) / 2;
+			double ym = (v1.getY() + v2.getY()) / 2;
+
+			// Formater la distance (2 décimales)
+			String distStr = String.format("%.2f", dist);
+
+			// Créer une annotation texte
+			XYTextAnnotation annotation = new XYTextAnnotation(distStr, xm, ym);
+			annotation.setFont(new Font("SansSerif", Font.PLAIN, 12));
+			annotation.setPaint(Color.RED);
+
+			// Décalage vertical pour ne pas chevaucher la ligne
+			annotation.setTextAnchor(TextAnchor.BOTTOM_CENTER);
+
+			plot.addAnnotation(annotation);
+		}
 	}
 
 }

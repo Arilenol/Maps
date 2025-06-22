@@ -1,9 +1,10 @@
 package fr.sae.gui.worksPanels;
 
-import java.awt.Color;
-import java.awt.Font;
+import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.GridBagLayout;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -12,6 +13,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.gui.ItineraireModel;
 import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.worksPanels.listeners.ActionPanelListeners;
+import fr.sae.gui.worksPanels.utils.OvalBouton;
 
 @SuppressWarnings("serial")
 public class ActionPanel extends JPanel {
@@ -20,6 +22,7 @@ public class ActionPanel extends JPanel {
 	private transient PlanItineraire monItin;
 	private JButton itineraire;
 	private JButton compare;
+	private JButton distance;
 	private JButton enregistrer;
 	private JButton revenirAccueil;
 	
@@ -36,29 +39,34 @@ public class ActionPanel extends JPanel {
 		JPanel secondaire = new JPanel();
 		secondaire.setLayout(new BoxLayout(secondaire, BoxLayout.Y_AXIS));
 		
-		this.itineraire = new JButton("Calculer Itinéraire");
+		this.itineraire = new OvalBouton("Calculer Itinéraire");
 		boutonEnCliquable(this.itineraire);
 		secondaire.add(this.itineraire);
+		secondaire.add(Box.createRigidArea(new Dimension(0, 10))); 
 		
-		this.compare = new JButton("Comparer les algorithmes");
+		this.compare = new OvalBouton("Comparer les algorithmes");
 		boutonEnCliquable(this.compare);
 		secondaire.add(this.compare);
+		secondaire.add(Box.createRigidArea(new Dimension(0, 10))); 
 		
-		this.enregistrer = new JButton("Enregistrer...");
+		this.distance = new OvalBouton("Distance entre villes");
+		boutonEnCliquable(this.distance);
+		secondaire.add(this.distance);
+		secondaire.add(Box.createRigidArea(new Dimension(0, 10))); 
+		
+		this.enregistrer = new OvalBouton("Enregistrer...");
 		boutonEnCliquable(this.enregistrer);
 		secondaire.add(this.enregistrer);
+		secondaire.add(Box.createRigidArea(new Dimension(0, 10))); 
 		
-		this.revenirAccueil = new JButton("Revenir à l'accueil");
+		this.revenirAccueil = new OvalBouton("Revenir à l'accueil");
 		boutonEnCliquable(this.revenirAccueil);
 		secondaire.add(this.revenirAccueil);
 		this.add(secondaire);
 	}
 	
 	private void boutonEnCliquable(JButton bouton) {
-		bouton.setBorderPainted(false);
-		bouton.setContentAreaFilled(false);
-		bouton.setFont(new Font("SansSerif", Font.ITALIC | Font.BOLD, 15));
-		bouton.setForeground(Color.blue);
+		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 	}
 
 	//getters pour les listeners de ActionPanelListeners
@@ -82,5 +90,8 @@ public class ActionPanel extends JPanel {
 	public TableauVilles getListeVilles() {
 		return listeVilles;
 	}
-	
+
+	public JButton getDistance() {
+		return distance;
+	}
 }

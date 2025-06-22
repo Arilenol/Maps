@@ -20,6 +20,7 @@ import fr.sae.gui.utils.AbstractActionArrierePlan;
 import fr.sae.gui.utils.ActionArrierePlan;
 import fr.sae.gui.utils.ExecutionActionArrierePlan;
 import fr.sae.gui.worksPanels.ActionPanel;
+import fr.sae.gui.worksPanels.utils.TableauDesDistances;
 
 public class ActionPanelListeners implements ActionListener {
 
@@ -37,6 +38,7 @@ public class ActionPanelListeners implements ActionListener {
 		this.monPanneau.getItineraire().addActionListener(this);
 		this.monPanneau.getEnregistrer().addActionListener(this);
 		this.monPanneau.getRevenirAccueil().addActionListener(this);
+		this.monPanneau.getDistance().addActionListener(this);
 	}
 
 	@Override
@@ -64,6 +66,8 @@ public class ActionPanelListeners implements ActionListener {
 			this.execAlgo.execution(actionAlgo);
 		} else if (source == this.monPanneau.getEnregistrer()) {
 			new Enregistrer(parent);
+		} else if (source ==this.monPanneau.getDistance()) {
+			new TableauDesDistances(this.monPanneau.getListeVilles());
 		}
 
 	}
@@ -75,8 +79,10 @@ public class ActionPanelListeners implements ActionListener {
 		@Override
 		public ResultatItineraire actionEnArrierePlan() {
 			AlgoInsert algo = new AlgoInsert(monPanneau.getListeVilles());
-			Villes circ = algo.getCircuit(); // villes dans l’ordre calculé
-			double dist = algo.getDistanceTotale(); // km
+			// villes dans l’ordre calculé
+			Villes circ = algo.getCircuit(); 
+			// en km
+			double dist = algo.getDistanceTotale(); 
 
 			return new ResultatItineraire(circ, dist);
 		}

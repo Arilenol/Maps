@@ -117,23 +117,12 @@ public class TableauVilles {
 	 * @throws IOException 
 	 */
 	public void setTableauVillesDepFichier(String fichier) throws IOException {
-		boolean trouve = true;
-		String extrait = fichier;
-		int i;
-		for (i = 0; i < fichier.length() - 3 && trouve; i++) {
-			if (fichier.charAt(i) == '.') {
-				extrait = fichier.substring(i, i + 4);
-				if (extrait.equals(".txt")) {
-					trouve = false;
-				}
-			}
+		if (!fichier.endsWith(".txt")) {
+		    fichier = fichier + ".txt"; // enlève ".txt"
 		}
 
-		if (!trouve) {
-			extrait = fichier.substring(0, i - 1);
-		}
 		// Chemin vers le fichier dans le dossier src/files
-		Path path = Paths.get("src/test/ressources").resolve(extrait + ".txt");
+		Path path = Paths.get("src/test/ressources").resolve(fichier);
 		setTableauVillesDepFichier(path.toFile());
 	}
 

@@ -59,7 +59,7 @@ public class AlgoGloutonVersGeo {
         }
 
         long t6 = System.nanoTime();
-        tab[3]=t6-t5;
+        tab[2]=t6-t5;
         return tab;
     }
 

@@ -5,7 +5,6 @@ import java.awt.FlowLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
@@ -42,6 +41,8 @@ import fr.sae.gui.worksPanels.VillesPanel;
 @SuppressWarnings("serial")
 public class Carte extends JPanel implements PlanItineraire {
 
+	private static final String ERREUR = "Erreur"; 
+
 	private final JXMapViewer v;
 	private final JComboBox<String> typecarte;
 	private final transient TableauVilles listeVilles;
@@ -66,10 +67,21 @@ public class Carte extends JPanel implements PlanItineraire {
 		new CarteListeners(this);
 	}
 
+	/**
+	 * Vérifie si la liste des villes est vide.
+	 *
+	 * @return true si la liste est vide, false sinon
+	 */
 	protected boolean testFile() {
 		return listeVilles.getTableauVille().isEmpty();
 	}
 
+	/**
+	 * Définit la position géographique (latitude, longitude) sur la carte.
+	 *
+	 * @param x latitude de la position
+	 * @param y longitude de la position
+	 */
 	public void setGeoPosition(double x, double y) {
 		GeoPosition geo = new GeoPosition(x, y);
 		v.setAddressLocation(geo);
@@ -95,7 +107,6 @@ public class Carte extends JPanel implements PlanItineraire {
 
 	// === Initialisation UI et événements ===
 	private void initComponent() {
-
 		// Afficher liste villes
 		listeVilles.getTableauVille3D().forEach(ville -> waypoints.add(
 				new MyWayPoint(ville.getId().toString(), new GeoPosition(ville.getLatitude(), ville.getLongitude()))));
@@ -128,7 +139,11 @@ public class Carte extends JPanel implements PlanItineraire {
 		this.setVisible(true);
 	}
 
-	public void ajouterPoint() {
+	/**
+	 * Ouvre une boîte de dialogue pour ajouter manuellement un point (ville) à la carte.
+	 * Si l'utilisateur confirme, la ville est ajoutée à la liste et affichée comme waypoint.
+	 */
+	public void ajouterPointFen() {
 
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
 		AjouterPoint dialog = new AjouterPoint(parent);
@@ -160,7 +175,7 @@ public class Carte extends JPanel implements PlanItineraire {
 					PageTravail.setSaved(true);
 				}
 			} catch (Exception e) {
-				JOptionPane.showMessageDialog(parent, "Erreur", "Erreur", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(parent, ERREUR, ERREUR, JOptionPane.ERROR_MESSAGE);
 			}
 
 		}
@@ -169,7 +184,8 @@ public class Carte extends JPanel implements PlanItineraire {
 	}
 
 	/**
-	 * Suppression des waypoints sélectionnés au préalable par la JDialog
+	 * Supprime les points sélectionnés par l'utilisateur via une boîte de dialogue.
+	 * Met à jour la carte et la liste des villes en conséquence.
 	 */
 	public void supprimerPoint() {
 
@@ -203,8 +219,9 @@ public class Carte extends JPanel implements PlanItineraire {
 	}
 
 	/**
-	 * 
-	 * @param villes
+	 * Trace un itinéraire en reliant les points présents dans la liste des villes.
+	 *
+	 * @param villes liste des villes à relier pour former l'itinéraire
 	 */
 	@Override
 	public void tracerItineraire(TableauVilles villes) {
@@ -212,8 +229,6 @@ public class Carte extends JPanel implements PlanItineraire {
 		if (villes == null || villes.getTableauVille3D().size() < 2) {
 			return;
 		}
-
-		// Récupère la trace : ordre naturel de la liste
 
 		// Painter pour la trace
 		RoutePainter routePainter = new RoutePainter(villes);
@@ -223,16 +238,16 @@ public class Carte extends JPanel implements PlanItineraire {
 		wpPainter.setWaypoints(waypoints);
 
 		// Superposition : waypoints + ligne
-		
 		CompoundPainter<JXMapViewer> compound = new CompoundPainter<>(wpPainter, routePainter);
 		v.setOverlayPainter(compound);
 
-		// on force le rafraîchissement
+		// on force le rafraîchissement car painter
 		v.repaint();
 	}
 
 	/**
-	 * Initialisation des waypoints
+	 * Initialise les waypoints sur la carte à partir de la liste actuelle des points.
+	 * Efface et réaffiche tous les boutons de waypoints.
 	 */
 	public void initWayPoint() {
 		WaypointPainter<MyWayPoint> wp = new WayPointRender();
@@ -243,8 +258,50 @@ public class Carte extends JPanel implements PlanItineraire {
 			v.add(d.getBouton());
 		}
 	}
+	
 
-	// === Action changement type de carte ===
+	/**
+	 * Ajoute un nouveau point sur la carte à partir de coordonnées géographiques.
+	 *
+	 * @param latitude latitude du nouveau point
+	 * @param longitude longitude du nouveau point
+	 */
+	public void ajouterPoint(double latitude, double longitude) {
+		Integer id;
+		if (listeVilles.getTableauVille().isEmpty()) {
+			id = 1;
+		} else {
+			id = listeVilles.getTableauVille3D().getLast().getId() + 1;
+		}
+
+		// Créer le nouveau waypoint
+		MyWayPoint newWaypoint = new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude));
+		waypoints.add(newWaypoint);
+
+		Ville3D nouv = new Ville3D(id, latitude, longitude);
+		try {
+			// Ajouter à la liste des villes
+			listeVilles.ajouterVille(nouv);
+			// Ajouter au modèle 
+			VillesPanel.getModel().addElement(nouv);
+
+			// Marquer le document comme modifié
+			if (!PageTravail.isSaved()) {
+				PageTravail.setSaved(true);
+			}
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(this, "Erreur lors de l'ajout du point", ERREUR, JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+
+		// Mettre à jour les waypoints affichés
+		initWayPoint();
+	}
+
+	/**
+	 * Met à jour le type de carte affiché (ex: satellite, terrain, OSM...).
+	 * Dépend de l’élément sélectionné dans un composant JComboBox.
+	 */
 	public void comboMapTypeActionPerformed() {
 		DefaultTileFactory tileFactory = new DefaultTileFactory(newTileFactoryInfo());
 		v.setTileFactory(tileFactory);
@@ -259,7 +316,7 @@ public class Carte extends JPanel implements PlanItineraire {
 		};
 	}
 
-	public JXMapViewer getV() {
+	public JXMapViewer getMapViewer() {
 		return v;
 	}
 
