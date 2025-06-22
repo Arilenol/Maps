@@ -1,19 +1,24 @@
 package fr.sae.gui.listeners;
 
 import java.awt.Desktop;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.print.PageFormat;
+import java.awt.print.Printable;
+import java.awt.print.PrinterException;
+import java.awt.print.PrinterJob;
 import java.io.File;
 import java.io.IOException;
+
 import javax.swing.JOptionPane;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageTravail;
 import fr.sae.gui.dialogs.ChoixFichier;
-import fr.sae.gui.dialogs.ComparerAlgorithmes;
-
 
 public class PageTravailListeners implements ActionListener {
 
@@ -24,6 +29,7 @@ public class PageTravailListeners implements ActionListener {
 
 		mf.getNouv().addActionListener(this);
 		mf.getQuitter().addActionListener(this);
+		mf.getImprimer().addActionListener(this);
 		mf.getDocumentation().addActionListener(this);
 
 		mf.addWindowListener(new WindowAdapter() {
@@ -57,14 +63,9 @@ public class PageTravailListeners implements ActionListener {
 				new PageTravail(tab);
 			}
 		} else if (source == mf.getDocumentation()) {
-			File htmlFile = new File("src/documentation/help.html");
-			if (htmlFile.exists()) {
-				try {
-					Desktop.getDesktop().browse(htmlFile.toURI());
-				} catch (IOException e1) {
-					e1.printStackTrace();
-				}
-			}
+			this.ouvrirDoc();
+		} else if (source == mf.getImprimer()) {
+			imprimerFenetre();
 		}
 	}
 
@@ -77,35 +78,74 @@ public class PageTravailListeners implements ActionListener {
 			if (result == JOptionPane.YES_OPTION) {
 				mf.close();
 			}
-		}
-		else {
+		} else {
 			mf.close();
 		}
 	}
 
 	// Méthode pour ouvrir la boîte de dialogue de comparaison
-	private void ouvrirComparaisonAlgorithmes() {
-		ComparerAlgorithmes dialog = new ComparerAlgorithmes(mf, true);
+//	private void ouvrirComparaisonAlgorithmes() {
+//		ComparerAlgorithmes dialog = new ComparerAlgorithmes(mf, true);
+//
+//		// Récupérer les algorithmes sélectionnés
+//		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
+//
+//		// Exploiter les résultats de la sélection
+//		if (algorithmes != null && algorithmes.length >= 4) {
+//			StringBuilder resultats = new StringBuilder("Comparaison des algorithmes sélectionnés:\n");
+//
+//			if (algorithmes[0])
+//				resultats.append("- Algorithme Circuit Aléatoire\n");
+//			if (algorithmes[1])
+//				resultats.append("- Algorithme par insertion\n");
+//			if (algorithmes[2])
+//				resultats.append("- Algorithme Glouton\n");
+//			if (algorithmes[3])
+//				resultats.append("- Algorithme personnel\n");
+//
+//			// Afficher les résultats ou les utiliser pour lancer la comparaison
+//			System.out.println(resultats.toString());
+//		}
+//	}
 
-		// Récupérer les algorithmes sélectionnés
-		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
+	public void imprimerFenetre() {
+		PrinterJob job = PrinterJob.getPrinterJob();
+		job.setJobName("Impression Page de travail");
 
-		// Exploiter les résultats de la sélection
-		if (algorithmes != null && algorithmes.length >= 4) {
-			StringBuilder resultats = new StringBuilder("Comparaison des algorithmes sélectionnés:\n");
+		job.setPrintable(new Printable() {
+			@Override
+			public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
+				if (pageIndex > 0) {
+					return NO_SUCH_PAGE;
+				}
 
-			if (algorithmes[0])
-				resultats.append("- Algorithme Circuit Aléatoire\n");
-			if (algorithmes[1])
-				resultats.append("- Algorithme par insertion\n");
-			if (algorithmes[2])
-				resultats.append("- Algorithme Glouton\n");
-			if (algorithmes[3])
-				resultats.append("- Algorithme personnel\n");
+				Graphics2D g2d = (Graphics2D) g;
+				g2d.translate(pf.getImageableX(), pf.getImageableY());
 
-			// Afficher les résultats ou les utiliser pour lancer la comparaison
-			System.out.println(resultats.toString());
+				mf.getContentPane().printAll(g);
+
+				return PAGE_EXISTS;
+			}
+		});
+
+		boolean accepte = job.printDialog();
+		if (accepte) {
+			try {
+				job.print();
+			} catch (PrinterException ex) {
+				ex.printStackTrace();
+			}
 		}
 	}
 
+	private void ouvrirDoc() {
+		File htmlFile = new File("src/documentation/help.html");
+		if (htmlFile.exists()) {
+			try {
+				Desktop.getDesktop().browse(htmlFile.toURI());
+			} catch (IOException e1) {
+				e1.printStackTrace();
+			}
+		}
+	}
 }
