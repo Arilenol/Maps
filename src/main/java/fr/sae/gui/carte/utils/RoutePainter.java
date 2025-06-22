@@ -19,62 +19,98 @@ import fr.sae.app.Ville3D;
 
 public class RoutePainter implements Painter<JXMapViewer> {
 
-	private final TableauVilles chemin;
+    private final TableauVilles chemin;
 
-	public RoutePainter(TableauVilles track) {
-		this.chemin = track;
-	}
+    public RoutePainter(TableauVilles track) {
+        this.chemin = track;
+    }
 
-	@Override
-	public void paint(Graphics2D g, JXMapViewer map, int w, int h) {
-		if (chemin == null || chemin.getTableauVille().size() < 2)
-			return;
+    @Override
+    public void paint(Graphics2D g, JXMapViewer map, int w, int h) {
+        if (chemin == null || chemin.getTableauVille3D().size() < 2)
+            return;
 
-		Graphics2D g2d = (Graphics2D) g.create();
-		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g2d.setColor(Color.BLUE);
-		g2d.setStroke(new BasicStroke(2f));
+        Graphics2D g2d = (Graphics2D) g.create();
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		Rectangle viewport = map.getViewportBounds();
-		g2d.translate(-viewport.x, -viewport.y);
+        // Style de la ligne
+        g2d.setColor(Color.BLUE);
+        g2d.setStroke(new BasicStroke(2f));
 
-		Point2D prevPixel = null;
-		Ville3D prevVille = null;
+        Rectangle viewport = map.getViewportBounds();
+        g2d.translate(-viewport.x, -viewport.y);
 
-		for (Ville3D ville : this.chemin.getTableauVille3D()) {
-			GeoPosition gp = new GeoPosition(ville.getLatitude(), ville.getLongitude());
-			Point2D pixel = map.getTileFactory().geoToPixel(gp, map.getZoom());
+        Point2D firstPixel = null;  // mémorise le départ pour fermer le cycle
+        Ville3D firstVille  = null;
 
-			if (prevPixel != null) {
+        Point2D prevPixel  = null;
+        Ville3D prevVille  = null;
 
-				// Segment
-				g2d.drawLine((int) prevPixel.getX(), (int) prevPixel.getY(), (int) pixel.getX(), (int) pixel.getY());
+        for (Ville3D ville : chemin.getTableauVille3D()) {
+            GeoPosition gp = new GeoPosition(ville.getLatitude(), ville.getLongitude());
+            Point2D pixel  = map.getTileFactory().geoToPixel(gp, map.getZoom());
 
-				// Distance pour ce segment
-				double dKm = GeoUtils.distanceEntreVilles(prevVille, ville);
-				String txt = String.format("%.1f km", dKm);
+            // Mémorise le tout premier point
+            if (firstPixel == null) {
+                firstPixel = pixel;
+                firstVille = ville;
+            }
 
-				// Milieu du segment
-				int mx = (int) ((prevPixel.getX() + pixel.getX()) / 2);
-				int my = (int) ((prevPixel.getY() + pixel.getY()) / 2);
+            // Trace le segment depuis le précédent
+            if (prevPixel != null) {
+                drawSegment(g2d, prevPixel, pixel, prevVille, ville);
+            }
 
-				// Petit fond + texte
-				g2d.setFont(g2d.getFont().deriveFont(Font.BOLD, 11f));
-				FontMetrics fm = g2d.getFontMetrics();
-				int tw = fm.stringWidth(txt);
-				int th = fm.getAscent();
+            prevPixel = pixel;
+            prevVille = ville;
+        }
 
-				g2d.setColor(new Color(255, 255, 255, 200));
-				g2d.fillRoundRect(mx - tw / 2 - 3, my - th, tw + 6, th + 4, 6, 6);
+         // Fermeture du circuit
+        if (firstPixel != null && prevPixel != null && prevPixel != firstPixel) {
+            drawSegment(g2d, prevPixel, firstPixel, prevVille, firstVille);
+        }
 
-				g2d.setColor(Color.BLUE.darker());
-				g2d.drawString(txt, mx - tw / 2, my);
-			}
+         // MISE EN ÉVIDENCE DU DÉPART
+        if (firstPixel != null) {
+            int r = 8; // rayon
+            g2d.setColor(Color.RED);
+            g2d.fillOval((int) firstPixel.getX() - r, (int) firstPixel.getY() - r, 2 * r, 2 * r);
+            g2d.setColor(Color.BLACK);
+            g2d.setStroke(new BasicStroke(1.5f));
+            g2d.drawOval((int) firstPixel.getX() - r, (int) firstPixel.getY() - r, 2 * r, 2 * r);
+        }
 
-			prevPixel = pixel;
-			prevVille = ville;
-		}
-		g2d.dispose();
+        g2d.dispose();
+    }
 
-	}
+    /** Trace un segment + le texte “dKm km” au milieu */
+    private void drawSegment(Graphics2D g2d,
+                              Point2D p1, Point2D p2,
+                              Ville3D v1, Ville3D v2) {
+
+        // Segment
+        g2d.drawLine((int) p1.getX(), (int) p1.getY(),
+                     (int) p2.getX(), (int) p2.getY());
+
+        // Distance
+        double dKm = GeoUtils.distanceEntreVilles(v1, v2);
+        String txt = String.format("%.1f km", dKm);
+
+        // Milieu du segment
+        int mx = (int) ((p1.getX() + p2.getX()) / 2);
+        int my = (int) ((p1.getY() + p2.getY()) / 2);
+
+        // Petit fond blanc translucide
+        g2d.setFont(g2d.getFont().deriveFont(Font.BOLD, 11f));
+        FontMetrics fm = g2d.getFontMetrics();
+        int tw = fm.stringWidth(txt);
+        int th = fm.getAscent();
+
+        g2d.setColor(new Color(255, 255, 255, 200));
+        g2d.fillRoundRect(mx - tw / 2 - 3, my - th, tw + 6, th + 4, 6, 6);
+
+        g2d.setColor(Color.BLUE.darker());
+        g2d.drawString(txt, mx - tw / 2, my);
+    }
 }
+

@@ -20,6 +20,7 @@ import fr.sae.gui.utils.AbstractActionArrierePlan;
 import fr.sae.gui.utils.ActionArrierePlan;
 import fr.sae.gui.utils.ExecutionActionArrierePlan;
 import fr.sae.gui.worksPanels.ActionPanel;
+import fr.sae.gui.worksPanels.VillesPanel;
 import fr.sae.gui.worksPanels.utils.TableauDesDistances;
 
 public class ActionPanelListeners implements ActionListener {
@@ -53,10 +54,12 @@ public class ActionPanelListeners implements ActionListener {
 
 				if (result == JOptionPane.YES_OPTION) {
 					new PageAccueil();
+					VillesPanel.renitialiserModel();
 					parent.dispose();
 				}
 			} else {
 				new PageAccueil();
+				VillesPanel.renitialiserModel();
 				parent.dispose();
 			}
 

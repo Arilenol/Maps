@@ -131,7 +131,7 @@ public class TableauDesDistances extends JFrame {
 		}
 
 		private String[] genererColonnes() {
-			List<Ville2D> villes = listeVilles.getTableauVille2D(); 
+			List<Ville2D> villes = listeVilles.getTableauVille2D();
 			int n = villes.size();
 			String[] colonnes = new String[n + 1];
 			colonnes[0] = "Ville";
@@ -143,11 +143,14 @@ public class TableauDesDistances extends JFrame {
 			return colonnes;
 		}
 	};
-	
 
 	private JTable createDistanceTable(Object[][] donnees, String[] colonnes) {
 		JTable table = new JTable(donnees, colonnes) {
-	        @Override public boolean isCellEditable(int r, int c) { return false; }
+			@Override
+			public boolean isCellEditable(int r, int c) {
+				return false;
+			}
+
 			@Override
 			public String getToolTipText(MouseEvent e) {
 				int r = rowAtPoint(e.getPoint());
@@ -175,4 +178,3 @@ public class TableauDesDistances extends JFrame {
 	}
 
 }
-
