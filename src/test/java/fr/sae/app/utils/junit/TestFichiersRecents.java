@@ -1,4 +1,4 @@
-package fr.sae.app;
+package fr.sae.app.utils.junit;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import org.junit.Test;
+
+import fr.sae.app.FichiersRecents;
 
 public class TestFichiersRecents {
 

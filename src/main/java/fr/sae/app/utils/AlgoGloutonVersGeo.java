@@ -3,6 +3,7 @@ package fr.sae.app.utils;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.sae.app.DistanceVille;
 import fr.sae.app.GeoUtils;
 import fr.sae.app.Ville3D;
 
@@ -19,35 +20,35 @@ public class AlgoGloutonVersGeo {
      * @return tab Object[] contient le chemin à l'indice 0 et sa distance à
      *         l'indice 1
      */
-    public static Object[] FctAlgoGlouton(List<Ville3D> listePointsRecherche) {
+    public static Object[] triSelonAlgoGlouton(List<Ville3D> listePointsRecherche) {
         long t5 = System.nanoTime();
         Object[] tab = new Object[3]; // [chemin, distanceMin,tmps_exécution]
         tab[1] = Double.MAX_VALUE;
 
         for (int i = 0; i < listePointsRecherche.size(); i++) {
-            List<Ville3D> ListeLieux = new ArrayList<>(listePointsRecherche); // copie
+            List<Ville3D> listeLieux = new ArrayList<>(listePointsRecherche); // copie
             List<Ville3D> cheminTemp = new ArrayList<>();
-            double distanceTotale = 0;
+            int distanceTotale = 0;
 
-            Ville3D pointDepart = ListeLieux.get(i);
-            ListeLieux.remove(i);
+            Ville3D pointDepart = listeLieux.get(i);
+            listeLieux.remove(i);
             cheminTemp.add(pointDepart);
 
             Ville3D current = pointDepart;
 
-            while (!ListeLieux.isEmpty()) {
-                Object[] res = GeoUtils.pointPlusProche(current, ListeLieux);
-                Ville3D prochain = (Ville3D) res[0];
-                double dist = (double) res[1];
+            while (!listeLieux.isEmpty()) {
+              
+                DistanceVille pointPlusProche = GeoUtils.pointPlusProche(current, listeLieux);
+                Ville3D prochain = pointPlusProche.getVille(Ville3D.class);
 
                 cheminTemp.add(prochain);
-                distanceTotale += dist;
-                ListeLieux.remove(prochain);
+                distanceTotale += pointPlusProche.getDistance();
+                listeLieux.remove(prochain);
                 current = prochain;
             }
 
             // Retour au point de départ
-            distanceTotale += GeoUtils.convertirVers3D(current, pointDepart);
+            distanceTotale += GeoUtils.distanceEntreVilles(current, pointDepart);
             cheminTemp.add(pointDepart);
 
             if ((double) tab[1] > distanceTotale) {
@@ -58,7 +59,7 @@ public class AlgoGloutonVersGeo {
         }
 
         long t6 = System.nanoTime();
-        tab[3]=t6-t5;
+        tab[2]=t6-t5;
         return tab;
     }
 
