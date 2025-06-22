@@ -18,6 +18,7 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
@@ -230,5 +231,35 @@ public class PageTravail extends JFrame {
 	public static void setSaved(boolean saved) {
 		isSaved = saved;
 	}
+	
+	/**
+	 * Crée un panneau contenant des boutons pour manipuler le plan euclidien
+	 * @return JPanel contenant les boutons
+	 */
+	private JPanel createButtonPanel() {
+		JPanel buttonPanel = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+		buttonPanel.setBackground(new Color(240, 240, 240));
+		JButton addPointButton = new javax.swing.JButton("Ajouter Point");
+		JButton deletePointButton = new javax.swing.JButton("Supprimer Point");
+		// Marge pour plus joli :)
+		addPointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
+		deletePointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
+		
+		// Actions des boutons
+		addPointButton.addActionListener(e -> {
+			// To DO
+		});
+		
+		deletePointButton.addActionListener(e -> {
+			// TO DO
+		});
+		
+		buttonPanel.add(addPointButton);
+		buttonPanel.add(deletePointButton);
+		
+		return buttonPanel;
+	}
+
+
 
 }
