@@ -20,7 +20,7 @@ public class AlgoGloutonBiVers {
         }
 
         if(parametre.getTableauVille3D()!=null){
-            tab=AlgoGloutonVersGeo.triSelonAlgoGlouton(parametre.getTableauVille3D());
+            tab=AlgoGloutonVersGeo.triSelonAlgoGlouton((TableauVilles) parametre.getTableauVille3D());
             listeLieuxTries= (Villes) tab[0];
 
         }

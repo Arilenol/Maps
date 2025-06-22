@@ -21,6 +21,7 @@ import fr.sae.gui.ItineraireModel;
 @SuppressWarnings("serial")
 public class ResultatsPanel extends JPanel implements PropertyChangeListener {
 
+	private final JLabel algoUtilisee = new JLabel("Algo utilisé : —");
 	private final JLabel lblNbVilles = new JLabel("Nombre de villes : —");
 	private final JLabel lblDistance = new JLabel("Distance totale : —");
 	private final DefaultListModel<Ville> listModel = new DefaultListModel<>();
@@ -36,12 +37,14 @@ public class ResultatsPanel extends JPanel implements PropertyChangeListener {
 
 		// lignes de résumé
 		gbc.gridy = 0;
-		add(lblNbVilles, gbc);
+		add(algoUtilisee, gbc);
 		gbc.gridy = 1;
-		add(lblDistance, gbc);
-
-		// liste déroulante – on la met dans un JScrollPane
+		add(lblNbVilles, gbc);
 		gbc.gridy = 2;
+		add(lblDistance, gbc);
+		
+		// liste déroulante – on la met dans un JScrollPane
+		gbc.gridy = 3;
 		gbc.fill = GridBagConstraints.BOTH;
 		gbc.weightx = 1;
 		gbc.weighty = 1;
@@ -64,6 +67,7 @@ public class ResultatsPanel extends JPanel implements PropertyChangeListener {
 		TableauVilles chemin = src.getChemin();
 
 		// Mettre à jour labels 
+		algoUtilisee.setText("Algo utilsé : "+ src.getChoixAlgo());
 		lblNbVilles.setText("Nombre de villes : " + chemin.getTableauVille().size());
 		lblDistance.setText(String.format("Distance totale : %.2f km", src.getDistance()));
 
