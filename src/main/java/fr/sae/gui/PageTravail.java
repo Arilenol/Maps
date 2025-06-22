@@ -14,6 +14,7 @@ import java.awt.Insets;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.imageio.ImageIO;
@@ -333,6 +334,105 @@ public class PageTravail extends JFrame {
         });
 		
 		RanddomPointButton.addActionListener(e -> {
+			// Demander le nombre de points
+			String input = JOptionPane.showInputDialog(this, 
+					"Combien de points souhaitez-vous générer?", 
+					"Nombre de points aléatoires", 
+					JOptionPane.QUESTION_MESSAGE);
+			
+			if (input == null || input.trim().isEmpty()) {
+				return;
+			}
+			
+			int nombrePoints;
+			try {
+				nombrePoints = Integer.parseInt(input.trim());
+				if (nombrePoints <= 0) {
+					JOptionPane.showMessageDialog(this, 
+							"Veuillez entrer un nombre positif.", 
+							"Erreur de saisie", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(this, 
+						"Veuillez entrer un nombre valide.", 
+						"Erreur de saisie", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			
+			// Demander seulement les valeurs maximales
+			String xMaxStr = JOptionPane.showInputDialog(this, 
+					"Entrez la valeur maximale pour X:", 
+					"1000");
+			
+			String yMaxStr = JOptionPane.showInputDialog(this, 
+					"Entrez la valeur maximale pour Y:", 
+					"1000");
+			
+			// Convertir et valider les limites
+			try {
+				double xMin = 0; // Valeur minimale fixée à 0
+				double xMax = Double.parseDouble(xMaxStr);
+				double yMin = 0; // Valeur minimale fixée à 0
+				double yMax = Double.parseDouble(yMaxStr);
+				
+				if (xMax <= 0 || yMax <= 0) {
+					JOptionPane.showMessageDialog(this,
+							"Les valeurs maximales doivent être positives.",
+							"Erreur de saisie", JOptionPane.ERROR_MESSAGE);
+					return;
+				}
+				
+				// Créer une liste temporaire
+				ArrayList<Ville2D> listeTemporaire = new ArrayList<>();
+				if (!listeVilles.getTableauVille2D().isEmpty()) {
+					listeTemporaire.addAll(listeVilles.getTableauVille2D());
+				}
+				
+				int tailleInitiale = listeTemporaire.size();
+				
+				// Utiliser la nouvelle méthode avec limites
+				fr.sae.app.utils.CoordoneesAleatoires.CoordoneesAleatoires2DListeLimites(
+						listeTemporaire, nombrePoints, xMin, xMax, yMin, yMax);
+				
+				// Parcourir les nouveaux points générés
+				for (int i = tailleInitiale; i < listeTemporaire.size(); i++) {
+					Ville2D villeGeneree = listeTemporaire.get(i);
+					
+					Integer id;
+					if (listeVilles.getTableauVille().isEmpty()) {
+						id = 1;
+					} else {
+						id = listeVilles.getTableauVille2D().getLast().getId() + 1;
+					}
+					
+					Ville2D nouvelleVille = new Ville2D(id, villeGeneree.getX(), villeGeneree.getY());
+					
+					try {
+						listeVilles.ajouterVille(nouvelleVille);
+						VillesPanel.getModel().addElement(nouvelleVille);
+						planEuclidien.ajouterPoint(nouvelleVille);
+					} catch (Exception ex) {
+						JOptionPane.showMessageDialog(this, 
+							"Erreur lors de l'ajout du point aléatoire: " + ex.getMessage(), 
+							"Erreur", JOptionPane.ERROR_MESSAGE);
+					}
+				}
+				
+				if (!isSaved) {
+					isSaved = true;
+				}
+				
+				JOptionPane.showMessageDialog(this, 
+					nombrePoints + " point(s) aléatoire(s) ajouté(s) avec succès\n" +
+					"dans la zone X:[0," + xMax + "], Y:[0," + yMax + "]", 
+					"Ajout réussi", JOptionPane.INFORMATION_MESSAGE);
+				
+			} catch (NumberFormatException ex) {
+				JOptionPane.showMessageDialog(this,
+						"Les limites doivent être des nombres valides.",
+						"Erreur de saisie", JOptionPane.ERROR_MESSAGE);
+			}
 		});
 		
 		buttonPanel.add(addPointButton);
