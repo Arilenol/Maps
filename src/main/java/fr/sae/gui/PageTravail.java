@@ -18,6 +18,7 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
@@ -79,11 +80,19 @@ public class PageTravail extends JFrame {
 
 		// JPanel qui dépend du type de fichier qu'on utilise
 		JPanel travailPanel;
+		JPanel panelForSplit; // Nouveau panel pour le split
+		
 		if (listeVilles.getTypeCoordonnees().equals("GEO")) {
 			travailPanel = new Carte(listeVilles);
 			travailPanel.setMinimumSize(new Dimension(200, 200));
+			panelForSplit = travailPanel; // Dans ce cas, on utilise directement travailPanel
 		} else {
 			travailPanel = new PlanEuclidien(listeVilles);
+			JPanel buttonPanel = createButtonPanel();
+			JPanel containerPanel = new JPanel(new BorderLayout());
+			containerPanel.add(buttonPanel, BorderLayout.NORTH);
+			containerPanel.add(travailPanel, BorderLayout.CENTER);
+			panelForSplit = containerPanel;
 		}
 
 		villesPanel.getListe().addListSelectionListener(nom -> {
@@ -98,7 +107,7 @@ public class PageTravail extends JFrame {
 		resultatsPanel.setSize(new Dimension(200, 200));
 
 		// Split vertical : Carte en haut, résultats en bas
-		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, travailPanel, resultatsPanel);
+		JSplitPane splitVertical = new JSplitPane(JSplitPane.VERTICAL_SPLIT, panelForSplit, resultatsPanel);
 
 		// 60% pour la carte
 		splitVertical.setResizeWeight(0.6);
@@ -232,7 +241,35 @@ public class PageTravail extends JFrame {
 	public static void setSaved(boolean saved) {
 		isSaved = saved;
 	}
+	
+	/**
+	 * Crée un panneau contenant des boutons pour manipuler le plan euclidien
+	 * @return JPanel contenant les boutons
+	 */
+	private JPanel createButtonPanel() {
+		JPanel buttonPanel = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+		buttonPanel.setBackground(new Color(240, 240, 240));
+		JButton addPointButton = new javax.swing.JButton("Ajouter Point");
+		JButton deletePointButton = new javax.swing.JButton("Supprimer Point");
+		// Marge pour plus joli :)
+		addPointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
+		deletePointButton.setMargin(new java.awt.Insets(5, 10, 5, 10));
+		
+		// Actions des boutons
+		addPointButton.addActionListener(e -> {
+			// To DO
+		});
+		
+		deletePointButton.addActionListener(e -> {
+			// TO DO
+		});
+		
+		buttonPanel.add(addPointButton);
+		buttonPanel.add(deletePointButton);
+		
+		return buttonPanel;
+	}
 
-	
-	
+
+
 }
