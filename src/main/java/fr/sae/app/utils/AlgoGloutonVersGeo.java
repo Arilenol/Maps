@@ -24,7 +24,7 @@ public class AlgoGloutonVersGeo {
     public static Object[] triSelonAlgoGlouton(TableauVilles tableauVilles) {
         long t5 = System.nanoTime();
         Object[] tab = new Object[3]; // [chemin, distanceMin,tmps_exécution]
-        tab[1] = Double.MAX_VALUE;
+        tab[1] = Integer.MAX_VALUE;
 
         for (int i = 0; i < tableauVilles.getTableauVille().size(); i++) {
             List<Ville3D> listeLieux = new ArrayList<>(tableauVilles.getTableauVille3D()); // copie
@@ -52,9 +52,9 @@ public class AlgoGloutonVersGeo {
             distanceTotale += GeoUtils.distanceEntreVilles(current, pointDepart);
             cheminTemp.add(pointDepart);
 
-            if ((double) tab[1] > distanceTotale) {
+            if ((int) tab[1] > distanceTotale) {
                 tab[0] = cheminTemp;
-                tab[1] = Math.round(distanceTotale * 100.0) / 100.0;
+                tab[1] = distanceTotale;
 
             }
         }
