@@ -10,7 +10,7 @@ package fr.sae.app;
         int longitude_max;
         int longitude_min;
 
-        public Region(String nom, int lt_min, int lt_max, int lg_min, int lg_max) {
+        public Region(String nom, int lt_max, int lt_min, int lg_min, int lg_max) {
             nom_region = nom;
             latitude_max = lt_max;
             latitude_min = lt_min;
