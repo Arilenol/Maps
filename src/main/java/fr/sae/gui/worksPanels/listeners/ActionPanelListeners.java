@@ -14,7 +14,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville3D;
 import fr.sae.app.Villes;
-import fr.sae.app.utils.AlgoGloutonVersGeo;
+import fr.sae.app.utils.AlgoGloutonUniversel;
 import fr.sae.app.utils.AlgoInsert;
 import fr.sae.app.utils.AlgoRandomCircuit;
 import fr.sae.app.utils.GenerationFichier;
@@ -122,15 +122,8 @@ public class ActionPanelListeners implements ActionListener {
 		}
 
 		private ResultatItineraire lancerGlouton() {
-			Object[] tab = AlgoGloutonVersGeo.triSelonAlgoGlouton(monPanneau.getListeVilles());
-			@SuppressWarnings("unchecked")
-			List<Ville3D> chemin = (List<Ville3D>) tab[0];
-			int distance = (int) (tab[1]);
-			Villes circuit = new Villes();
-			chemin.forEach(ville -> circuit.getVilles().add(ville)
-
-			);
-			return new ResultatItineraire("Glouton", circuit, distance);
+		AlgoGloutonUniversel algo = new AlgoGloutonUniversel(monPanneau.getListeVilles());
+		return new ResultatItineraire("Glouton",algo.getCircuit(), algo.getDistanceTotale());
 		}
 
 		private ResultatItineraire lancerRandom() {
