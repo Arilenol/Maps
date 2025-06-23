@@ -18,7 +18,7 @@ public class TestPageTravail {
 		try {
 			SwingUtilities.invokeAndWait(() -> {
 				TableauVilles tab = new TableauVilles();
-				tab.setTypeCoordonnees("EUC");
+				tab.setTypeCoordonnees("EUC_2D");
 				PageTravail fenetre = new PageTravail(tab);
 
 				assertEquals("Carte", fenetre.getTitle());
