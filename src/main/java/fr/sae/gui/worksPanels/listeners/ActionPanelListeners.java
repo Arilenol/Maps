@@ -2,6 +2,7 @@ package fr.sae.gui.worksPanels.listeners;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +17,7 @@ import fr.sae.app.Villes;
 import fr.sae.app.utils.AlgoGloutonVersGeo;
 import fr.sae.app.utils.AlgoInsert;
 import fr.sae.app.utils.AlgoRandomCircuit;
+import fr.sae.app.utils.GenerationFichier;
 import fr.sae.gui.ItineraireModel;
 import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
@@ -23,7 +25,8 @@ import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.dialogs.ChoixAlgoDialog;
 import fr.sae.gui.dialogs.ChoixAlgoDialog.Algo;
 import fr.sae.gui.dialogs.ComparerAlgorithmes;
-import fr.sae.gui.dialogs.Enregistrer;
+import fr.sae.gui.dialogs.EnregistrerDialog;
+import fr.sae.gui.dialogs.EnregistrerDialog.TypeEnregistrement;
 import fr.sae.gui.utils.AbstractActionArrierePlan;
 import fr.sae.gui.utils.ActionArrierePlan;
 import fr.sae.gui.utils.ExecutionActionArrierePlan;
@@ -38,6 +41,7 @@ public class ActionPanelListeners implements ActionListener {
 	private ExecutionActionArrierePlan execAlgo = new ExecutionActionArrierePlan();
 	private ItineraireModel model;
 	private Algo choix;
+	private TypeEnregistrement typeEnregistrement;
 
 	public ActionPanelListeners(ActionPanel panneau, PlanItineraire plan, ItineraireModel m) {
 		this.model = m;
@@ -80,36 +84,41 @@ public class ActionPanelListeners implements ActionListener {
 			this.choix = dlg.getChoix();
 			this.execAlgo.execution(actionAlgo);
 		} else if (source == this.monPanneau.getEnregistrer()) {
-			new Enregistrer(parent);
+			EnregistrerDialog enregistre = new EnregistrerDialog(parent);
+			enregistre.setVisible(true);
+			typeEnregistrement = enregistre.getChoix();
+			String chemin = enregistre.getChemin().getText();
+			try {
+				GenerationFichier.enregistrerFichier(chemin, this.monPanneau.getListeVilles(), typeEnregistrement.toString());
+			} catch (IOException e1) {
+				e1.printStackTrace();
+			}
 		} else if (source == this.monPanneau.getDistance()) {
 			new TableauDesDistances(this.monPanneau.getListeVilles());
 		}
 
 	}
 
-	public record ResultatItineraire(String AlgoUtilisee,Villes circuit, double distance) {
+	public record ResultatItineraire(String AlgoUtilisee, Villes circuit, double distance) {
 	}
 
-	// A REVOIR IMPERATIVEMENT ICI
-	
 	private ActionArrierePlan<ResultatItineraire> actionAlgo = new AbstractActionArrierePlan<>() {
 		@Override
 		public ResultatItineraire actionEnArrierePlan() {
-		    if (choix == null) {
-		        return null;
-		    }
-		    return switch (choix) {
-		        case INSERTION -> lancerInsertion();
-		        case GLOUTON -> lancerGlouton();
-		        case RANDOM -> lancerRandom();
-		        default -> null;
-		    };
+			if (choix == null) {
+				return null;
+			}
+			return switch (choix) {
+			case INSERTION -> lancerInsertion();
+			case GLOUTON -> lancerGlouton();
+			case RANDOM -> lancerRandom();
+			default -> null;
+			};
 		}
-	
 
 		private ResultatItineraire lancerInsertion() {
 			AlgoInsert algo = new AlgoInsert(monPanneau.getListeVilles());
-			return new ResultatItineraire("Insertion",algo.getCircuit(), algo.getDistanceTotale());
+			return new ResultatItineraire("Insertion", algo.getCircuit(), algo.getDistanceTotale());
 		}
 
 		private ResultatItineraire lancerGlouton() {
@@ -121,7 +130,7 @@ public class ActionPanelListeners implements ActionListener {
 			chemin.forEach(ville -> circuit.getVilles().add(ville)
 
 			);
-			return new ResultatItineraire("Glouton",circuit, distance);
+			return new ResultatItineraire("Glouton", circuit, distance);
 		}
 
 		private ResultatItineraire lancerRandom() {
@@ -134,7 +143,7 @@ public class ActionPanelListeners implements ActionListener {
 			for (Ville v : chemin) {
 				circuit.ajouterVille(v);
 			}
-			return new ResultatItineraire("Random",circuit, distance);
+			return new ResultatItineraire("Random", circuit, distance);
 		}
 
 		/**
@@ -142,8 +151,8 @@ public class ActionPanelListeners implements ActionListener {
 		 */
 		@Override
 		public void retourAction(ResultatItineraire res) {
-			if (res!=null) {
-				notifierVilles(res.AlgoUtilisee,res.circuit(), res.distance());
+			if (res != null) {
+				notifierVilles(res.AlgoUtilisee, res.circuit(), res.distance());
 			}
 		}
 
@@ -153,7 +162,7 @@ public class ActionPanelListeners implements ActionListener {
 			// Mise à jour graphique
 			monItin.tracerItineraire(tab);
 			// Mise à jour du modèle
-			model.setResultat(choix,tab, distance);
+			model.setResultat(choix, tab, distance);
 			// Marquer la page comme enregistrée
 			PageTravail.setSaved(true);
 		}
