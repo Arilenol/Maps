@@ -39,13 +39,13 @@ public class FenetreRegionDialog extends JDialog {
     private void creerRegions() {
         liste.add(new Region("Lyon", 4569, 4580, 479, 490));
         liste.add(new Region("Paris", 4864, 4889, 214, 243));
-        liste.add(new Region("France", 4240, 5120, -52, 600));
-        liste.add(new Region("Europe", 3625, 5600, -1000, 2600));
-        liste.add(new Region("Asie", 1500, 6800, 4400,18000));
-        liste.add(new Region("Afrique", -3500, 3000, -1400, 3100));
-        liste.add(new Region("Océanie", -4700, 500, 9200, 14700));
-        liste.add(new Region("Amérique du Nord", 1400, 8000, -14500, -2400));
-        liste.add(new Region("Amérique du Sud", -5100, 900, -7700, -4000));
+        liste.add(new Region("France", 4240, 5120, -52, 86));
+        liste.add(new Region("Europe", 3500, 7200, -250, 800));
+        liste.add(new Region("Asie", 1000, 8100, 600, 1500));
+        liste.add(new Region("Afrique", -350, 3800, -200, 520));
+        liste.add(new Region("Océanie", -450, 1000, 1100, 1800));
+        liste.add(new Region("Amérique du Nord", 1000, 7300, -1700, -500));
+        liste.add(new Region("Amérique du Sud", -600, 1200, -850, -300));
         liste.add(new Region("Ajouter une région personnalisée...", 0, 0, 0, 0));
     }
 
