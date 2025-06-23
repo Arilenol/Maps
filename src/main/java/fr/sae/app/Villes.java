@@ -29,4 +29,12 @@ public class Villes {
     public void ajouterVille(Ville ville) {
         this.listVilles.add(ville);
     }
+
+	public void addAll(TableauVilles parametre){
+		this.listVilles.addAll(parametre.getTableauVille());
+	}
+
+	public Ville get(int i){
+		return this.listVilles.get(i); 
+	}
 }

@@ -13,7 +13,7 @@ public class AlgoGloutonUniversel {
     private static final String DESCRIPTION_ALGO =
             "Algorithme Glouton : avec %s villes pour une distance totale de %s et un temps d'exécution de %s ms";
 
-    private final List<Ville> villes = new ArrayList<>();
+    private final Villes villes = new Villes();
     private List<Ville> meilleurChemin;
     private double distanceTotale;
     private long tempsExecution;
@@ -24,7 +24,7 @@ public class AlgoGloutonUniversel {
      * @param tableauVilles Le tableau de villes à traiter.
      */
     public AlgoGloutonUniversel(TableauVilles tableauVilles) {
-        villes.addAll(tableauVilles.getTableauVille());
+        villes.addAll(tableauVilles);
 
         if (villes.isEmpty()) {
             meilleurChemin = new ArrayList<>();
@@ -58,7 +58,7 @@ public class AlgoGloutonUniversel {
 
         for (int i = 0; i < villes.size(); i++) {
             List<Ville2D> aVisiter = new ArrayList<>();
-            for (Ville v : villes) aVisiter.add((Ville2D) v);
+            for (Ville v : villes.getVilles()) aVisiter.add((Ville2D) v);
 
             List<Ville> chemin = new ArrayList<>();
             Ville2D depart = (Ville2D) aVisiter.remove(i);
@@ -95,7 +95,7 @@ public class AlgoGloutonUniversel {
 
         for (int i = 0; i < villes.size(); i++) {
             List<Ville3D> aVisiter = new ArrayList<>();
-            for (Ville v : villes) aVisiter.add((Ville3D) v);
+            for (Ville v : villes.getVilles()) aVisiter.add((Ville3D) v);
 
             List<Ville> chemin = new ArrayList<>();
             Ville3D depart = aVisiter.remove(i);
