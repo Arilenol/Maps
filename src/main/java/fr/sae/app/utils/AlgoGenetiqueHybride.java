@@ -22,11 +22,15 @@ import fr.sae.app.Ville3D;
 import fr.sae.app.Villes;
 
 /**
- * Algorithme génétique hybride avec optimisation 2-opt pour résoudre le
- * problème du voyageur de commerce.
+ * Algorithme génétique hybride: 
+ *  Combine un algorithme génétique classique avec l'algorithme de 2-opt
+ * et un traitement parallèle pour améliorer les performances.
+ * Supporte les coordonnées 2D (euclidiennes) et 3D (géographiques).
+ * Les paramètres s'ajustent en fonction du nombre de villes.
+ *
  */
 public class AlgoGenetiqueHybride {
-    
+
     private static final Logger LOGGER = Logger.getLogger(AlgoGenetiqueHybride.class.getName());
     private static final int TAILLE_POPULATION_BASE = 50;
     private static final int NOMBRE_GENERATIONS_BASE = 100;
@@ -37,7 +41,6 @@ public class AlgoGenetiqueHybride {
     private static final boolean UTILISER_PARALLELE = true;
     private static final double EPSILON = 1e-10;
     private static final int NOMBRE_THREADS = Runtime.getRuntime().availableProcessors();
-    
     private final List<Ville> villes;
     private final boolean estVille2D;
     private final Random random;
@@ -51,8 +54,7 @@ public class AlgoGenetiqueHybride {
     private int nombreGenerations;
     
     /**
-     * Initialise l'algorithme génétique hybride avec un tableau de villes.
-     *
+     * Initialise et exécute l'algorithme avec le tableau de villes donné.
      * @param tableauVilles Le tableau contenant les villes à visiter
      * @throws IllegalArgumentException si le tableau de villes est null
      */
@@ -82,6 +84,9 @@ public class AlgoGenetiqueHybride {
         this.tempsExecution = fin - debut;
     }
     
+    /**
+     * Ajuste la taille de population et le nombre de générations selon le nombre de villes
+     */
     private void ajusterParametres() {
         int nbVilles = villes.size();
         
@@ -100,6 +105,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Calcule toutes les distances entre paires de villes et les stocke en matrice
+     */
     private void initialiserMatriceDistances() {
         int nbVilles = villes.size();
         matriceDistances = new double[nbVilles][nbVilles];
@@ -111,6 +119,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Version parallèle du calcul de matrice (pour > 100 villes)
+     */
     private void initialiserMatriceDistancesParallele(int nbVilles) {
         try (ExecutorService executor = Executors.newFixedThreadPool(NOMBRE_THREADS)) {
             List<Future<?>> futures = new ArrayList<>();
@@ -147,6 +158,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Version séquentielle du calcul de matrice (pour ≤ 100 villes)
+     */
     private void initialiserMatriceDistancesSequentiel(int nbVilles) {
         for (int i = 0; i < nbVilles; i++) {
             for (int j = i; j < nbVilles; j++) {
@@ -161,14 +175,25 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Calcule la distance entre deux villes selon leur type (2D ou 3D)
+     */
     private double calculerDistance(Ville ville1, Ville ville2) {
-        if (estVille2D) {
-            return EucUtils.distanceEntreDeuxPoints((Ville2D) ville1, (Ville2D) ville2);
-        } else {
-            return GeoUtils.distanceEntreVilles((Ville3D) ville1, (Ville3D) ville2);
+        try {
+            if (estVille2D) {
+                return EucUtils.distanceEntreDeuxPoints((Ville2D) ville1, (Ville2D) ville2);
+            } else {
+                return GeoUtils.distanceEntreVilles((Ville3D) ville1, (Ville3D) ville2);
+            }
+        } catch (ClassCastException e) {
+            LOGGER.log(Level.SEVERE, "Type de ville incohérent", e);
+            throw new IllegalStateException("Types de villes mélangés dans le tableau", e);
         }
     }
     
+    /**
+     * Crée la population initiale avec un circuit PPV optimisé et des circuits aléatoires
+     */
     private void initialiserPopulation() {
         int nbVilles = villes.size();
         population = new ArrayList<>(taillePopulation);
@@ -197,6 +222,9 @@ public class AlgoGenetiqueHybride {
         return longueur > EPSILON ? 1.0 / longueur : 1.0 / EPSILON;
     }
     
+    /**
+     * Remplit le reste de la population avec des circuits aléatoires
+     */
     private void initialiserPopulationRestante(int nbVilles) {
         for (int i = 1; i < taillePopulation; i++) {
             List<Integer> circuit = new ArrayList<>(nbVilles);
@@ -222,6 +250,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Construit un circuit avec l'heuristique du Plus Proche Voisin
+     */
     private List<Integer> construirePPV() {
         int nbVilles = villes.size();
         List<Integer> circuit = new ArrayList<>(nbVilles);
@@ -241,7 +272,14 @@ public class AlgoGenetiqueHybride {
         return circuit;
     }
     
+    /**
+     * Trouve l'index de la ville non visitée la plus proche
+     */
     private int trouverVillePlusProche(int villeActuelle, boolean[] visite) {
+        if (villeActuelle < 0 || villeActuelle >= visite.length) {
+            throw new IllegalArgumentException("Index de ville invalide: " + villeActuelle);
+        }
+        
         int meilleureSuivante = -1;
         double meilleureDistance = Double.MAX_VALUE;
         
@@ -255,9 +293,16 @@ public class AlgoGenetiqueHybride {
             }
         }
         
+        if (meilleureSuivante == -1) {
+            throw new IllegalStateException("Aucune ville non visitée trouvée");
+        }
+        
         return meilleureSuivante;
     }
     
+    /**
+     * Point d'entrée principal de l'algorithme génétique
+     */
     private void executer() {
         if (UTILISER_PARALLELE && villes.size() > 50) {
             executerParallele();
@@ -268,6 +313,9 @@ public class AlgoGenetiqueHybride {
         appliquer2Opt(meilleurCircuit);
     }
     
+    /**
+     * Version séquentielle de l'algorithme génétique
+     */
     private void executerSequentiel() {
         for (int generation = 0; generation < nombreGenerations; generation++) {
             List<List<Integer>> nouvellePopulation = creerNouvellePopulation(generation);
@@ -276,6 +324,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Crée une nouvelle génération par sélection, croisement et mutation
+     */
     private List<List<Integer>> creerNouvellePopulation(int generation) {
         List<List<Integer>> nouvellePopulation = new ArrayList<>(taillePopulation);
         
@@ -301,6 +352,9 @@ public class AlgoGenetiqueHybride {
         return nouvellePopulation;
     }
     
+    /**
+     * Applique le croisement OX ou copie le parent selon le taux de croisement
+     */
     private List<Integer> creerEnfant(List<Integer> parent1, List<Integer> parent2) {
         if (random.nextDouble() < TAUX_CROISEMENT) {
             return croisementOX(parent1, parent2);
@@ -309,6 +363,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Calcule la fitness de tous les circuits et met à jour le meilleur
+     */
     private void evaluerPopulation() {
         for (int i = 0; i < taillePopulation; i++) {
             double longueur = calculerLongueurCircuit(population.get(i));
@@ -321,6 +378,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Version parallèle de l'algorithme génétique (pour > 50 villes)
+     */
     private void executerParallele() {
         try (ExecutorService executor = Executors.newFixedThreadPool(NOMBRE_THREADS)) {
             for (int generation = 0; generation < nombreGenerations; generation++) {
@@ -332,6 +392,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Exécute une génération complète en parallèle
+     */
     private void executerGenerationParallele(ExecutorService executor, int generation) {
         try {
             final CopyOnWriteArrayList<List<Integer>> nouvellePopulation = new CopyOnWriteArrayList<>();
@@ -355,6 +418,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Crée les nouveaux individus en parallèle
+     */
     private List<Future<?>> creerNouvellePopulationParallele(ExecutorService executor, 
             final List<List<Integer>> nouvellePopulation, int generation) {
         List<Future<?>> futures = new ArrayList<>();
@@ -387,7 +453,7 @@ public class AlgoGenetiqueHybride {
     }
     
     /**
-     * Met à jour le meilleur circuit trouvé en fonction des valeurs de fitness actuelles.
+     * Met à jour le meilleur circuit trouvé.
      */
     private void mettreAJourMeilleurCircuit() {
         for (int i = 0; i < taillePopulation; i++) {
@@ -398,6 +464,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Sélectionne un parent par tournoi (compare 3 individus aléatoires)
+     */
     private List<Integer> selectionTournoi() {
         int meilleurIndex = random.nextInt(taillePopulation);
         double meilleureFitnessTournoi = fitness[meilleurIndex];
@@ -413,6 +482,9 @@ public class AlgoGenetiqueHybride {
         return new ArrayList<>(population.get(meilleurIndex));
     }
     
+    /**
+     * Effectue le croisement OX (Order Crossover) entre deux parents
+     */
     private List<Integer> croisementOX(List<Integer> parent1, List<Integer> parent2) {
         int n = parent1.size();
         List<Integer> enfant = new ArrayList<>(n);
@@ -438,6 +510,9 @@ public class AlgoGenetiqueHybride {
         return enfant;
     }
     
+    /**
+     * Complète l'enfant avec les villes restantes du parent2 dans l'ordre
+     */
     private void completerEnfantAvecParent2(List<Integer> enfant, List<Integer> parent2, int point1, int point2) {
         int n = enfant.size();
         
@@ -462,6 +537,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Applique une mutation par échange de deux villes aléatoires
+     */
     private void muter(List<Integer> circuit) {
         int i = random.nextInt(circuit.size());
         int j = random.nextInt(circuit.size());
@@ -479,10 +557,16 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Applique l'optimisation 2-opt sans limite d'itérations
+     */
     private void appliquer2Opt(List<Integer> circuit) {
         appliquer2OptLimite(circuit, MAX_ITERATIONS_2OPT);
     }
     
+    /**
+     * Applique l'optimisation 2-opt avec limite d'itérations
+     */
     private void appliquer2OptLimite(List<Integer> circuit, int maxIterations) {
         boolean amelioration = true;
         int iterations = 0;
@@ -493,6 +577,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Cherche et applique la première amélioration 2-opt trouvée
+     */
     private boolean rechercherEtAppliquerAmelioration(List<Integer> circuit) {
         int circuitSize = circuit.size();
         
@@ -514,6 +601,9 @@ public class AlgoGenetiqueHybride {
         return false;
     }
     
+    /**
+     * Calcule le gain/perte d'un mouvement 2-opt sans l'appliquer
+     */
     private double calculerDelta2Opt(List<Integer> circuit, int i, int j) {
         int n = circuit.size();
         int i1 = circuit.get(i);
@@ -527,6 +617,9 @@ public class AlgoGenetiqueHybride {
         return longueurApres - longueurAvant;
     }
     
+    /**
+     * Inverse l'ordre des villes entre deux positions
+     */
     private void inverserSegment(List<Integer> circuit, int start, int end) {
         while (start < end) {
             int temp = circuit.get(start);
@@ -537,6 +630,9 @@ public class AlgoGenetiqueHybride {
         }
     }
     
+    /**
+     * Calcule la longueur totale d'un circuit (somme des distances)
+     */
     private double calculerLongueurCircuit(List<Integer> circuit) {
         double longueur = 0;
         
@@ -550,9 +646,9 @@ public class AlgoGenetiqueHybride {
     }
     
     /**
-     * Retourne le circuit trouvé comme une liste de villes.
-     *
-     * @return Une liste de villes représentant le meilleur circuit trouvé
+     * Retourne le circuit optimal trouvé.
+     * 
+     * @return Le circuit complet avec retour au point de départ
      */
     public Villes getCircuit() {
         if (meilleurCircuit == null || meilleurCircuit.isEmpty()) {
@@ -573,9 +669,9 @@ public class AlgoGenetiqueHybride {
     }
     
     /**
-     * Retourne la distance totale du meilleur circuit trouvé.
-     *
-     * @return La distance totale du circuit ou 0 si aucun circuit n'a été trouvé
+     * Retourne la distance totale du circuit optimal.
+     * 
+     * @return La distance totale (km pour 3D, unités arbitraires pour 2D)
      */
     public double getDistanceTotale() {
         if (meilleurCircuit == null || meilleurCircuit.isEmpty()) {
@@ -585,17 +681,17 @@ public class AlgoGenetiqueHybride {
     }
     
     /**
-     * Retourne le temps d'exécution en millisecondes.
-     *
-     * @return Le temps d'exécution en millisecondes
+     * Retourne le temps d'exécution de l'algorithme.
+     * 
+     * @return Le temps en millisecondes
      */
     public long getTempsExecution() {
         return tempsExecution;
     }
     
     /**
-     * Retourne le nombre de villes dans le circuit.
-     *
+     * Retourne le nombre de villes du problème.
+     * 
      * @return Le nombre de villes
      */
     public int getNombreVilles() {
@@ -609,7 +705,7 @@ public class AlgoGenetiqueHybride {
     }
     
     /**
-     * Évalue la population en parallèle
+     * Évalue la population en parallèle (Principe de l'algorithme génétique).
      */
     private void evaluerPopulationParallele(ExecutorService executor) {
         double[] nouvelleFitness = new double[taillePopulation];
