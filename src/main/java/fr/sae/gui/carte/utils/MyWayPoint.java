@@ -1,6 +1,5 @@
 package fr.sae.gui.carte.utils;
 
-
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
@@ -13,7 +12,7 @@ public class MyWayPoint extends DefaultWaypoint {
 	private String name;
 	private JButton bouton;
 
-	public MyWayPoint(String name, GeoPosition geo,  Consumer<MyWayPoint> reference) {
+	public MyWayPoint(String name, GeoPosition geo, Consumer<MyWayPoint> reference) {
 		super(geo);
 		this.name = name;
 		this.initButton();

@@ -16,7 +16,7 @@ public interface PlanItineraire {
 	 *
 	 * @param chemin un objet {@link TableauVilles} contenant la liste ordonnée 
 	 *               des villes à tracer dans l'itinéraire. Chaque ville doit 
-	 *               contenir ses coordonnées 2D (x, y).
+	 *               contenir ses coordonnées (x/latitude, y/longitude).
 	 */
 	void tracerItineraire(TableauVilles chemin);
 }

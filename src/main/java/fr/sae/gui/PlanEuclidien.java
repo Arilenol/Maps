@@ -36,8 +36,9 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 
 	private transient TableauVilles tab;
 	private XYSeries series;
-	private XYSeriesCollection dataset; // Ajout de l'attribut dataset
-	private static final String ACTION_1 = "Route";
+	private static final String ROUTE = "Route";
+	private static final String TITRE = "Villes reliées";
+	private static final String NOMDATA = "Sélection";
 
 	public PlanEuclidien(TableauVilles tabDeVilles) {
 		this.tab = tabDeVilles;
@@ -47,14 +48,15 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 	}
 
 	private void initComposants() {
+		XYSeriesCollection dataset;
 		this.setLayout(new BorderLayout());
 
-		this.series = new XYSeries("Villes reliées");
+		this.series = new XYSeries(TITRE);
 
 		// Ajout des points
 		tab.getTableauVille2D().forEach(ville -> series.add(ville.getX(), ville.getY()));
 
-		this.dataset = new XYSeriesCollection(); // Initialisation de l'attribut dataset
+		dataset = new XYSeriesCollection(); // Initialisation de l'attribut dataset
 		dataset.addSeries(series);
 
 		JFreeChart chart = ChartFactory.createXYLineChart("Vos évènements", // titre
@@ -130,29 +132,27 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 			}
 		});
 		// Pour avoir les informations à la volée
-		panel.setDisplayToolTips(true);
 		this.add(panel, BorderLayout.CENTER);
 	}
 
 	public void pointSelectionnee(Integer id) {
 		// Trouver la ville correspondante dans la liste
-		Optional<Ville2D> optVille = tab.getTableauVille2D().stream()
-				.filter(v -> v.getId().equals(id))
-				.findFirst();
+		Optional<Ville2D> optVille = tab.getTableauVille2D().stream().filter(v -> v.getId().equals(id)).findFirst();
 
 		if (optVille.isEmpty()) {
-			return; // Silencieusement ignorer si la ville n'existe pas
+			// Silencieusement ignorer si la ville n'existe pas
+			return;
 		}
 
 		Ville2D ville = optVille.get();
-		
+
 		// Récupérer le ChartPanel et le XYPlot
 		ChartPanel chartPanel = (ChartPanel) getComponent(0);
 		XYPlot plot = (XYPlot) chartPanel.getChart().getPlot();
 		XYSeriesCollection datasetActuel = (XYSeriesCollection) plot.getDataset();
-		
+
 		// Supprimer l'ancienne série "Sélection" si elle existe
-		int indexSerieSelection = datasetActuel.getSeriesIndex("Sélection");
+		int indexSerieSelection = datasetActuel.getSeriesIndex(NOMDATA);
 		if (indexSerieSelection >= 0) {
 			datasetActuel.removeSeries(indexSerieSelection);
 		}
@@ -164,12 +164,12 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		XYLineAndShapeRenderer renderer = (XYLineAndShapeRenderer) plot.getRenderer();
 
 		// Créer une nouvelle série pour le point sélectionné
-		XYSeries highlighted = new XYSeries("Sélection");
+		XYSeries highlighted = new XYSeries(NOMDATA);
 		highlighted.add(ville.getX(), ville.getY());
 		datasetActuel.addSeries(highlighted);
 
 		// Activer la série avec une forme différente et une couleur visible
-		int nouvelIndexSelection = datasetActuel.getSeriesIndex("Sélection");
+		int nouvelIndexSelection = datasetActuel.getSeriesIndex(NOMDATA);
 		renderer.setSeriesShape(nouvelIndexSelection, formeSpeciale);
 		renderer.setSeriesPaint(nouvelIndexSelection, Color.RED);
 		renderer.setSeriesShapesVisible(nouvelIndexSelection, true);
@@ -188,7 +188,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		XYLineAndShapeRenderer renderer = (XYLineAndShapeRenderer) plot.getRenderer();
 
 		// Nettoyer l’ancien itinéraire s’il existe (nom de série = "Route")
-		int idxAncienne = dataset.getSeriesIndex(ACTION_1);
+		int idxAncienne = dataset.getSeriesIndex(ROUTE);
 		if (idxAncienne >= 0) {
 			dataset.removeSeries(idxAncienne);
 		}
@@ -197,7 +197,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		plot.clearAnnotations();
 
 		// Construire la nouvelle série "Route"
-		XYSeries route = new XYSeries(ACTION_1, false, true);
+		XYSeries route = new XYSeries(ROUTE, false, true);
 		chemin.getTableauVille2D().forEach(v -> route.add(v.getX(), v.getY()));
 
 		// Petite sécurité : au moins deux points pour tracer une ligne
@@ -207,7 +207,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		}
 
 		dataset.addSeries(route);
-		int newIndex = dataset.getSeriesIndex(ACTION_1);
+		int newIndex = dataset.getSeriesIndex(ROUTE);
 
 		// Personnaliser l’apparence de cette série
 		renderer.setSeriesLinesVisible(newIndex, true);
@@ -244,48 +244,30 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 		}
 	}
 
-	public void EnleverPointEuc(int id) {
+	public void enleverPointEuc(int id) {
 		ChartPanel chartPanel = (ChartPanel) getComponent(0);
 		XYPlot plot = (XYPlot) chartPanel.getChart().getPlot();
 
 		XYSeriesCollection datasetActuel = (XYSeriesCollection) plot.getDataset();
 
-		Optional<Ville2D> optVille = tab.getTableauVille2D().stream()
-				.filter(v -> v.getId() == id)
-				.findFirst();
-		
+		Optional<Ville2D> optVille = tab.getTableauVille2D().stream().filter(v -> v.getId() == id).findFirst();
+
 		if (!optVille.isPresent()) {
-			XYSeries nouvelleSerieVilles = new XYSeries("Villes reliées");
+			XYSeries nouvelleSerieVilles = new XYSeries(TITRE);
 
 			for (Ville2D ville : tab.getTableauVille2D()) {
 				nouvelleSerieVilles.add(ville.getX(), ville.getY());
 			}
-			int indexVillesReliees = datasetActuel.getSeriesIndex("Villes reliées");
+			int indexVillesReliees = datasetActuel.getSeriesIndex(TITRE);
 			if (indexVillesReliees >= 0) {
 				datasetActuel.removeSeries(indexVillesReliees);
 				datasetActuel.addSeries(nouvelleSerieVilles);
 			}
 			this.series = nouvelleSerieVilles;
 		} else {
-			Ville2D ville = optVille.get();
-			XYSeries serieVillesReliees = null;
-			int indexSerieVillesReliees = datasetActuel.getSeriesIndex("Villes reliées");
-			if (indexSerieVillesReliees >= 0) {
-				serieVillesReliees = datasetActuel.getSeries(indexSerieVillesReliees);
-				
-				// Chercher et supprimer le point correspondant
-				for (int i = 0; i < serieVillesReliees.getItemCount(); i++) {
-					double x = serieVillesReliees.getX(i).doubleValue();
-					double y = serieVillesReliees.getY(i).doubleValue();
-					
-					if (Math.abs(x - ville.getX()) < 0.001 && Math.abs(y - ville.getY()) < 0.001) {
-						serieVillesReliees.remove(i);
-						break;
-					}
-				}
-			}
+			cherchePointASuppr(datasetActuel, optVille);
 		}
-		int indexSerieSelection = datasetActuel.getSeriesIndex("Sélection");
+		int indexSerieSelection = datasetActuel.getSeriesIndex(NOMDATA);
 		if (indexSerieSelection >= 0) {
 			datasetActuel.removeSeries(indexSerieSelection);
 		}
@@ -294,13 +276,38 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 	}
 
 	/**
+	 * @param datasetActuel
+	 * @param optVille
+	 */
+	private void cherchePointASuppr(XYSeriesCollection datasetActuel, Optional<Ville2D> optVille) {
+		Ville2D ville = optVille.get();
+		XYSeries serieVillesReliees = null;
+		int indexSerieVillesReliees = datasetActuel.getSeriesIndex(TITRE);
+		if (indexSerieVillesReliees >= 0) {
+			serieVillesReliees = datasetActuel.getSeries(indexSerieVillesReliees);
+
+			// Chercher et supprimer le point correspondant
+			for (int i = 0; i < serieVillesReliees.getItemCount(); i++) {
+				double x = serieVillesReliees.getX(i).doubleValue();
+				double y = serieVillesReliees.getY(i).doubleValue();
+
+				if (Math.abs(x - ville.getX()) < 0.001 && Math.abs(y - ville.getY()) < 0.001) {
+					serieVillesReliees.remove(i);
+					break;
+				}
+			}
+		}
+	}
+
+	/**
 	 * Ajoute un point au plan euclidien
+	 * 
 	 * @param ville La ville à ajouter
 	 */
 	public void ajouterPoint(Ville2D ville) {
 		// Ajouter le point à la série principale
 		series.add(ville.getX(), ville.getY());
-		
+
 		// Rafraîchir l'affichage
 		ChartPanel chartPanel = (ChartPanel) getComponent(0);
 		chartPanel.repaint();

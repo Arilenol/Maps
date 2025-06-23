@@ -15,16 +15,15 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 
 @SuppressWarnings("serial")
-public class ChoixFichier extends JDialog {
+public class ChoixFichierDialog extends JDialog {
 
 	private JButton ok;
 	private JRadioButton choixEuc;
 	private JRadioButton choixGeo;
 
-	public ChoixFichier(JFrame parent) {
+	public ChoixFichierDialog(JFrame parent) {
 		super(parent, "Mon choix de fichier", true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-
 		this.initComposants();
 		this.setResizable(false);
 		this.setLocationRelativeTo(null);

@@ -14,8 +14,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import fr.sae.app.TableauVilles;
 import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
-import fr.sae.gui.dialogs.ChoixFichier;
-import fr.sae.gui.utils.Recherche;
+import fr.sae.gui.dialogs.ChoixFichierDialog;
+import fr.sae.gui.utils.RechercheDialog;
 
 public class PageAccueilListeners implements ActionListener {
 
@@ -42,9 +42,9 @@ public class PageAccueilListeners implements ActionListener {
 		} else if (source == page.getOuvrirMenu() || source == page.getOuvrir()) {
 			ouvrirFichierDepuisBouton();
 		} else if (source == page.getRecherche()) {
-			new Recherche(page);
+			new RechercheDialog(page);
 		} else if (source == page.getNouv() || (source == page.getNouvFichier())) {
-			ChoixFichier mf = new ChoixFichier(page);
+			ChoixFichierDialog mf = new ChoixFichierDialog(page);
 			mf.setVisible(true);
 			
 			TableauVilles tab = new TableauVilles();

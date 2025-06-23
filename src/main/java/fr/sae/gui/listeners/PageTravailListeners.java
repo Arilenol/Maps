@@ -19,7 +19,7 @@ import javax.swing.JOptionPane;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.utils.GenerationFichier;
 import fr.sae.gui.PageTravail;
-import fr.sae.gui.dialogs.ChoixFichier;
+import fr.sae.gui.dialogs.ChoixFichierDialog;
 import fr.sae.gui.dialogs.EnregistrerDialog;
 import fr.sae.gui.dialogs.EnregistrerDialog.TypeEnregistrement;
 
@@ -56,7 +56,7 @@ public class PageTravailListeners implements ActionListener {
 		} else if (source == mf.getEnregistrer()) {
 			enregistrer();
 		} else if (source == mf.getNouv()) {
-			ChoixFichier monChoix = new ChoixFichier(mf);
+			ChoixFichierDialog monChoix = new ChoixFichierDialog(mf);
 			monChoix.setVisible(true);
 			TableauVilles tab = new TableauVilles();
 			if (monChoix.getChoixEuc().isSelected()) {

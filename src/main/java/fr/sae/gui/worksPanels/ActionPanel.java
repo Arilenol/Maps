@@ -15,6 +15,10 @@ import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.worksPanels.listeners.ActionPanelListeners;
 import fr.sae.gui.worksPanels.utils.OvalBouton;
 
+/**
+ * Panneau latéral contenant les boutons d'action permettant à l'utilisateur
+ * d'interagir avec l'application (calculs, comparaisons, enregistrements, etc.).
+ */
 @SuppressWarnings("serial")
 public class ActionPanel extends JPanel {
 
@@ -70,7 +74,6 @@ public class ActionPanel extends JPanel {
 	}
 
 	//getters pour les listeners de ActionPanelListeners
-	
 	public JButton getItineraire() {
 		return itineraire;
 	}

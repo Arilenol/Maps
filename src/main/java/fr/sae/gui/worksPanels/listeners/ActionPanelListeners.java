@@ -23,7 +23,7 @@ import fr.sae.gui.PageTravail;
 import fr.sae.gui.PlanItineraire;
 import fr.sae.gui.dialogs.ChoixAlgoDialog;
 import fr.sae.gui.dialogs.ChoixAlgoDialog.Algo;
-import fr.sae.gui.dialogs.ComparerAlgorithmes;
+import fr.sae.gui.dialogs.ComparerAlgorithmesDialog;
 import fr.sae.gui.dialogs.EnregistrerDialog;
 import fr.sae.gui.dialogs.EnregistrerDialog.TypeEnregistrement;
 import fr.sae.gui.utils.AbstractActionArrierePlan;
@@ -76,7 +76,7 @@ public class ActionPanelListeners implements ActionListener {
 			}
 
 		} else if (source == this.monPanneau.getCompare()) {
-			new ComparerAlgorithmes(parent, true, this.monPanneau.getListeVilles());
+			new ComparerAlgorithmesDialog(parent, true, this.monPanneau.getListeVilles());
 		} else if (source == this.monPanneau.getItineraire()) {
 			ChoixAlgoDialog dlg = new ChoixAlgoDialog(parent);
 			dlg.setVisible(true);
