@@ -29,21 +29,22 @@ public class CoordoneesAleatoires {
 
     }
 
-    /**
-     * Renvoie un point dont les coordonnées sont dans les alentours de Lyon
+   /**
+     * Renvoie un point dont les coordonnées sont dans un intervalle géographique
      * 
-     * @author Romain DC
-     * @param tab TableauVilles La liste des points pour avoir un id différent
-     * @return nouv un point de coordonnées aléatoires
+     * @param tab           liste des points pour avoir un id unique
+     * @param latitude_min  borne minimale de latitude (entier, ex : 4500 pour 45.00)
+     * @param latitude_max  borne maximale de latitude
+     * @param longitude_min borne minimale de longitude
+     * @param longitude_max borne maximale de longitude
+     * @return un point de coordonnées GPS aléatoires
      */
-    public static Ville3D CoordoneesAleatoires3D(ArrayList<Ville3D> tab, int latitude_min, int latitude_max,
-            int longitude_min, int longitude_max) {
-        int rangeLtt = (latitude_max - latitude_min) + 1;
-        int rangeLong = (longitude_max - longitude_min) + 1;
-        double randomx = (double) ((rangeLong * Math.random() + 4569)) / 100;
-        double randomy = (double) ((rangeLtt * Math.random() + 479)) / 100;
-        Ville3D nouv = new Ville3D(tab.size(), randomx, randomy);
-        return nouv;
+    public static Ville3D CoordoneesAleatoires3D(ArrayList<Ville3D> tab,
+                                                 int latitude_min, int latitude_max,
+                                                 int longitude_min, int longitude_max) {
+        double randomLat = (latitude_min + Math.random() * (latitude_max - latitude_min)) / 100.0;
+        double randomLong = (longitude_min + Math.random() * (longitude_max - longitude_min)) / 100.0;
+        return new Ville3D(tab.size(), randomLat, randomLong);
     }
 
     public static ArrayList<Ville2D> CoordoneesAleatoires2DListe(ArrayList<Ville2D> tab, int nb_lieux) {

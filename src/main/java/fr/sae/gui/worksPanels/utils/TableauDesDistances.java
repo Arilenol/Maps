@@ -39,7 +39,6 @@ public class TableauDesDistances extends JFrame {
 	}
 
 	private void initComposants() {
-		System.out.println(this.listeVilles.getTypeCoordonnees());
 		switch (this.listeVilles.getTypeCoordonnees()) {
 		case "GEO" -> this.execDistanceVilles3D.execution(actionDistanceVilles3D);
 		case "EUC_2D" -> this.execDistanceVilles2D.execution(actionDistanceVilles2D);

@@ -237,6 +237,7 @@ public class AlgoInsert {
 
     /**
      * Obtient la liste des villes dans l'ordre du circuit trouvé.
+     * La ville de départ est ajoutée à la fin pour représenter explicitement le cycle hamiltonien complet.
      * 
      * @return Liste des villes dans l'ordre du circuit, ou liste vide si aucun circuit n'a été trouvé
      */
@@ -248,6 +249,11 @@ public class AlgoInsert {
         List<Ville> circuit = new ArrayList<>();
         for (Integer index : ordre) {
             circuit.add(villes.get(index));
+        }
+        
+        // Ajouter la ville de départ à la fin pour représenter le cycle complet
+        if (!circuit.isEmpty()) {
+            circuit.add(circuit.get(0));
         }
 
         return new Villes(circuit);
