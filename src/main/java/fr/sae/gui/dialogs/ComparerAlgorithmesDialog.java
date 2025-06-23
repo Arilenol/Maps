@@ -96,7 +96,7 @@ public class ComparerAlgorithmesDialog extends JDialog {
 		checkBox1 = new JCheckBox("Algorithme 1 : Algorithme Circuit Aléatoire");
 		checkBox2 = new JCheckBox("Algorithme 2 - Algorithme par insertion");
 		checkBox3 = new JCheckBox("Algorithme 3 - Algorithme Glouton");
-		checkBox4 = new JCheckBox("Algorithme 4 - Algorithme personnel");
+		checkBox4 = new JCheckBox("Algorithme 4 - Algorithme Génétique Hybride");
 
 		panneauCheckbox.add(checkBox1);
 		panneauCheckbox.add(checkBox2);
@@ -128,7 +128,7 @@ public class ComparerAlgorithmesDialog extends JDialog {
 		if (checkBox2.isSelected())
 			compteur++;
 		if (checkBox3.isSelected())
-			compteur++;
+		compteur++;
 		if (checkBox4.isSelected())
 			compteur++;
 
@@ -161,8 +161,8 @@ public class ComparerAlgorithmesDialog extends JDialog {
 			optionsSelectionnees.append("Algorithme 3 - Algorithme Glouton\n");
 		}
 		if (checkBox4.isSelected()) {
-			panneauOptions.add(new JLabel("• Algorithme 4 - Algorithme personnel"));
-			optionsSelectionnees.append("Algorithme 4 - Algorithme personnel\n");
+			panneauOptions.add(new JLabel("• Algorithme 4 - Algorithme Génétique Hybride"));
+			optionsSelectionnees.append("Algorithme 4 - Algorithme Génétique Hybride\n");
 		}
 
 		JLabel labelConfirmation = new JLabel("Voulez-vous confirmer ces choix?", SwingConstants.CENTER);

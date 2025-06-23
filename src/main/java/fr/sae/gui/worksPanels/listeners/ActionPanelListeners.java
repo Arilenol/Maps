@@ -14,6 +14,7 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Villes;
 import fr.sae.app.utils.AlgoGloutonUniversel;
+import fr.sae.app.utils.AlgoGenetiqueHybride;
 import fr.sae.app.utils.AlgoInsert;
 import fr.sae.app.utils.AlgoRandomCircuit;
 import fr.sae.app.utils.GenerationFichier;
@@ -114,6 +115,7 @@ public class ActionPanelListeners implements ActionListener {
 			case INSERTION -> lancerInsertion();
 			case GLOUTON -> lancerGlouton();
 			case RANDOM -> lancerRandom();
+			case GENETIQUE -> lancerGenetique();
 			default -> null;
 			};
 		}
@@ -139,6 +141,11 @@ public class ActionPanelListeners implements ActionListener {
 				circuit.ajouterVille(v);
 			}
 			return new ResultatItineraire("Random", circuit, distance);
+		}
+		
+		private ResultatItineraire lancerGenetique() {
+			AlgoGenetiqueHybride algo = new AlgoGenetiqueHybride(monPanneau.getListeVilles());
+			return new ResultatItineraire("Génétique Hybride", algo.getCircuit(), algo.getDistanceTotale());
 		}
 
 		/**
