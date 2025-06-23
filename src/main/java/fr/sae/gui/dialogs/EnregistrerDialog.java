@@ -1,16 +1,17 @@
 package fr.sae.gui.dialogs;
 
 import java.awt.Color;
-import java.awt.FileDialog;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.TextField;
+import java.io.File;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -131,20 +132,25 @@ public class EnregistrerDialog extends JDialog {
 		choixTxt.addActionListener(e -> autoriseOk());
 		choixCsv.addActionListener(e -> autoriseOk());
 		parcourir.addActionListener(e -> {
-		    // Ouverture du FileDialog  
-		    FileDialog fd = new FileDialog(this, "Où enregistrer le fichier ?", FileDialog.SAVE);
-		    // Extension par défaut selon le format choisi
+		    // Crée un sélecteur de fichier en mode sauvegarde
+		    JFileChooser chooser = new JFileChooser();
+		    chooser.setDialogTitle("Où enregistrer le fichier ?");
+		    chooser.setDialogType(JFileChooser.SAVE_DIALOG);
+
+		    // Extension par défaut
 		    if (choixTxt.isSelected()) {
-		        fd.setFile("nouveau.txt");
+		        chooser.setSelectedFile(new File("nouveau.txt"));
 		    } else if (choixCsv.isSelected()) {
-		        fd.setFile("nouveau.csv");
+		        chooser.setSelectedFile(new File("nouveau.csv"));
 		    }
-		    // Affiche le dialogue natif
-		    fd.setVisible(true);
-		    // Si l’utilisateur n’a pas cliqué sur « Annuler », getFile() != null
-		    if (fd.getFile() != null) {
-		        String fullPath = fd.getDirectory() + fd.getFile();
-		        chemin.setText(fullPath);
+
+		    // Affiche le dialogue
+		    int res = chooser.showSaveDialog(this);
+
+		    // Si OK cliqué
+		    if (res == JFileChooser.APPROVE_OPTION) {
+		        File fichierChoisi = chooser.getSelectedFile();
+		        chemin.setText(fichierChoisi.getAbsolutePath());
 		        autoriseOk();
 		    }
 		});
