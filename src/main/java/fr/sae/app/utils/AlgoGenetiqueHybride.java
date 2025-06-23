@@ -179,15 +179,10 @@ public class AlgoGenetiqueHybride {
      * Calcule la distance entre deux villes selon leur type (2D ou 3D)
      */
     private double calculerDistance(Ville ville1, Ville ville2) {
-        try {
-            if (estVille2D) {
-                return EucUtils.distanceEntreDeuxPoints((Ville2D) ville1, (Ville2D) ville2);
-            } else {
-                return GeoUtils.distanceEntreVilles((Ville3D) ville1, (Ville3D) ville2);
-            }
-        } catch (ClassCastException e) {
-            LOGGER.log(Level.SEVERE, "Type de ville incohérent", e);
-            throw new IllegalStateException("Types de villes mélangés dans le tableau", e);
+        if (estVille2D) {
+            return EucUtils.distanceEntreDeuxPoints((Ville2D) ville1, (Ville2D) ville2);
+        } else {
+            return GeoUtils.distanceEntreVilles((Ville3D) ville1, (Ville3D) ville2);
         }
     }
     
@@ -276,10 +271,6 @@ public class AlgoGenetiqueHybride {
      * Trouve l'index de la ville non visitée la plus proche
      */
     private int trouverVillePlusProche(int villeActuelle, boolean[] visite) {
-        if (villeActuelle < 0 || villeActuelle >= visite.length) {
-            throw new IllegalArgumentException("Index de ville invalide: " + villeActuelle);
-        }
-        
         int meilleureSuivante = -1;
         double meilleureDistance = Double.MAX_VALUE;
         
@@ -291,10 +282,6 @@ public class AlgoGenetiqueHybride {
                     meilleureSuivante = j;
                 }
             }
-        }
-        
-        if (meilleureSuivante == -1) {
-            throw new IllegalStateException("Aucune ville non visitée trouvée");
         }
         
         return meilleureSuivante;
