@@ -17,27 +17,33 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 
-@SuppressWarnings("serial")
-public class Enregistrer extends JDialog {
+import fr.sae.gui.PageTravail;
 
+@SuppressWarnings("serial")
+public class EnregistrerDialog extends JDialog {
+
+	public enum TypeEnregistrement {
+		CSV, TXT
+	}
+	
 	private static final String POLICE = "Segoe UI";  
 	private JRadioButton choixTxt;
 	private JRadioButton choixCsv;
-	private TextField nomFichier;
 	private TextField chemin;   
 	private JButton parcourir;  
 	private JButton ok;
+	private TypeEnregistrement choix = null; 
+	
 
-	public Enregistrer(JFrame parent) {
+	public EnregistrerDialog(JFrame parent) {
 		super(parent, "Enregistrement du fichier", true);
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		initComposants();
 		initEcouteurs();
-		setResizable(false);
-		pack();
-		setLocationRelativeTo(parent);
-		setVisible(true);
+		this.setResizable(false);
+		this.pack();
+		this.setLocationRelativeTo(parent);
 	}
 
 	private void initComposants() {
@@ -52,9 +58,6 @@ public class Enregistrer extends JDialog {
 
 		JLabel formatLabel = new JLabel("Choisissez un format :");
 		formatLabel.setFont(fontLabel);
-
-		JLabel nomLabel = new JLabel("Nom du fichier :");
-		nomLabel.setFont(fontLabel);
 
 		this.choixTxt = new JRadioButton("Texte (.txt)");
 		this.choixCsv = new JRadioButton("CSV (.csv)");
@@ -74,9 +77,6 @@ public class Enregistrer extends JDialog {
 		ButtonGroup groupe = new ButtonGroup();
 		groupe.add(choixTxt);
 		groupe.add(choixCsv);
-
-		this.nomFichier = new TextField(20);
-		this.nomFichier.setFont(fontLabel);
 
 		this.ok = new JButton("OK");
 		this.ok.setFont(fontBouton);
@@ -107,14 +107,7 @@ public class Enregistrer extends JDialog {
 		gc.gridx = 1;
 		panel.add(choixCsv, gc);
 
-		gc.gridy++;
 		gc.gridx = 0;
-		gc.gridwidth = 2;
-		panel.add(nomLabel, gc);
-
-		gc.gridy++;
-		panel.add(nomFichier, gc);
-		
 	    gc.gridy++;
 	    gc.gridwidth = 1;
 	    panel.add(cheminLabel, gc);
@@ -137,9 +130,6 @@ public class Enregistrer extends JDialog {
 		// Écouteur pour les boutons radio
 		choixTxt.addActionListener(e -> autoriseOk());
 		choixCsv.addActionListener(e -> autoriseOk());
-
-		// Quand le texte change
-		nomFichier.addTextListener(e -> autoriseOk());
 		
 		parcourir.addActionListener(e -> {
 		    // Ouverture du FileDialog  
@@ -164,16 +154,28 @@ public class Enregistrer extends JDialog {
 		});
 		
 		this.ok.addActionListener(e -> {
-			
+			if (choixTxt.isSelected()) {
+				this.choix= TypeEnregistrement.TXT;
+			} else {
+				this.choix = TypeEnregistrement.CSV;
+			} 
+			PageTravail.setSaved(false);
+			this.dispose();
 		});
 
 	}
 
 	private void autoriseOk() {
 	    boolean formatChoisi = choixTxt.isSelected() || choixCsv.isSelected();
-	    boolean nomRempli    = !nomFichier.getText().trim().isEmpty();
 	    boolean cheminChoisi = !chemin.getText().trim().isEmpty();
-	    ok.setEnabled(formatChoisi && nomRempli && cheminChoisi);
+	    ok.setEnabled(formatChoisi && cheminChoisi);
 	}
 
+	public TextField getChemin() {
+		return chemin;
+	}
+
+	public TypeEnregistrement getChoix() {
+		return choix;
+	}
 }
