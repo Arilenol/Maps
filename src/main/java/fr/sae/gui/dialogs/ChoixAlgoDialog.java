@@ -21,7 +21,7 @@ import javax.swing.JRadioButton;
 public class ChoixAlgoDialog extends JDialog {
 
 	public enum Algo {
-		INSERTION, GLOUTON, RANDOM
+		INSERTION, GLOUTON, RANDOM, PCCVR
 	}
 
 	private Algo choix = null; // valeur retournée si OK
@@ -50,11 +50,13 @@ public class ChoixAlgoDialog extends JDialog {
 		JRadioButton rbInsertion = createRadio("Algo Insertion");
 		JRadioButton rbGlouton = createRadio("Algo Glouton");
 		JRadioButton rbRandom = createRadio("Algo Random");
+		JRadioButton rbPCCVR = createRadio("Algo PCCVR");
 
 		ButtonGroup group = new ButtonGroup();
 		group.add(rbInsertion);
 		group.add(rbGlouton);
 		group.add(rbRandom);
+		group.add(rbPCCVR);
 
 		rbInsertion.setSelected(true); // valeur par défaut
 
@@ -67,8 +69,10 @@ public class ChoixAlgoDialog extends JDialog {
 				choix = Algo.INSERTION;
 			else if (rbGlouton.isSelected())
 				choix = Algo.GLOUTON;
-			else
+			else if (rbRandom.isSelected())
 				choix = Algo.RANDOM;
+				else
+				choix =Algo.PCCVR;
 			dispose();
 		});
 
@@ -107,6 +111,9 @@ public class ChoixAlgoDialog extends JDialog {
 
 		    gbc.gridy = y++;
 		    content.add(rbRandom, gbc);
+
+			gbc.gridy = y++;
+		    content.add(rbPCCVR, gbc);
 
 		    // “colle” le panneau de boutons en bas à droite
 		    gbc.weighty = 1;                        
