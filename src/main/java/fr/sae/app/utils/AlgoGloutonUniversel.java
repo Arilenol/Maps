@@ -14,7 +14,7 @@ public class AlgoGloutonUniversel {
             "Algorithme Glouton : avec %s villes pour une distance totale de %s et un temps d'exécution de %s ms";
 
     private final Villes villes = new Villes();
-    private List<Ville> meilleurChemin;
+    private Villes meilleurChemin;
     private double distanceTotale;
     private long tempsExecution;
 
@@ -27,7 +27,7 @@ public class AlgoGloutonUniversel {
         villes.addAll(tableauVilles);
 
         if (villes.isEmpty()) {
-            meilleurChemin = new ArrayList<>();
+            meilleurChemin = new Villes();
             distanceTotale = 0.0;
             tempsExecution = 0;
             return;
@@ -54,16 +54,16 @@ public class AlgoGloutonUniversel {
 
     private void algoGlouton2D() {
         double meilleur = Double.MAX_VALUE;
-        List<Ville> meilleurTemp = null;
+        Villes meilleurTemp = null;
 
         for (int i = 0; i < villes.size(); i++) {
             List<Ville2D> aVisiter = new ArrayList<>();
             for (Ville v : villes.getVilles()) aVisiter.add((Ville2D) v);
 
-            List<Ville> chemin = new ArrayList<>();
+            Villes chemin = new Villes();
             Ville2D depart = (Ville2D) aVisiter.remove(i);
             Ville2D courant = depart;
-            chemin.add(depart);
+            chemin.getVilles().add(depart);
 
             double distance = 0;
 
@@ -71,13 +71,13 @@ public class AlgoGloutonUniversel {
                 DistanceVille prochain = EucUtils.pointPlusProche(courant, aVisiter);
                 Ville2D suivant = prochain.getVille(Ville2D.class);
                 distance += prochain.getDistance();
-                chemin.add(suivant);
+                chemin.getVilles().add(suivant);
                 aVisiter.remove(suivant);
                 courant = suivant;
             }
 
             distance += EucUtils.distanceEntreDeuxPoints(courant, depart);
-            chemin.add(depart);
+            chemin.getVilles().add(depart);
 
             if (distance < meilleur) {
                 meilleur = distance;
@@ -91,16 +91,16 @@ public class AlgoGloutonUniversel {
 
     private void algoGlouton3D() {
         int meilleur = Integer.MAX_VALUE;
-        List<Ville> meilleurTemp = null;
+        Villes meilleurTemp = null;
 
         for (int i = 0; i < villes.size(); i++) {
             List<Ville3D> aVisiter = new ArrayList<>();
             for (Ville v : villes.getVilles()) aVisiter.add((Ville3D) v);
 
-            List<Ville> chemin = new ArrayList<>();
+            Villes chemin = new Villes();
             Ville3D depart = aVisiter.remove(i);
             Ville3D courant = depart;
-            chemin.add(depart);
+            chemin.getVilles().add(depart);
 
             int distance = 0;
 
@@ -108,13 +108,13 @@ public class AlgoGloutonUniversel {
                 DistanceVille prochain = GeoUtils.pointPlusProche(courant, aVisiter);
                 Ville3D suivant = prochain.getVille(Ville3D.class);
                 distance += prochain.getDistance();
-                chemin.add(suivant);
+                chemin.getVilles().add(suivant);
                 aVisiter.remove(suivant);
                 courant = suivant;
             }
 
             distance += GeoUtils.distanceEntreVilles(courant, depart);
-            chemin.add(depart);
+            chemin.getVilles().add(depart);
 
             if (distance < meilleur) {
                 meilleur = distance;
@@ -127,7 +127,7 @@ public class AlgoGloutonUniversel {
     }
 
     public Villes getCircuit() {
-        return new Villes(meilleurChemin);
+        return meilleurChemin;
     }
 
     public double getDistanceTotale() {

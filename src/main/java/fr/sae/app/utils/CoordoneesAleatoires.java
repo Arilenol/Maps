@@ -20,11 +20,11 @@ public class CoordoneesAleatoires {
      * @return nouv un point de coordonnées aléatoires
      */
     private static Ville2D CoordoneesAleatoires2D(ArrayList<Ville2D> tab) {
-        double randomx = random.nextDouble() * 150;
-        double randomy = random.nextDouble() * 150;
+        double randomX = random.nextDouble() * 150;
+        double randomY = random.nextDouble() * 150;
         
         // Utiliser l'ID comme taille de la liste + 1 pour éviter les doublons
-        Ville2D nouv = new Ville2D(tab.size() + 1, randomx, randomy);
+        Ville2D nouv = new Ville2D(tab.size() + 1, randomX, randomY);
         return nouv;
 
     }
@@ -33,17 +33,17 @@ public class CoordoneesAleatoires {
      * Renvoie un point dont les coordonnées sont dans un intervalle géographique
      * 
      * @param tab           liste des points pour avoir un id unique
-     * @param latitude_min  borne minimale de latitude (entier, ex : 4500 pour 45.00)
-     * @param latitude_max  borne maximale de latitude
-     * @param longitude_min borne minimale de longitude
-     * @param longitude_max borne maximale de longitude
+     * @param latitudeMin  borne minimale de latitude (entier, ex : 4500 pour 45.00)
+     * @param latitudeMax  borne maximale de latitude
+     * @param longitudeMin borne minimale de longitude
+     * @param longitudeMax borne maximale de longitude
      * @return un point de coordonnées GPS aléatoires
      */
     public static Ville3D CoordoneesAleatoires3D(ArrayList<Ville3D> tab,
-                                                 int latitude_min, int latitude_max,
-                                                 int longitude_min, int longitude_max) {
-        double randomLat = (latitude_min + Math.random() * (latitude_max - latitude_min)) / 100.0;
-        double randomLong = (longitude_min + Math.random() * (longitude_max - longitude_min)) / 100.0;
+                                                 int latitudeMin, int latitudeMax,
+                                                 int longitudeMin, int longitudeMax) {
+        double randomLat = (latitudeMin + Math.random() * (latitudeMax - latitudeMin)) / 100.0;
+        double randomLong = (longitudeMin + Math.random() * (longitudeMax - longitudeMin)) / 100.0;
         return new Ville3D(tab.size(), randomLat, randomLong);
     }
 
@@ -75,11 +75,11 @@ public class CoordoneesAleatoires {
         }
         
         // Générer des coordonnées aléatoires dans les limites spécifiées
-        double randomx = xMin + random.nextDouble() * (xMax - xMin);
-        double randomy = yMin + random.nextDouble() * (yMax - yMin);
+        double randomX = xMin + random.nextDouble() * (xMax - xMin);
+        double randomY = yMin + random.nextDouble() * (yMax - yMin);
         
         // Utiliser l'ID comme taille de la liste + 1 pour éviter les doublons
-        Ville2D nouv = new Ville2D(tab.size() + 1, randomx, randomy);
+        Ville2D nouv = new Ville2D(tab.size() + 1, randomX, randomY);
         return nouv;
     }
 
