@@ -77,7 +77,7 @@ public class ActionPanelListeners implements ActionListener {
 			}
 
 		} else if (source == this.monPanneau.getCompare()) {
-			new ComparerAlgorithmes();
+			new ComparerAlgorithmes(parent, true, this.monPanneau.getListeVilles());
 		} else if (source == this.monPanneau.getItineraire()) {
 			ChoixAlgoDialog dlg = new ChoixAlgoDialog(parent);
 			dlg.setVisible(true);
