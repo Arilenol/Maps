@@ -118,20 +118,27 @@ public class CarteListeners extends MouseAdapter implements ActionListener {
 			md.setVisible(true);
 			ArrayList<Ville3D> result = (ArrayList<Ville3D>) md.getResult();
 			result.forEach(ville -> {
-				carte.getWaypoints().add(new MyWayPoint(ville.getId().toString(),
-						new GeoPosition(ville.getLatitude(), ville.getLongitude()), carte::confirmerSuppression));
-				try {
-					ville.setId(carte.getListeVilles().getTableauVille().size() + 1);
-					carte.getListeVilles().ajouterVille(ville);
-					VillesPanel.getModel().addElement(ville);
-					if (!PageTravail.isSaved()) {
-						PageTravail.setSaved(true);
-					}
-				} catch (Exception e1) {
-					JOptionPane.showMessageDialog(parent, "Erreur", "Erreur", JOptionPane.ERROR_MESSAGE);
-				}
-				carte.initWayPoint();
+		        int newId = carte.getListeVilles().getTableauVille().size() + 1;
+		        ville.setId(newId);
+			    carte.getWaypoints().add(new MyWayPoint(newId + "",
+			            new GeoPosition(ville.getLatitude(), ville.getLongitude()), carte::confirmerSuppression));
+			    try {
+			        carte.getListeVilles().ajouterVille(ville);
+			        // Ajout au modèle Swing dans le thread EDT
+			        SwingUtilities.invokeLater(() -> VillesPanel.getModel().addElement(ville));
+
+			        // Marquer page comme non sauvegardée car modifiée
+			        if (PageTravail.isSaved()) {
+			            PageTravail.setSaved(false);
+			        }
+			    } catch (Exception e1) {
+			        JOptionPane.showMessageDialog(parent,
+			            "Erreur lors de l'ajout de la ville : " + e1.getMessage(),
+			            "Erreur",
+			            JOptionPane.ERROR_MESSAGE);
+			    }
 			});
+			carte.initWayPoint();
 		}
 	}
 

@@ -88,8 +88,10 @@ public class ActionPanelListeners implements ActionListener {
 			typeEnregistrement = enregistre.getChoix();
 			String chemin = enregistre.getChemin().getText();
 			try {
-				GenerationFichier.enregistrerFichier(chemin, this.monPanneau.getListeVilles(),
-						typeEnregistrement.toString());
+				if (typeEnregistrement!=null) {
+					GenerationFichier.enregistrerFichier(chemin, this.monPanneau.getListeVilles(),
+							typeEnregistrement.toString());
+				}
 			} catch (IOException e1) {
 				e1.printStackTrace();
 			}
