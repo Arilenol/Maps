@@ -3,7 +3,7 @@ package fr.sae.app;
 public abstract class AbstractVille implements Ville {
 	private Integer id;
 	
-	public AbstractVille(Integer id) {
+	protected AbstractVille(Integer id) {
 		this.id = id;
 	}
 
@@ -20,7 +20,4 @@ public abstract class AbstractVille implements Ville {
 	public String toString() {
 		return "Ville ID =" + id ;
 	}
-	
-	
-	
 }

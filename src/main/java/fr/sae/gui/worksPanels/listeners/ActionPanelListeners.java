@@ -12,7 +12,6 @@ import javax.swing.SwingUtilities;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
-import fr.sae.app.Ville3D;
 import fr.sae.app.Villes;
 import fr.sae.app.utils.AlgoGloutonUniversel;
 import fr.sae.app.utils.AlgoInsert;
@@ -41,7 +40,6 @@ public class ActionPanelListeners implements ActionListener {
 	private ExecutionActionArrierePlan execAlgo = new ExecutionActionArrierePlan();
 	private ItineraireModel model;
 	private Algo choix;
-	private TypeEnregistrement typeEnregistrement;
 
 	public ActionPanelListeners(ActionPanel panneau, PlanItineraire plan, ItineraireModel m) {
 		this.model = m;
@@ -57,6 +55,7 @@ public class ActionPanelListeners implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
+		TypeEnregistrement typeEnregistrement;
 		Object source = e.getSource();
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this.monPanneau);
 		if (source == this.monPanneau.getRevenirAccueil()) {
@@ -89,7 +88,8 @@ public class ActionPanelListeners implements ActionListener {
 			typeEnregistrement = enregistre.getChoix();
 			String chemin = enregistre.getChemin().getText();
 			try {
-				GenerationFichier.enregistrerFichier(chemin, this.monPanneau.getListeVilles(), typeEnregistrement.toString());
+				GenerationFichier.enregistrerFichier(chemin, this.monPanneau.getListeVilles(),
+						typeEnregistrement.toString());
 			} catch (IOException e1) {
 				e1.printStackTrace();
 			}
@@ -122,8 +122,8 @@ public class ActionPanelListeners implements ActionListener {
 		}
 
 		private ResultatItineraire lancerGlouton() {
-		AlgoGloutonUniversel algo = new AlgoGloutonUniversel(monPanneau.getListeVilles());
-		return new ResultatItineraire("Glouton",algo.getCircuit(), algo.getDistanceTotale());
+			AlgoGloutonUniversel algo = new AlgoGloutonUniversel(monPanneau.getListeVilles());
+			return new ResultatItineraire("Glouton", algo.getCircuit(), algo.getDistanceTotale());
 		}
 
 		private ResultatItineraire lancerRandom() {
