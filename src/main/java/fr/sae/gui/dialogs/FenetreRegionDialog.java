@@ -62,7 +62,7 @@ public class FenetreRegionDialog extends JDialog {
 					Region region = regionsArray[index];
 
 					// Si ajout personnalisé
-					if (region.getNom_region().startsWith("Ajouter")) {
+					if (region.getnomRegion().startsWith("Ajouter")) {
 						JTextField latMin = new JTextField();
 						JTextField latMax = new JTextField();
 						JTextField lonMin = new JTextField();
@@ -110,8 +110,8 @@ public class FenetreRegionDialog extends JDialog {
 						tabResultat.clear();
 						for (int i = 0; i < nbLieux; i++) {
 							tabResultat.add(CoordoneesAleatoires.CoordoneesAleatoires3D(tabResultat,
-									region.getLatitude_min(), region.getLatitude_max(), region.getLongitude_min(),
-									region.getLongitude_max()));
+									region.getlatitudeMin(), region.getlatitudeMax(), region.getlongitudeMin(),
+									region.getlongitudeMax()));
 						}
 
 						dispose(); // Ferme la fenêtre
