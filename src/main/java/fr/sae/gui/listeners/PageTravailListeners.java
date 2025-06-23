@@ -17,8 +17,11 @@ import java.io.IOException;
 import javax.swing.JOptionPane;
 
 import fr.sae.app.TableauVilles;
+import fr.sae.app.utils.GenerationFichier;
 import fr.sae.gui.PageTravail;
 import fr.sae.gui.dialogs.ChoixFichier;
+import fr.sae.gui.dialogs.EnregistrerDialog;
+import fr.sae.gui.dialogs.EnregistrerDialog.TypeEnregistrement;
 
 public class PageTravailListeners implements ActionListener {
 
@@ -31,6 +34,7 @@ public class PageTravailListeners implements ActionListener {
 		mf.getQuitter().addActionListener(this);
 		mf.getImprimer().addActionListener(this);
 		mf.getDocumentation().addActionListener(this);
+		mf.getEnregistrer().addActionListener(this);
 
 		mf.addWindowListener(new WindowAdapter() {
 			@Override
@@ -50,7 +54,7 @@ public class PageTravailListeners implements ActionListener {
 				mf.close();
 			}
 		} else if (source == mf.getEnregistrer()) {
-			// EN ATTENTE DE LA FONCTION faire changer IsSaved aussi
+			enregistrer();
 		} else if (source == mf.getNouv()) {
 			ChoixFichier monChoix = new ChoixFichier(mf);
 			monChoix.setVisible(true);
@@ -69,6 +73,23 @@ public class PageTravailListeners implements ActionListener {
 		}
 	}
 
+	/**
+	 * Ouvre la boite de dialogue pour enregistrer son fichier
+	 */
+	private void enregistrer() {
+		EnregistrerDialog enregistre = new EnregistrerDialog(mf);
+		enregistre.setVisible(true);
+		TypeEnregistrement typeEnregistrement = enregistre.getChoix();
+		String chemin = enregistre.getChemin().getText();
+		if (typeEnregistrement!= null) {
+			try {
+				GenerationFichier.enregistrerFichier(chemin, mf.getListeVilles(), typeEnregistrement.toString());
+			} catch (IOException e1) {
+				e1.printStackTrace();
+			}
+		}
+	}
+
 	private void messageErreurEnregistrement() {
 		if (PageTravail.isSaved()) {
 			int result = JOptionPane.showConfirmDialog(mf,
@@ -82,31 +103,6 @@ public class PageTravailListeners implements ActionListener {
 			mf.close();
 		}
 	}
-
-	// Méthode pour ouvrir la boîte de dialogue de comparaison
-//	private void ouvrirComparaisonAlgorithmes() {
-//		ComparerAlgorithmes dialog = new ComparerAlgorithmes(mf, true);
-//
-//		// Récupérer les algorithmes sélectionnés
-//		boolean[] algorithmes = dialog.getAlgorithmesSelectionnes();
-//
-//		// Exploiter les résultats de la sélection
-//		if (algorithmes != null && algorithmes.length >= 4) {
-//			StringBuilder resultats = new StringBuilder("Comparaison des algorithmes sélectionnés:\n");
-//
-//			if (algorithmes[0])
-//				resultats.append("- Algorithme Circuit Aléatoire\n");
-//			if (algorithmes[1])
-//				resultats.append("- Algorithme par insertion\n");
-//			if (algorithmes[2])
-//				resultats.append("- Algorithme Glouton\n");
-//			if (algorithmes[3])
-//				resultats.append("- Algorithme personnel\n");
-//
-//			// Afficher les résultats ou les utiliser pour lancer la comparaison
-//			System.out.println(resultats.toString());
-//		}
-//	}
 
 	public void imprimerFenetre() {
 		PrinterJob job = PrinterJob.getPrinterJob();

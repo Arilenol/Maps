@@ -3,41 +3,33 @@ package fr.sae.gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
-import java.awt.print.PageFormat;
-import java.awt.print.Printable;
-import java.awt.print.PrinterException;
-import java.awt.print.PrinterJob;
 import java.awt.Insets;
-
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.imageio.ImageIO;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
-import javax.swing.SwingUtilities;
 
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
 import fr.sae.gui.carte.Carte;
+import fr.sae.gui.dialogs.AjouterPoint;
+import fr.sae.gui.dialogs.SupprimerPoint;
 import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
 import fr.sae.gui.worksPanels.VillesPanel;
-import fr.sae.gui.dialogs.AjouterPoint;
-import fr.sae.gui.dialogs.SupprimerPoint;
 
 @SuppressWarnings("serial")
 public class PageTravail extends JFrame {
@@ -434,5 +426,9 @@ public class PageTravail extends JFrame {
 	 */
 	private void afficherMessageSucces(String message, String titre) {
 		JOptionPane.showMessageDialog(this, message, titre, JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	public TableauVilles getListeVilles() {
+		return listeVilles;
 	}
 }
