@@ -25,7 +25,7 @@ import fr.sae.app.TableauVilles;
  * Boîte de dialogue permettant de sélectionner des algorithmes à comparer
  */
 @SuppressWarnings("serial")
-public class ComparerAlgorithmes extends JDialog {
+public class ComparerAlgorithmesDialog extends JDialog {
 
 	private JCheckBox checkBox1;
 	private JCheckBox checkBox2;
@@ -35,12 +35,12 @@ public class ComparerAlgorithmes extends JDialog {
 	private JPanel panneauPrincipal;
 	private JPanel panneauCheckbox;
 	private JPanel panneauBouton;
-	private TableauVilles tableauVilles;
+	private transient TableauVilles tableauVilles;
 
 	/**
 	 * Constructeur sans paramètres
 	 */
-	public ComparerAlgorithmes() {
+	public ComparerAlgorithmesDialog() {
 		this(null, true, null);
 	}
 
@@ -51,7 +51,7 @@ public class ComparerAlgorithmes extends JDialog {
 	 * @param modal  si la boîte de dialogue est modale
 	 * @param tableauVilles les villes à utiliser pour la comparaison
 	 */
-	public ComparerAlgorithmes(Frame parent, boolean modal, TableauVilles tableauVilles) {
+	public ComparerAlgorithmesDialog(Frame parent, boolean modal, TableauVilles tableauVilles) {
 		super(parent, "Comparaison des algorithmes", modal);
 		this.tableauVilles = tableauVilles;
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -187,7 +187,7 @@ public class ComparerAlgorithmes extends JDialog {
 			boolean[] algorithmesSelectionnes = getAlgorithmesSelectionnes();
 			
 			// Lancer la nouvelle fenêtre de comparaison
-			if (tableauVilles != null && tableauVilles.getTableauVille().size() > 0) {
+			if (tableauVilles != null && !tableauVilles.getTableauVille().isEmpty()) {
 				new ResultatComparaisonDialog((Frame) getParent(), algorithmesSelectionnes, tableauVilles);
 			} else {
 				JOptionPane.showMessageDialog(this, 

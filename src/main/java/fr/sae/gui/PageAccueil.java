@@ -214,23 +214,25 @@ public class PageAccueil extends JFrame {
 
 	private void buttonToClicable(JButton bouton) {
 		bouton.setFont(new Font(ACTION_1, Font.BOLD, 14));
-		bouton.setBorderPainted(false); // Retire les bordures
-		bouton.setOpaque(false); // Fond transparent
+		bouton.setBorderPainted(false); 
+		// Fond transparent
+		bouton.setOpaque(false); 
 		bouton.setBackground(Color.WHITE);
-		bouton.setForeground(Color.BLUE); // Couleur type lien
-		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Curseur en forme de main
+		// Couleur type lien
+		bouton.setForeground(Color.BLUE); 
+		bouton.setCursor(new Cursor(Cursor.HAND_CURSOR)); 
 
 	}
 
 	private void buttonToClicable(JLabel texte) {
 		texte.setFont(new Font(ACTION_1, Font.BOLD, 14));
-		texte.setOpaque(false); // Fond transparent
+		// Fond transparent
+		texte.setOpaque(false); 
 		texte.setBackground(Color.WHITE);
-		texte.setForeground(Color.BLUE); // Couleur type lien
+		texte.setForeground(Color.BLUE); 
 	}
 
 	// Tous les getters des boutons utiles pour les tests et les Listeners
-
 	public JButton getOuvrir() {
 		return ouvrir;
 	}

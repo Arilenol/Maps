@@ -20,15 +20,12 @@ import fr.sae.gui.PageAccueil;
 import fr.sae.gui.PageTravail;
 
 @SuppressWarnings("serial")
-public class Recherche extends JDialog {
+public class RechercheDialog extends JDialog {
 
 	private static final String ERREUR = "Erreur";
 	private PageAccueil fenetreParent;
-	private JButton valider;
-	private JTextField saisi;
-	private JLabel nom;
 
-	public Recherche(PageAccueil parent) {
+	public RechercheDialog(PageAccueil parent) {
 		super(parent, "Rechercher votre texte", true);
 		this.fenetreParent = parent;
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -42,9 +39,12 @@ public class Recherche extends JDialog {
 	}
 
 	private void initComposant() {
-		this.valider = new JButton("Valider");
-		this.nom = new JLabel("Le nom de votre fichier : ");
-		this.saisi = new JTextField();
+		JLabel nom;
+		JTextField saisi;
+		JButton valider;
+		valider = new JButton("Valider");
+		nom = new JLabel("Le nom de votre fichier : ");
+		saisi = new JTextField();
 
 		JPanel panneauPrinc = new JPanel();
 		panneauPrinc.setLayout(new GridBagLayout());
@@ -53,12 +53,12 @@ public class Recherche extends JDialog {
 		gc.insets = new Insets(5, 5, 10, 5);
 		gc.gridx = 0;
 		gc.gridy = 0;
-		panneauPrinc.add(this.nom, gc);
+		panneauPrinc.add(nom, gc);
 
 		gc.gridx = 1;
 		gc.weightx = 1;
 		gc.fill = GridBagConstraints.HORIZONTAL;
-		panneauPrinc.add(this.saisi, gc);
+		panneauPrinc.add(saisi, gc);
 
 		gc.gridx = 0;
 		gc.gridy = 1;
@@ -72,20 +72,14 @@ public class Recherche extends JDialog {
 			String projectPath = System.getProperty("user.dir");
 			File cheminFichier = null;
 			if (fichier.endsWith(".txt")) {
-				cheminFichier = new File(projectPath  + "/src/test/ressources/" + fichier) ;
+				cheminFichier = new File(projectPath + "/src/test/ressources/" + fichier);
 			} else {
-				cheminFichier = new File(projectPath  + "/src/test/ressources/" + fichier + ".txt") ;
+				cheminFichier = new File(projectPath + "/src/test/ressources/" + fichier + ".txt");
 			}
 			if (fichier.isEmpty()) {
-				JOptionPane.showMessageDialog(this, "Veuillez choisir un fichier.", ERREUR,
-						JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, "Veuillez choisir un fichier.", ERREUR, JOptionPane.ERROR_MESSAGE);
 				return;
 			}
-//			if (!cheminFichier.exists()) {
-//				JOptionPane.showMessageDialog(this, "Le fichier n’existe pas :\n" + cheminFichier.getAbsolutePath(),
-//						ERREUR, JOptionPane.ERROR_MESSAGE);
-//				return;
-//			}
 
 			try {
 				TableauVilles tab = new TableauVilles();
@@ -103,8 +97,7 @@ public class Recherche extends JDialog {
 						JOptionPane.ERROR_MESSAGE);
 			}
 		});
-
-		panneauPrinc.add(this.valider, gc);
+		panneauPrinc.add(valider, gc);
 		this.add(panneauPrinc);
 		this.pack();
 

@@ -24,8 +24,8 @@ import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
 import fr.sae.gui.carte.Carte;
-import fr.sae.gui.dialogs.AjouterPoint;
-import fr.sae.gui.dialogs.SupprimerPoint;
+import fr.sae.gui.dialogs.AjouterPointDialog;
+import fr.sae.gui.dialogs.SupprimerPointDialog;
 import fr.sae.gui.listeners.PageTravailListeners;
 import fr.sae.gui.worksPanels.ActionPanel;
 import fr.sae.gui.worksPanels.ResultatsPanel;
@@ -247,15 +247,15 @@ public class PageTravail extends JFrame {
 	 * @param planEuclidien Le plan euclidien
 	 */
 	private void ajouterPointManuellement(PlanEuclidien planEuclidien) {
-		AjouterPoint dialog = new AjouterPoint(this, false);
+		AjouterPointDialog dialog = new AjouterPointDialog(this, false);
 		dialog.setLocationRelativeTo(this);
 		dialog.setVisible(true);
 
-		if (dialog.isConfirmed() && !Double.isNaN(dialog.getXCoordinate()) && !Double.isNaN(dialog.getYCoordinate())) {
+		if (dialog.isConfirmed() && !Double.isNaN(dialog.getLongSaisi()) && !Double.isNaN(dialog.getLatSaisi())) {
 			Ville2D nouvelleVille = new Ville2D(
 				genererNouvelID(), 
-				dialog.getXCoordinate(), 
-				dialog.getYCoordinate()
+				dialog.getLongSaisi(), 
+				dialog.getLatSaisi()
 			);
 			
 			try {
@@ -272,7 +272,7 @@ public class PageTravail extends JFrame {
 	 * @param planEuclidien Le plan euclidien
 	 */
 	private void supprimerPoints(PlanEuclidien planEuclidien) {
-		SupprimerPoint dialog = new SupprimerPoint(this, listeVilles);
+		SupprimerPointDialog dialog = new SupprimerPointDialog(this, listeVilles);
 		dialog.setVisible(true);
 		List<Integer> pointsASupprimer = dialog.getRemainingPoints();
 		
@@ -280,7 +280,7 @@ public class PageTravail extends JFrame {
 			for (Integer id : pointsASupprimer) {
 				listeVilles.supprimerVille(id);
 				VillesPanel.supprElementID(id);
-				planEuclidien.EnleverPointEuc(id);
+				planEuclidien.enleverPointEuc(id);
 			}
 			
 			marquerModifie();

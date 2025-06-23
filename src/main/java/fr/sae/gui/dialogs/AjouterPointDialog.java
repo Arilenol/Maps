@@ -15,7 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 
 @SuppressWarnings("serial")
-public class AjouterPoint extends JDialog {
+public class AjouterPointDialog extends JDialog {
 
 	private JFrame fenetreParent;
 
@@ -34,7 +34,7 @@ public class AjouterPoint extends JDialog {
 	 * @param isGeo True pour des coordonnées géographiques (latitude/longitude), 
 	 *              False pour coordonnées euclidiennes (x/y)
 	 */
-	public AjouterPoint(JFrame parent, boolean isGeo) {
+	public AjouterPointDialog(JFrame parent, boolean isGeo) {
 		super(parent, "Ajouter un point", true);
 		this.fenetreParent = parent;
 		this.isGeo = isGeo;
@@ -50,7 +50,7 @@ public class AjouterPoint extends JDialog {
 	 * Constructeur par défaut - assume des coordonnées géographiques
 	 * @param parent La fenêtre parente
 	 */
-	public AjouterPoint(JFrame parent) {
+	public AjouterPointDialog(JFrame parent) {
 		this(parent, true);
 	}
 
@@ -137,7 +137,7 @@ public class AjouterPoint extends JDialog {
 						JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE);
 
 				if (retry == JOptionPane.YES_OPTION) {
-					new AjouterPoint(this.fenetreParent, this.isGeo);
+					new AjouterPointDialog(this.fenetreParent, this.isGeo);
 				} else if (retry == JOptionPane.NO_OPTION) {
 					this.dispose();
 				}
@@ -162,15 +162,6 @@ public class AjouterPoint extends JDialog {
 		return coordX;
 	}
 	
-	// Nouvelles méthodes plus génériques
-	public double getXCoordinate() {
-		return coordX;
-	}
-	
-	public double getYCoordinate() {
-		return coordY;
-	}
-
 	public boolean isConfirmed() {
 		return confirmed;
 	}

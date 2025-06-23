@@ -130,21 +130,17 @@ public class EnregistrerDialog extends JDialog {
 		// Écouteur pour les boutons radio
 		choixTxt.addActionListener(e -> autoriseOk());
 		choixCsv.addActionListener(e -> autoriseOk());
-		
 		parcourir.addActionListener(e -> {
 		    // Ouverture du FileDialog  
 		    FileDialog fd = new FileDialog(this, "Où enregistrer le fichier ?", FileDialog.SAVE);
-
 		    // Extension par défaut selon le format choisi
 		    if (choixTxt.isSelected()) {
 		        fd.setFile("nouveau.txt");
 		    } else if (choixCsv.isSelected()) {
 		        fd.setFile("nouveau.csv");
 		    }
-
 		    // Affiche le dialogue natif
 		    fd.setVisible(true);
-
 		    // Si l’utilisateur n’a pas cliqué sur « Annuler », getFile() != null
 		    if (fd.getFile() != null) {
 		        String fullPath = fd.getDirectory() + fd.getFile();

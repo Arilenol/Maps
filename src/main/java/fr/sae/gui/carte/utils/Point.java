@@ -14,19 +14,12 @@ public class Point extends JButton {
 		setContentAreaFilled(false);
 		setIcon(new ImageIcon(new File("src/main/resources/images/position2.png").getAbsolutePath()));
 		setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-		setVerticalAlignment(SwingConstants.BOTTOM); // 👈 met l’icône en bas
-		setText(null); // ou vide si tu ne veux pas de texte
-
+		// met l’icône en bas
+		setVerticalAlignment(SwingConstants.BOTTOM); 
 		// Ne peint pas la bordure sur le bouton position
 		this.setBorderPainted(false);
-
 		// Ne peint pas l'indicateur de focus
 		this.setFocusPainted(false);
-
-		// Ne peint pas l'indicateur de focus
-		this.setFocusPainted(false);
-
 		setSize(getPreferredSize());
 	}
 }

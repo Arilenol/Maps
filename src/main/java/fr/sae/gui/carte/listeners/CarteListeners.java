@@ -22,6 +22,27 @@ import fr.sae.gui.carte.utils.MyWayPoint;
 import fr.sae.gui.dialogs.FenetreRegionDialog;
 import fr.sae.gui.worksPanels.VillesPanel;
 
+/**
+ * {@code CarteListeners} centralise les événements liés à la carte dans
+ * l’interface graphique.
+ * <p>
+ * Cette classe :
+ * <ul>
+ * <li>écoute les clics de souris pour afficher un menu contextuel,</li>
+ * <li>gère les actions des boutons (ajout, suppression, génération aléatoire de
+ * points, etc.),</li>
+ * <li>convertit un clic en coordonnées géographiques,</li>
+ * <li>et met à jour la carte et ses composants associés (liste de villes,
+ * waypoints, etc.).</li>
+ * </ul>
+ *
+ * <p>
+ * Elle implémente à la fois {@link MouseAdapter} pour les événements souris et
+ * {@link ActionListener} pour les boutons et menus.
+ * </p>
+ *
+ * 
+ */
 public class CarteListeners extends MouseAdapter implements ActionListener {
 
 	private final Carte carte;
@@ -30,13 +51,12 @@ public class CarteListeners extends MouseAdapter implements ActionListener {
 
 	public CarteListeners(Carte carte) {
 		this.carte = carte;
-		initPopupMenu();
+		this.initPopupMenu();
 
 		carte.getCmdAdd().addActionListener(this);
 		carte.getTypecarte().addActionListener(this);
 		carte.getCmdClear().addActionListener(this);
 		carte.getCmdAddRandom().addActionListener(this);
-
 		carte.getMapViewer().addMouseListener(this);
 	}
 
@@ -50,24 +70,31 @@ public class CarteListeners extends MouseAdapter implements ActionListener {
 		popupMenu.add(ajouterPoint);
 	}
 
+	/**
+	 * Ajoute un point géographique à l’endroit du clic (stocké dans
+	 * {@code lastClickPoint}).
+	 */
 	private void ajouterPointAuClic() {
 		if (lastClickPoint == null)
 			return;
-
 		GeoPosition geo = carte.getMapViewer().convertPointToGeoPosition(lastClickPoint);
 		carte.ajouterPoint(geo.getLatitude(), geo.getLongitude());
-
 		lastClickPoint = null;
 	}
 
+	/**
+	 * Affiche le menu contextuel au relâchement de la souris si clic droit.
+	 */
 	@Override
 	public void mouseReleased(MouseEvent e) {
 		if (e.isPopupTrigger() || SwingUtilities.isRightMouseButton(e)) {
-
 			popupMenu.show(carte, e.getX(), e.getY());
 		}
 	}
 
+	/**
+	 * Enregistre la position du clic droit pour un ajout de point ultérieur.
+	 */
 	@Override
 	public void mousePressed(MouseEvent e) {
 		if (e.isPopupTrigger() || SwingUtilities.isRightMouseButton(e)) {

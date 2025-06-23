@@ -34,8 +34,8 @@ import fr.sae.gui.carte.listeners.CarteListeners;
 import fr.sae.gui.carte.utils.MyWayPoint;
 import fr.sae.gui.carte.utils.RoutePainter;
 import fr.sae.gui.carte.utils.WayPointRender;
-import fr.sae.gui.dialogs.AjouterPoint;
-import fr.sae.gui.dialogs.SupprimerPoint;
+import fr.sae.gui.dialogs.AjouterPointDialog;
+import fr.sae.gui.dialogs.SupprimerPointDialog;
 import fr.sae.gui.worksPanels.VillesPanel;
 
 @SuppressWarnings("serial")
@@ -146,7 +146,7 @@ public class Carte extends JPanel implements PlanItineraire {
 	public void ajouterPointFen() {
 
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
-		AjouterPoint dialog = new AjouterPoint(parent, true);
+		AjouterPointDialog dialog = new AjouterPointDialog(parent, true);
 
 		dialog.setLocationRelativeTo(this);
 		dialog.setVisible(true);
@@ -190,7 +190,7 @@ public class Carte extends JPanel implements PlanItineraire {
 	public void supprimerPoint() {
 
 		JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
-		SupprimerPoint dlg = new SupprimerPoint(parent, this.listeVilles);
+		SupprimerPointDialog dlg = new SupprimerPointDialog(parent, this.listeVilles);
 		dlg.setVisible(true);
 
 		ArrayList<Integer> elemASuppr = (ArrayList<Integer>) dlg.getRemainingPoints();
