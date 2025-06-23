@@ -278,7 +278,9 @@ public class Carte extends JPanel implements PlanItineraire {
 	        Integer id = Integer.parseInt(wp.getName());
 	        listeVilles.supprimerVille(id);
 	        VillesPanel.supprElementID(id);
-
+	        if (!PageTravail.isSaved()) {
+	        	PageTravail.setSaved(true);
+	        }
 	        // Rafraîchit l’overlay
 	        initWayPoint();
 	    }
