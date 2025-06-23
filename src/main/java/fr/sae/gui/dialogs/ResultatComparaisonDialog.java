@@ -30,6 +30,7 @@ import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
 import fr.sae.app.Ville3D;
 import fr.sae.app.utils.AlgoGloutonUniversel;
+import fr.sae.app.utils.AlgoGenetiqueHybride;
 import fr.sae.app.utils.AlgoInsert;
 import fr.sae.app.utils.AlgoRandomCircuit;
 
@@ -42,7 +43,7 @@ import fr.sae.app.utils.AlgoRandomCircuit;
 public class ResultatComparaisonDialog extends JDialog {
 
 	private static final Logger LOGGER = Logger.getLogger(ResultatComparaisonDialog.class.getName());
-	private static final String[] NOMS_ALGORITHMES = { "Circuit Aléatoire", "Insertion", "Glouton", "Personnel" };
+	private static final String[] NOMS_ALGORITHMES = { "Circuit Aléatoire", "Insertion", "Glouton", "Génétique Hybride" };
 	private static final String[] CRITERES = { "Temps d'exécution (ms)", "Distance totale (km)", "Nombre de villes" };
 	private transient TableauVilles tableauVilles;
 	private boolean[] algorithmesSelectionnes;
@@ -99,7 +100,7 @@ public class ResultatComparaisonDialog extends JDialog {
 					case 0 -> execAlgoCircuitAleatoire(resultat); // Random
 					case 1 -> execAlgoInsertion(resultat); // Insertion
 					case 2 -> execAlgoGlouton(resultat); // Glouton
-					case 3 -> execAlgoPersonnel(resultat); // Personnel (utilise Insertion pour l’instant)
+					case 3 -> execAlgoGenetique(resultat); // Génétique
 					default -> throw new IllegalArgumentException("Indice d'algorithme inconnu : " + i);
 					}
 				} catch (Exception e) {
@@ -159,13 +160,13 @@ public class ResultatComparaisonDialog extends JDialog {
 		resultat.circuit = new ArrayList<>(algoGlouton.getCircuit().getVilles());
 	}
 
-	private void execAlgoPersonnel(ResultatAlgorithme resultat) {
-		AlgoInsert algoPersonnel = new AlgoInsert(tableauVilles);
-		resultat.tempsExecution = algoPersonnel.getTempsExecution();
-		resultat.distanceTotale = algoPersonnel.getDistanceTotale();
-		resultat.nombreVilles = algoPersonnel.getNombreVilles();
-		resultat.parcours = formatParcours(algoPersonnel.getCircuit().getVilles());
-		resultat.circuit = new ArrayList<>(algoPersonnel.getCircuit().getVilles());
+	private void execAlgoGenetique(ResultatAlgorithme resultat) {
+		AlgoGenetiqueHybride algoGenetique = new AlgoGenetiqueHybride(tableauVilles);
+		resultat.tempsExecution = algoGenetique.getTempsExecution();
+		resultat.distanceTotale = algoGenetique.getDistanceTotale();
+		resultat.nombreVilles = algoGenetique.getNombreVilles();
+		resultat.parcours = formatParcours(algoGenetique.getCircuit().getVilles());
+		resultat.circuit = new ArrayList<>(algoGenetique.getCircuit().getVilles());
 	}
 
 	private String formatParcours(List<Ville> villes) {
