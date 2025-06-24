@@ -238,6 +238,7 @@ public class Carte extends JPanel implements PlanItineraire {
 		wpPainter.setWaypoints(waypoints);
 
 		// Superposition : waypoints + ligne
+		@SuppressWarnings("unchecked")
 		CompoundPainter<JXMapViewer> compound = new CompoundPainter<>(wpPainter, routePainter);
 		v.setOverlayPainter(compound);
 
