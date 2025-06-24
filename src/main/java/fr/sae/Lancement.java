@@ -13,7 +13,7 @@ public class Lancement {
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(PageAccueil::new);
 
-//		File dossier = new File("src/test/ressources/tmp");
+//		File dossier = new File("src/test/ressources/");
 //		File[] fichiers = dossier.listFiles();
 //
 //		if (fichiers == null) {
@@ -28,9 +28,12 @@ public class Lancement {
 //			for (File fichier : fichiers) {
 //				TableauVilles tab = new TableauVilles();
 //				tab.setTableauVillesDepFichier(fichier);
+//				
 //				AlgoGloutonUniversel algo = new AlgoGloutonUniversel(tab);
 //				double longueurCircuit = algo.getDistanceTotale();
-//				AlgoInsert algoBis = new AlgoInsert(tab);
+//				TableauVilles tab2 = new TableauVilles();
+//				tab2.setTableauVillesDepFichier(fichier);
+//				AlgoInsert algoBis = new AlgoInsert(tab2);
 //				double longueurCircuitBis = algoBis.getDistanceTotale();
 //				double meilleureLongueur = Double.NaN;
 //				if (longueurCircuit > longueurCircuitBis) {
@@ -48,21 +51,38 @@ public class Lancement {
 //		} catch (IOException e) {
 //			LOGGER.severe("Erreur lors de l'écriture dans le fichier CSV : " + e.getMessage());
 //		}
-//		
+//
 //		int compteur = 1;
 //		for (File fichier : fichiers) {
+//			if (!fichier.isFile())
+//				continue; // On vérifie d'abord que c'est un fichier
+//
 //			File fichierTxt = new File("resultatsCircuit/voyage" + compteur + ".txt");
-//			try (PrintWriter writer = new PrintWriter(new FileWriter(fichierTxt))) {
-//				TableauVilles tab = new TableauVilles();
+//			TableauVilles tab = new TableauVilles();
+//
+//			try {
 //				tab.setTableauVillesDepFichier(fichier);
+//			} catch (IOException e) {
+//				e.printStackTrace();
+//				continue; // On passe au fichier suivant en cas d'erreur de lecture
+//			}
+//
+//			try (PrintWriter writer = new PrintWriter(new FileWriter(fichierTxt))) {
 //				AlgoGloutonUniversel algoGlouton = new AlgoGloutonUniversel(tab);
 //				double longueurCircuitGlouton = algoGlouton.getDistanceTotale();
-//				AlgoInsert algoInsert = new AlgoInsert(tab);
+//				TableauVilles tab2 = new TableauVilles();
+//				tab2.setTableauVillesDepFichier(fichier);
+//				AlgoInsert algoInsert = new AlgoInsert(tab2);
 //				double longueurCircuitInsert = algoInsert.getDistanceTotale();
-//				AlgoGenetiqueHybride algoGenetique = new AlgoGenetiqueHybride(tab);
+//
+//				TableauVilles tab3 = new TableauVilles();
+//				tab3.setTableauVillesDepFichier(fichier);
+//				AlgoGenetiqueHybride algoGenetique = new AlgoGenetiqueHybride(tab3);
 //				double longueurCircuitGenetique = algoGenetique.getDistanceTotale();
-//				double meilleureLongueur = Double.NaN;
+//
+//				double meilleureLongueur;
 //				Villes meilleurCircuit;
+//
 //				if ((longueurCircuitGlouton > longueurCircuitInsert)
 //						&& (longueurCircuitGenetique > longueurCircuitInsert)) {
 //					meilleureLongueur = longueurCircuitInsert;
@@ -75,12 +95,12 @@ public class Lancement {
 //					meilleureLongueur = longueurCircuitGenetique;
 //					meilleurCircuit = algoGenetique.getCircuit();
 //				}
-//				if (fichier.isFile()) {
-//					writer.printf("Circuit par ID des villes à visiter avec une distance de %.2f et %d villes%n",
-//							meilleureLongueur, meilleurCircuit.size()-1);
-//					meilleurCircuit.getVilles().forEach(writer::println);
-//					compteur++;
-//				}
+//
+//				writer.printf("Circuit par ID des villes à visiter avec une distance de %.2f et %d villes%n",
+//						meilleureLongueur, meilleurCircuit.size() - 1);
+//				meilleurCircuit.getVilles().forEach(writer::println);
+//
+//				compteur++;
 //			} catch (IOException e) {
 //				e.printStackTrace();
 //			}

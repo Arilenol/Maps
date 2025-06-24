@@ -128,36 +128,42 @@ public class TableauVilles {
 		setTableauVillesDepFichier(path.toFile());
 	}
 
+
 	private static final String EUC_2_2D_TYPE = "EUC_2D";
 	private static final String GEO_TYPE = "GEO";
 	private static final String GROUP_COORD = "GroupCoord";
-	private static final String EDGE_WEIGHT_TYPE_COORD = "^(?i)EDGE_WEIGHT_TYPE\s{0,2}:\s{0,2}(?<" + GROUP_COORD
-			+ ">.{3,6})$";
+	private static final String EDGE_WEIGHT_TYPE_COORD = "^(?i)EDGE_WEIGHT_TYPE\\s{0,2}:\\s{0,2}(?<" + GROUP_COORD + ">.{3,6})$";
 	private static final Pattern EDGE_WEIGHT_TYPE_LINE_PATTERN = Pattern.compile(EDGE_WEIGHT_TYPE_COORD);
 
-	public void setTableauVillesDepFichier(File file) throws IOException {
+	// Coordonnées : ID X Y (avec ou sans espaces en trop, valeurs négatives ou non)
+	private static final Pattern COORD = Pattern.compile("^\\s*(\\d+)\\s+(\\-?\\d+(\\.\\d+)?)\\s+(\\-?\\d+(\\.\\d+)?)$");
 
-		// Ouvrir le fichier
-		// Try avec ressources permet de fermer le fichier automatiquement lorsqu'on
-		// quitte le try meme sur exception
-		try (FileInputStream fis = new FileInputStream(file); Scanner scanner = new Scanner(fis)) {
-			String line = null;
-			// Lire le fichier ligne par ligne
-			while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
-				String[] mots = line.split(" ");
-				if (!isExpectedGeoOrEuc2DType(line) && mots.length == 3) {
-					Integer identifier = readIdentifier(mots);
-					if (identifier != null) {
-						switch (this.typeCoordonnees) {
-						case GEO_TYPE -> creerVille3DType(identifier, mots);
-						case EUC_2_2D_TYPE -> creerVille2DType(identifier, mots);
-						default -> throw new IllegalArgumentException("Unexpected value: " + this.typeCoordonnees);
-						}
-					}
-				}
-			}
-		}
+	public void setTableauVillesDepFichier(File file) throws IOException {
+	    try (FileInputStream fis = new FileInputStream(file); Scanner scanner = new Scanner(fis)) {
+	        String line;
+	        while (scanner.hasNextLine() && !(line = scanner.nextLine().trim()).equals("EOF")) {
+
+	            // Vérifie et stocke le type de coordonnées si trouvé
+	            if (isExpectedGeoOrEuc2DType(line)) {
+	                continue;
+	            }
+
+	            Matcher matcher = COORD.matcher(line);
+	            if (matcher.matches()) {
+	                int id = Integer.parseInt(matcher.group(1));
+	                double x = Double.parseDouble(matcher.group(2));
+	                double y = Double.parseDouble(matcher.group(4));
+
+	                switch (this.typeCoordonnees) {
+	                    case GEO_TYPE -> this.villes.add(new Ville3D(id, x, y));
+	                    case EUC_2_2D_TYPE -> this.villes.add(new Ville2D(id, x, y));
+	                    default -> throw new IllegalArgumentException("Unexpected value: " + this.typeCoordonnees);
+	                }
+	            }
+	        }
+	    }
 	}
+
 
 	private void creerVille3DType(Integer identifier, String[] mots) {
 		Ville3D v1 = new Ville3D(identifier, Double.parseDouble(mots[1]), Double.parseDouble(mots[2]));
