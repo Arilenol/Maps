@@ -32,7 +32,7 @@ public class Ville2D extends AbstractVille {
 
 		@Override
 		public String toString() {
-			return "ville : " + super.toString();
+			return "ville : " + super.toString() + " {"+this.x+";"+this.y+ "}";
 		}	
 		
 
