@@ -14,8 +14,6 @@ public class CoordoneesAleatoires {
 
     /**
      * Renvoie un point dont les coordonnées sont sur un plan euclidien
-     * 
-     * @author Romain DC
      * @param tab TableauVilles La liste des points pour avoir un id différent
      * @return nouv un point de coordonnées aléatoires
      */

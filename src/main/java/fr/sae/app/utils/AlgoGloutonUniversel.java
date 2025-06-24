@@ -40,6 +40,9 @@ public class AlgoGloutonUniversel {
         tempsExecution = fin - debut;
     }
 
+    /*
+     * Modifie les attributs pour obtenir le plus court chemin et la distance de ce chemin
+     */
     private void resoudre() {
         Ville exemple = villes.get(0);
 
@@ -52,6 +55,9 @@ public class AlgoGloutonUniversel {
         }
     }
 
+    /*
+     * Génère le meilleur chemin ainsi que ça distance avec un algo gouton pour des Villes2D
+     */
     private void algoGlouton2D() {
         double meilleur = Double.MAX_VALUE;
         Villes meilleurTemp = null;
@@ -89,6 +95,9 @@ public class AlgoGloutonUniversel {
         meilleurChemin = meilleurTemp;
     }
 
+    /*
+     * Génère le meilleur chemin ainsi que ça distance avec un algo gouton pour des Villes3D
+     */
     private void algoGlouton3D() {
         int meilleur = Integer.MAX_VALUE;
         Villes meilleurTemp = null;
