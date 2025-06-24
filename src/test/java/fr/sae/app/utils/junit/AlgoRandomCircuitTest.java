@@ -4,7 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -55,8 +55,6 @@ public class AlgoRandomCircuitTest {
     public void testGenererCircuitHamiltonienAleatoire() {
         AlgoRandomCircuit algo = new AlgoRandomCircuit(tableauVilles);
         
-        List<Ville> circuitInitial = new ArrayList<>(algo.getCircuit());
-        double distanceInitiale = algo.getDistanceTotale();
         
         algo.genererCircuitHamiltonienAleatoire();
         
