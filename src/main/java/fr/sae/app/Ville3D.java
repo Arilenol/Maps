@@ -20,7 +20,7 @@ public class Ville3D extends AbstractVille {
 
 	@Override
 	public String toString() {
-		return "ville : " + super.toString() ;
+		return "ville : " + super.toString() + " {"+this.latitude+";"+this.longitude+ "}";
 	}	
 	
 	

@@ -18,6 +18,6 @@ public abstract class AbstractVille implements Ville {
 
 	@Override
 	public String toString() {
-		return "Ville ID =" + id ;
+		return id + "" ;
 	}
 }

@@ -1,9 +1,16 @@
 package fr.sae.app.utils;
 
-import fr.sae.app.*;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import fr.sae.app.DistanceVille;
+import fr.sae.app.EucUtils;
+import fr.sae.app.GeoUtils;
+import fr.sae.app.TableauVilles;
+import fr.sae.app.Ville;
+import fr.sae.app.Ville2D;
+import fr.sae.app.Ville3D;
+import fr.sae.app.Villes;
 
 /**
  * Algorithme glouton universel pour résoudre le TSP en fonction du type de coordonnées (2D ou 3D).
