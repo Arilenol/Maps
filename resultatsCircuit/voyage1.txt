@@ -1,0 +1,8 @@
+Circuit par ID des villes à visiter avec une distance de 16280,31 et 6 villes
+ville : 1 {4230.0;2300.0}
+ville : 3 {3000.0;5750.0}
+ville : 4 {121.0;3250.0}
+ville : 5 {475.0;562.0}
+ville : 2 {3232.0;100.0}
+ville : 6 {4250.0;23.0}
+ville : 1 {4230.0;2300.0}

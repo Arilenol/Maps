@@ -1,0 +1,16 @@
+Circuit par ID des villes à visiter avec une distance de 3309,00 et 14 villes
+ville : 12 {21.52;95.59}
+ville : 6 {22.0;96.05}
+ville : 5 {25.23;97.24}
+ville : 4 {22.39;93.37}
+ville : 3 {20.09;92.54}
+ville : 14 {20.09;94.55}
+ville : 2 {16.47;94.44}
+ville : 1 {16.47;96.1}
+ville : 10 {14.05;98.12}
+ville : 9 {16.3;97.38}
+ville : 11 {16.53;97.38}
+ville : 8 {17.2;96.29}
+ville : 13 {19.41;97.13}
+ville : 7 {20.47;97.02}
+ville : 12 {21.52;95.59}
