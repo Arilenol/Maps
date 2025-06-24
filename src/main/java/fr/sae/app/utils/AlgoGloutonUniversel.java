@@ -64,6 +64,7 @@ public class AlgoGloutonUniversel {
 
     /*
      * Génère le meilleur chemin ainsi que ça distance avec un algo gouton pour des Villes2D
+     * 
      */
     private void algoGlouton2D() {
         double meilleur = Double.MAX_VALUE;
@@ -74,7 +75,7 @@ public class AlgoGloutonUniversel {
             for (Ville v : villes.getVilles()) aVisiter.add((Ville2D) v);
 
             Villes chemin = new Villes();
-            Ville2D depart = (Ville2D) aVisiter.remove(i);
+            Ville2D depart = aVisiter.remove(i);
             Ville2D courant = depart;
             chemin.getVilles().add(depart);
 

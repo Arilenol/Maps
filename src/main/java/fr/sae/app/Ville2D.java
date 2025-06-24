@@ -10,7 +10,7 @@ public class Ville2D extends AbstractVille {
 			this.y = y;
 		}
 
-		public void setid(Integer name) {
+		public void setIdBis(Integer name) {
 			this.id = name;
 		}
 

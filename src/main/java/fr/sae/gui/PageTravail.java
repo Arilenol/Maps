@@ -361,7 +361,7 @@ public class PageTravail extends JFrame {
 		int tailleInitiale = listeTemporaire.size();
 		
 		// Générer les points
-		fr.sae.app.utils.CoordoneesAleatoires.CoordoneesAleatoires2DListeLimites(
+		fr.sae.app.utils.CoordoneesAleatoires.coordoneesAleatoires2DListeLimites(
 				listeTemporaire, nombrePoints, xMin, xMax, yMin, yMax);
 		
 		// Ajouter les points au plan

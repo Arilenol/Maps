@@ -1,5 +1,7 @@
 package fr.sae.app;
 
+import java.util.Objects;
+
 /**
  * <p><strong>DistanceVille</strong> associe une {@link Ville} donnée à sa
  * distance par rapport à un point de référence — par exemple le
@@ -22,7 +24,7 @@ public class DistanceVille {
      * @throws NullPointerException si {@code v} est {@code null}
      */
     public DistanceVille(Ville v, double d) {
-        this.ville = java.util.Objects.requireNonNull(v, "ville");
+        this.ville = Objects.requireNonNull(v, "ville");
         this.distance = d;
     }
 

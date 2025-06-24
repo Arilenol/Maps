@@ -109,7 +109,7 @@ public class FenetreRegionDialog extends JDialog {
 
 						tabResultat.clear();
 						for (int i = 0; i < nbLieux; i++) {
-							tabResultat.add(CoordoneesAleatoires.CoordoneesAleatoires3D(tabResultat,
+							tabResultat.add(CoordoneesAleatoires.coordoneesAleatoires3D(tabResultat,
 									region.getlatitudeMin(), region.getlatitudeMax(), region.getlongitudeMin(),
 									region.getlongitudeMax()));
 						}
