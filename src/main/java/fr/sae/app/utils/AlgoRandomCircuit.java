@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import fr.sae.app.EucUtils;
+import fr.sae.app.GeoUtils;
 import fr.sae.app.TableauVilles;
 import fr.sae.app.Ville;
 import fr.sae.app.Ville2D;
@@ -76,6 +77,7 @@ public class AlgoRandomCircuit {
             ordreVisite.set(i, ordreVisite.get(j));
             ordreVisite.set(j, temp);
         }
+        ordreVisite.add(ordreVisite.get(0));
     }
 
     /**
@@ -119,9 +121,7 @@ public class AlgoRandomCircuit {
         if (ville1 instanceof Ville2D v1 && ville2 instanceof Ville2D v2) {
             return EucUtils.distanceEntreDeuxPoints( v1, v2);
         } else if (ville1 instanceof Ville3D v1 && ville2 instanceof Ville3D v2) {
-            double dx = v1.getLatitude() - v2.getLatitude();
-            double dy = v1.getLongitude() - v2.getLongitude();
-            return Math.sqrt(dx * dx + dy * dy);
+            return GeoUtils.distanceEntreVilles(v1, v2);
         }
         throw new IllegalArgumentException("Types de villes incompatibles pour le calcul de distance");
     }
