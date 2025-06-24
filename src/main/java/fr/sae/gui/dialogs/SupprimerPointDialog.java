@@ -34,13 +34,13 @@ import fr.sae.app.Ville;
  * 
  * <p>
  * Utilisation typique :
- * 
+ * </p>
  * <pre>{@code
  * SupprimerPointDialog dialog = new SupprimerPointDialog(parentFrame, tableauVilles);
  * dialog.setVisible(true);
  * List<Integer> idsSupprimes = dialog.getRemainingPoints();
  * }</pre>
- * </p>
+ *
  *
  *
  */
