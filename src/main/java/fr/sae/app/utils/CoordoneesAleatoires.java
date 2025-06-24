@@ -2,6 +2,7 @@ package fr.sae.app.utils;
 
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import fr.sae.app.Ville2D;
@@ -9,6 +10,10 @@ import fr.sae.app.Ville3D;
 
 
 public class CoordoneesAleatoires {
+	
+	private CoordoneesAleatoires() {
+		//ne rien faire ici
+	}
 
     private static final Random random = new Random();
 
@@ -17,13 +22,12 @@ public class CoordoneesAleatoires {
      * @param tab TableauVilles La liste des points pour avoir un id différent
      * @return nouv un point de coordonnées aléatoires
      */
-    private static Ville2D CoordoneesAleatoires2D(ArrayList<Ville2D> tab) {
+    private static Ville2D coordoneesAleatoires2D(ArrayList<Ville2D> tab) {
         double randomX = random.nextDouble() * 150;
         double randomY = random.nextDouble() * 150;
         
         // Utiliser l'ID comme taille de la liste + 1 pour éviter les doublons
-        Ville2D nouv = new Ville2D(tab.size() + 1, randomX, randomY);
-        return nouv;
+        return new Ville2D(tab.size() + 1, randomX , randomY);
 
     }
 
@@ -37,7 +41,7 @@ public class CoordoneesAleatoires {
      * @param longitudeMax borne maximale de longitude
      * @return un point de coordonnées GPS aléatoires
      */
-    public static Ville3D CoordoneesAleatoires3D(ArrayList<Ville3D> tab,
+    public static Ville3D coordoneesAleatoires3D(List<Ville3D> tab,
                                                  int latitudeMin, int latitudeMax,
                                                  int longitudeMin, int longitudeMax) {
         double randomLat = (latitudeMin + Math.random() * (latitudeMax - latitudeMin)) / 100.0;
@@ -45,10 +49,10 @@ public class CoordoneesAleatoires {
         return new Ville3D(tab.size(), randomLat, randomLong);
     }
 
-    public static ArrayList<Ville2D> CoordoneesAleatoires2DListe(ArrayList<Ville2D> tab, int nb_lieux) {
+    public static List<Ville2D> coordoneesAleatoires2DListe(List<Ville2D> tab, int nbLieux) {
 
-        for (int i = 0; i < nb_lieux; i++) {
-            tab.add(CoordoneesAleatoires2D(tab));
+        for (int i = 0; i < nbLieux; i++) {
+            tab.add(coordoneesAleatoires2D((ArrayList<Ville2D>) tab));
         }
         return tab;
     }
@@ -64,7 +68,7 @@ public class CoordoneesAleatoires {
      * @param yMax Limite maximale pour l'axe Y
      * @return Un nouveau point avec des coordonnées aléatoires dans les limites spécifiées
      */
-    private static Ville2D CoordoneesAleatoires2DLimites(ArrayList<Ville2D> tab, 
+    private static Ville2D coordoneesAleatoires2DLimites(ArrayList<Ville2D> tab, 
                                                          double xMin, double xMax, 
                                                          double yMin, double yMax) {
         // Vérifier que les limites sont valides
@@ -77,26 +81,25 @@ public class CoordoneesAleatoires {
         double randomY = yMin + random.nextDouble() * (yMax - yMin);
         
         // Utiliser l'ID comme taille de la liste + 1 pour éviter les doublons
-        Ville2D nouv = new Ville2D(tab.size() + 1, randomX, randomY);
-        return nouv;
+        return new Ville2D(tab.size() + 1, randomX, randomY);
     }
 
     /**
      * Génère une liste de points aléatoires dans les limites spécifiées
      * 
      * @param tab Liste des points existants
-     * @param nb_lieux Nombre de points à générer
+     * @param nbLieux Nombre de points à générer
      * @param xMin Limite minimale pour l'axe X
      * @param xMax Limite maximale pour l'axe X
      * @param yMin Limite minimale pour l'axe Y
      * @param yMax Limite maximale pour l'axe Y
      * @return La liste mise à jour avec les nouveaux points
      */
-    public static ArrayList<Ville2D> CoordoneesAleatoires2DListeLimites(ArrayList<Ville2D> tab, int nb_lieux,
+    public static List<Ville2D> coordoneesAleatoires2DListeLimites(List<Ville2D> tab, int nbLieux,
                                                                       double xMin, double xMax, 
                                                                       double yMin, double yMax) {
-        for (int i = 0; i < nb_lieux; i++) {
-            tab.add(CoordoneesAleatoires2DLimites(tab, xMin, xMax, yMin, yMax));
+        for (int i = 0; i < nbLieux; i++) {
+            tab.add(coordoneesAleatoires2DLimites((ArrayList<Ville2D>) tab, xMin, xMax, yMin, yMax));
         }
         return tab;
     }

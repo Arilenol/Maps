@@ -3,6 +3,10 @@ package fr.sae.app;
 import java.util.List;
 
 public class EucUtils {
+	
+	private EucUtils() {
+		//rien faire ici
+	}
     /**
      * Calcule la distance entre deux villes sur un plan euclidien
      * 

@@ -21,7 +21,7 @@ public class Lancement {
 //			return;
 //		}
 //
-//		File fichierCSV = new File("resultatsCircuit/resultat.csv");
+//		File fichierCSV = new File("resultatsCircuit/resultatsX_Y.csv");
 //
 //		try (PrintWriter writer = new PrintWriter(new FileWriter(fichierCSV))) {
 //			writer.println("NomFichier;longueurCircuitAlgoGlouton;longueurCircuitAlgoInsertion;meilleurLongueur");

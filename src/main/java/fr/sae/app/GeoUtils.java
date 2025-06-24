@@ -3,6 +3,10 @@ package fr.sae.app;
 import java.util.List;
 
 public class GeoUtils {
+	
+	private GeoUtils() {
+		//ne rien faire ici 
+	}
 
 	// Rayon de la Terre
 	private static final double EARTH_RADIUS_KM = 6378.0;
@@ -111,45 +115,4 @@ public class GeoUtils {
 		return pointPlusLoin;
 
 	}
-
-	//
-	// public static double convertirVers3DBis(Ville3D v1, Ville3D v2) {
-	//
-	// double phiA = convertirVersDegreDecimal(v1.getLongitude());
-	// double phiB = convertirVersDegreDecimal(v2.getLongitude());
-	// double lambdaA = convertirVersDegreDecimal(v1.getLatitude());
-	// double lambdaB = convertirVersDegreDecimal(v2.getLatitude());
-	//
-	//
-	// BigDecimal sinPhiAxSinPhiB =
-	// BigDecimal.valueOf(Math.sin(phiA)).multiply(BigDecimal.valueOf(Math.sin(phiB)));
-	// BigDecimal cosPhiAxCosPhiB =
-	// BigDecimal.valueOf(Math.cos(phiA)).multiply(BigDecimal.valueOf(Math.cos(phiB)));
-	// BigDecimal lambdaALambdaB =
-	// BigDecimal.valueOf(lambdaA).subtract(BigDecimal.valueOf(lambdaB), MC);
-	// BigDecimal cosLambdaALambdaB =
-	// BigDecimal.valueOf(Math.cos(lambdaALambdaB.doubleValue()));
-	//
-	// double angle = Math.acos(cosPhiAxCosPhiB.multiply(cosLambdaALambdaB,
-	// MC).add(sinPhiAxSinPhiB, MC).doubleValue());
-	//
-	// return EARTH_RADIUS_KM * angle;
-	//
-	// }
-	//
-	// private static final MathContext MC = new MathContext(50,
-	// RoundingMode.FLOOR);
-	// private static final BigDecimal ONE_HUNDRED_EIGHTY = BigDecimal.valueOf(180);
-	// private static final BigDecimal SIXTY = BigDecimal.valueOf(60);
-	// private static final BigDecimal PI = new BigDecimal(Math.PI);
-	//
-	// public static double convertirVersDegreDecimalBis(double nombre) {
-	// BigDecimal bd = BigDecimal.valueOf(nombre);
-	// BigDecimal dValue = BigDecimal.valueOf(bd.intValue()).abs();
-	// BigDecimal mValue =
-	// bd.remainder(BigDecimal.ONE).movePointRight(bd.scale()).abs();
-	// BigDecimal dd = mValue.divide(SIXTY,MC).add(dValue);
-	// return dd.divide(ONE_HUNDRED_EIGHTY, MC).multiply(PI).doubleValue();
-	// }
-
 }
