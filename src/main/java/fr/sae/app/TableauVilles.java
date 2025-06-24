@@ -115,7 +115,7 @@ public class TableauVilles {
 	 * Prend un String en paramètre et essaye de l'ouvrir pour charger les
 	 * coordonnées que contient le fichier dans une ArrayList
 	 * 
-	 * @param une chaine qui est le nom de votre fichier
+	 * @param fichier chaine qui est le nom de votre fichier
 	 * @throws IOException
 	 */
 	public void setTableauVillesDepFichier(String fichier) throws IOException {

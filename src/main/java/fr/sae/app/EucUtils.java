@@ -28,7 +28,7 @@ public class EucUtils {
      * 
      * @author Romain DC
      * @param pointDepart Ville2D La ville dont on cherche le point le plus proche
-     * @param listePointsRecherche List<Ville2D> La liste des villes dans laquelle on cherche
+     * @param listePointsRecherche {@code List<Ville2D>} La liste des villes dans laquelle on cherche
      * @return ville la plus proche et la distance entre le point de départ et la ville la plus proche
      */
 
@@ -53,7 +53,7 @@ public class EucUtils {
      * 
      * @author Romain DC
      * @param pointDepart Ville2D La ville dont on cherche le point le plus proche
-     * @param listePointsRecherche List<Ville2D> La liste des villes dans laquelle on cherche
+     * @param listePointsRecherche {@code List<Ville2D>}  La liste des villes dans laquelle on cherche
      * @return tab[0] ville la plus proche et tab[1] la distance entre le pointDepart et la ville la plus proche
      */
     

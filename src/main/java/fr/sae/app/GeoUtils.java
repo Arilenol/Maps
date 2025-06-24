@@ -15,7 +15,7 @@ public class GeoUtils {
 	 * Convertit une valeur exprimée en degrés et minutes (format décimal, ex.
 	 * 48.30) en radians.
 	 *
-	 * @param degresEtMinutes la valeur en degrés et minutes (ex. 48.30 pour 48°30')
+	 * @param nombre la valeur en degrés et minutes (ex. 48.30 pour 48°30')
 	 * @return l'angle en radians
 	 */
 	public static double convertirVersDegreDecimal(double nombre) {
@@ -68,7 +68,7 @@ public class GeoUtils {
 	 * @author Romain DC
 	 * @param pointDepart          Ville3D La ville dont on cherche le point le plus
 	 *                             proche
-	 * @param listePointsRecherche List<Ville3D> La liste des villes dans laquelle
+	 * @param listePointsRecherche {@code List<Ville3D>} La liste des villes dans laquelle
 	 *                             on cherche
 	 * @return ville la plus proche et la distance entre le point de départ et la ville la plus proche
 	 */
@@ -94,7 +94,7 @@ public class GeoUtils {
 	 * @author Romain DC
 	 * @param pointDepart          Ville3D La ville dont on cherche le point le plus
 	 *                             proche
-	 * @param listePointsRecherche List<Ville3D> La liste des villes dans laquelle
+	 * @param listePointsRecherche  {@code List<Ville3D> } La liste des villes dans laquelle
 	 *                             on cherche
 	 * @return tab[0] ville la plus proche et tab[1] la distance entre le
 	 *         pointDepart et la ville la plus proche
