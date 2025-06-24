@@ -106,6 +106,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 				double chartX = plot.getDomainAxis().java2DToValue(p.getX(), dataArea, plot.getDomainAxisEdge());
 				double chartY = plot.getRangeAxis().java2DToValue(p.getY(), dataArea, plot.getRangeAxisEdge());
 
+				
 				Integer id = null;
 
 				if (tab.getTableauVille2D().isEmpty()) {
@@ -113,7 +114,7 @@ public class PlanEuclidien extends JPanel implements PlanItineraire {
 				} else {
 					id = tab.getTableauVille2D().getLast().getId() + 1;
 				}
-				Ville2D nouv = new Ville2D(id, chartX, chartY);
+				Ville2D nouv = new Ville2D(id, (Math.round(chartX*100.0))/100.0, (Math.round(chartY*100.0))/100.0);
 				try {
 					tab.ajouterVille(nouv);
 					VillesPanel.getModel().addElement(nouv);

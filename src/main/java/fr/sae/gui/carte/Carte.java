@@ -306,7 +306,7 @@ public class Carte extends JPanel implements PlanItineraire {
 		MyWayPoint newWaypoint = new MyWayPoint(id.toString(), new GeoPosition(latitude, longitude), this::confirmerSuppression);
 		waypoints.add(newWaypoint);
 
-		Ville3D nouv = new Ville3D(id, latitude, longitude);
+		Ville3D nouv = new Ville3D(id, (Math.round(latitude*100.0))/100.0, (Math.round(longitude*100.0))/100.0);
 		try {
 			// Ajouter à la liste des villes
 			listeVilles.ajouterVille(nouv);

@@ -46,7 +46,7 @@ public class CoordoneesAleatoires {
                                                  int longitudeMin, int longitudeMax) {
         double randomLat = (latitudeMin + Math.random() * (latitudeMax - latitudeMin)) / 100.0;
         double randomLong = (longitudeMin + Math.random() * (longitudeMax - longitudeMin)) / 100.0;
-        return new Ville3D(tab.size(), randomLat, randomLong);
+        return new Ville3D(tab.size(), (Math.round(randomLat*100.0))/100.0, (Math.round(randomLong*100.0))/100.0);
     }
 
     public static List<Ville2D> coordoneesAleatoires2DListe(List<Ville2D> tab, int nbLieux) {
@@ -81,7 +81,7 @@ public class CoordoneesAleatoires {
         double randomY = yMin + random.nextDouble() * (yMax - yMin);
         
         // Utiliser l'ID comme taille de la liste + 1 pour éviter les doublons
-        return new Ville2D(tab.size() + 1, randomX, randomY);
+        return new Ville2D(tab.size() + 1, Math.round(randomX),Math.round( randomY));
     }
 
     /**
